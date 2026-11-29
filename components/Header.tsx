@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { WINE_TYPES } from "@/lib/wine-types";
+import { getUser } from "@/lib/auth";
 
 // Headern som syns på alla sidor. Allt här är vanliga länkar och ett
 // GET-formulär, så den behöver ingen JavaScript.
-// A byter "Logga in" mot "Mitt konto" i ticket 02, O lägger in antal flaskor i ticket 11.
+// O lägger in antal flaskor i ticket 11.
 export default function Header() {
   return (
     <header className="border-b border-line">
@@ -38,10 +40,11 @@ export default function Header() {
             <HeartIcon />
             <span className="hidden sm:inline">Favoriter</span>
           </Link>
-          <Link href="/logga-in" className="flex items-center gap-2">
-            <UserIcon />
-            <span className="hidden sm:inline">Logga in</span>
-          </Link>
+          {/* Kontolänken läser inloggningen och visas när den är klar.
+              Under tiden syns bara ikonen, resten av headern väntar inte. */}
+          <Suspense fallback={<UserIcon />}>
+            <AccountLink />
+          </Suspense>
           <Link href="/varukorg" className="flex items-center gap-1" aria-label="Varukorg">
             <BagIcon />
             <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-wine px-1 text-xs text-white">
@@ -63,6 +66,27 @@ export default function Header() {
         ))}
       </nav>
     </header>
+  );
+}
+
+// Inloggad kund ser "Mitt konto", alla andra "Logga in"
+async function AccountLink() {
+  const user = await getUser();
+
+  if (user) {
+    return (
+      <Link href="/konto" className="flex items-center gap-2">
+        <UserIcon />
+        <span className="hidden sm:inline">Mitt konto</span>
+      </Link>
+    );
+  }
+
+  return (
+    <Link href="/logga-in" className="flex items-center gap-2">
+      <UserIcon />
+      <span className="hidden sm:inline">Logga in</span>
+    </Link>
   );
 }
 

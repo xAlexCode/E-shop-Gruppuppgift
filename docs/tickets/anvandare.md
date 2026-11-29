@@ -7,14 +7,14 @@
 En kund kan logga in med e-post och lösenord på `/logga-in` och logga ut igen. Headern visar "Mitt konto" för en inloggad kund och "Logga in" annars. Ticketen bygger också touchpointen `getUser()`, som returnerar den inloggade kunden (`{ id, email, name }`) eller `null`, och som P och O använder på alla sidor och routes som kräver inloggning. Sidan följer mockupen, utan "Glömt lösenord?", och informationsrutan säger "Det här är ett skolprojekt. Använd inte ett lösenord du har på andra sidor."
 
 ### Acceptance criteria
-- [ ] `/logga-in` har e-post, lösenord, "Logga in" och länken "Ny här? Skapa ett konto"
-- [ ] `POST /api/auth/login` med rätt uppgifter svarar `200`, och kunden skickas till `/konto`
-- [ ] Inloggad visar headern "Mitt konto"; utloggad visar den "Logga in"
-- [ ] `POST /api/auth/logout` svarar `200`, och headern visar "Logga in" igen
-- [ ] Felfall: `POST /api/auth/login` med fel lösenord svarar `401`, och sidan visar "Fel mejl eller lösenord"
+- [x] `/logga-in` har e-post, lösenord, "Logga in" och länken "Ny här? Skapa ett konto"
+- [x] `POST /api/auth/login` med rätt uppgifter svarar `200`, och kunden skickas till `/konto`
+- [x] Inloggad visar headern "Mitt konto"; utloggad visar den "Logga in"
+- [x] `POST /api/auth/logout` svarar `200`, och headern visar "Logga in" igen
+- [x] Felfall: `POST /api/auth/login` med fel lösenord svarar `401`, och sidan visar "Fel mejl eller lösenord"
 
 ### Done when
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 05: Min profil
 **Owner:** Användare   **User stories:** A3   **Blocked by:** 02
