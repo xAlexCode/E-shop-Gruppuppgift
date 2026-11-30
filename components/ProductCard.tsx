@@ -1,0 +1,54 @@
+import Image from "next/image";
+import Link from "next/link";
+import { WINE_TYPES } from "@/lib/wine-types";
+
+// The fields the card needs. A page that shows cards selects these columns.
+export type ProductCardWine = {
+  id: number;
+  slug: string;
+  name: string;
+  type: string;
+  country: string;
+  vintage: number | null;
+  price: number;
+  image_url: string;
+  producer: string;
+};
+
+// Touchpoint: one wine as a card. Used on /viner and later on / and /favoriter.
+// Only the image and the name are links. The price row stays outside the links,
+// so that O can put "Lägg i varukorg" next to the price (ticket 11) and A can put
+// the heart in the image's corner (ticket 17) without a button inside a link.
+export default function ProductCard({ wine }: { wine: ProductCardWine }) {
+  const href = `/viner/${wine.slug}`;
+  // The database stores "rott", the customer sees "Rött"
+  const typeLabel = WINE_TYPES.find((type) => type.value === wine.type)?.label ?? wine.type;
+
+  return (
+    <article className="flex flex-col">
+      <div className="relative aspect-[4/5] bg-sand">
+        <Link href={href}>
+          <Image
+            src={wine.image_url}
+            alt={wine.name}
+            fill
+            sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-contain p-6"
+          />
+        </Link>
+      </div>
+
+      <Link href={href} className="mt-4 block">
+        <p className="text-sm text-muted">
+          {wine.country} · {typeLabel} · {wine.vintage ?? "Utan årgång"}
+        </p>
+        <h2 className="mt-2 font-serif text-2xl">{wine.name}</h2>
+        <p className="mt-1 text-muted">{wine.producer}</p>
+      </Link>
+
+      <div className="mt-4 flex items-center justify-between gap-4">
+        <p className="text-lg">{wine.price} kr</p>
+      </div>
+    </article>
+  );
+}
