@@ -1,9 +1,9 @@
-# 18: My favourites
+# 08: The home page
 
-**Owner:** Users   **Branch:** `18-mina-favoriter`   **Date:** <YYYY-MM-DD>
+**Owner:** Products   **Branch:** `08-home-page`   **Date:** <YYYY-MM-DD>
 
 ## Prompts
-What we wrote to the AI, in order. Copy or summarise briefly.
+What we wrote to the AI, in order. Copy or summarize briefly.
 
 1. "<prompt>"
    - Answer/result: <what the AI did or suggested>

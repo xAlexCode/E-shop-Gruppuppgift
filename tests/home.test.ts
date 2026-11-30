@@ -10,6 +10,6 @@ describe("the home page", () => {
 
     expect(response.status).toBe(200);
     expect(html).toContain("Korka Upp");
-    expect(html).toContain('href="/viner?typ=rott"');
+    expect(html).toContain('href="/wines?type=red"');
   });
 });

@@ -1,9 +1,9 @@
 # 04: See all wines
 
-**Owner:** Products   **Branch:** `04-alla-viner`   **Date:** <YYYY-MM-DD>
+**Owner:** Products   **Branch:** `04-see-all-wines`   **Date:** <YYYY-MM-DD>
 
 ## Prompts
-What we wrote to the AI, in order. Copy or summarise briefly.
+What we wrote to the AI, in order. Copy or summarize briefly.
 
 1. "<prompt>"
    - Answer/result: <what the AI did or suggested>

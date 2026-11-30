@@ -1,9 +1,9 @@
-# 15: Order history
+# 17: Save favorites
 
-**Owner:** Orders   **Branch:** `15-orderhistorik`   **Date:** <YYYY-MM-DD>
+**Owner:** Users   **Branch:** `17-save-favorites`   **Date:** <YYYY-MM-DD>
 
 ## Prompts
-What we wrote to the AI, in order. Copy or summarise briefly.
+What we wrote to the AI, in order. Copy or summarize briefly.
 
 1. "<prompt>"
    - Answer/result: <what the AI did or suggested>

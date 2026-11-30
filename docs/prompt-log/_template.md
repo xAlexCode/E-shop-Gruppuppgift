@@ -1,9 +1,9 @@
-# 05: My profile
+# <NN>: <the ticket's title>
 
-**Owner:** Users   **Branch:** `05-min-profil`   **Date:** <YYYY-MM-DD>
+**Owner:** <name/role>   **Branch:** `<NN>-<name>`   **Date:** <YYYY-MM-DD>
 
 ## Prompts
-What we wrote to the AI, in order. Copy or summarise briefly.
+What we wrote to the AI, in order. Copy or summarize briefly.
 
 1. "<prompt>"
    - Answer/result: <what the AI did or suggested>

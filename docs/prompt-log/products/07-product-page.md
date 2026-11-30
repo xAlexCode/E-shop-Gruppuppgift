@@ -1,9 +1,9 @@
-# 09: Review a wine
+# 07: The product page
 
-**Owner:** Products   **Branch:** `09-recensera`   **Date:** <YYYY-MM-DD>
+**Owner:** Products   **Branch:** `07-product-page`   **Date:** <YYYY-MM-DD>
 
 ## Prompts
-What we wrote to the AI, in order. Copy or summarise briefly.
+What we wrote to the AI, in order. Copy or summarize briefly.
 
 1. "<prompt>"
    - Answer/result: <what the AI did or suggested>

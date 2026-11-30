@@ -1,9 +1,9 @@
-# 10: My reviews
+# 15: Order history
 
-**Owner:** Products   **Branch:** `10-mina-recensioner`   **Date:** <YYYY-MM-DD>
+**Owner:** Orders   **Branch:** `15-order-history`   **Date:** <YYYY-MM-DD>
 
 ## Prompts
-What we wrote to the AI, in order. Copy or summarise briefly.
+What we wrote to the AI, in order. Copy or summarize briefly.
 
 1. "<prompt>"
    - Answer/result: <what the AI did or suggested>

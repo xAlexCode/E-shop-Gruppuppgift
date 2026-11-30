@@ -1,9 +1,9 @@
 # 14: The order confirmation
 
-**Owner:** Orders   **Branch:** `14-orderbekraftelsen`   **Date:** <YYYY-MM-DD>
+**Owner:** Orders   **Branch:** `14-order-confirmation`   **Date:** <YYYY-MM-DD>
 
 ## Prompts
-What we wrote to the AI, in order. Copy or summarise briefly.
+What we wrote to the AI, in order. Copy or summarize briefly.
 
 1. "<prompt>"
    - Answer/result: <what the AI did or suggested>

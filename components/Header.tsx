@@ -10,9 +10,9 @@ export default function Header() {
   return (
     <header className="border-b border-line">
       <p className="bg-wine px-4 py-2 text-center text-xs text-white sm:text-sm">
-        Noggrant utvalda viner. Stora och små ögonblick.
+        Carefully selected wines. Big and small moments.
         <span className="mx-3">|</span>
-        Fast frakt 59 kr
+        Flat shipping 59 SEK
       </p>
 
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-5 sm:px-6">
@@ -21,7 +21,7 @@ export default function Header() {
         </Link>
 
         <form
-          action="/viner"
+          action="/wines"
           method="get"
           className="order-last flex w-full items-center gap-2 border-b border-line py-2 md:order-none md:mx-auto md:w-80"
         >
@@ -29,23 +29,23 @@ export default function Header() {
           <input
             type="search"
             name="q"
-            placeholder="Sök vin, druva eller producent"
-            aria-label="Sök vin, druva eller producent"
+            placeholder="Search wine, grape or producer"
+            aria-label="Search wine, grape or producer"
             className="w-full bg-transparent text-sm outline-none placeholder:text-muted"
           />
         </form>
 
         <nav className="ml-auto flex items-center gap-5 text-sm md:ml-0">
-          <Link href="/favoriter" className="flex items-center gap-2">
+          <Link href="/favorites" className="flex items-center gap-2">
             <HeartIcon />
-            <span className="hidden sm:inline">Favoriter</span>
+            <span className="hidden sm:inline">Favorites</span>
           </Link>
           {/* The account link reads the login and shows up when it is ready.
               Meanwhile only the icon is shown; the rest of the header doesn't wait. */}
           <Suspense fallback={<UserIcon />}>
             <AccountLink />
           </Suspense>
-          <Link href="/varukorg" className="flex items-center gap-1" aria-label="Varukorg">
+          <Link href="/cart" className="flex items-center gap-1" aria-label="Cart">
             <BagIcon />
             <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-wine px-1 text-xs text-white">
               0
@@ -56,11 +56,11 @@ export default function Header() {
 
       {/* The type menu scrolls sideways on mobile instead of wrapping */}
       <nav className="mx-auto flex max-w-6xl gap-6 overflow-x-auto whitespace-nowrap border-t border-line px-4 py-3 text-sm sm:px-6">
-        <Link href="/viner" className="font-medium">
-          Alla viner
+        <Link href="/wines" className="font-medium">
+          All wines
         </Link>
         {WINE_TYPES.map((type) => (
-          <Link key={type.value} href={`/viner?typ=${type.value}`}>
+          <Link key={type.value} href={`/wines?type=${type.value}`}>
             {type.label}
           </Link>
         ))}
@@ -69,23 +69,23 @@ export default function Header() {
   );
 }
 
-// A logged-in customer sees "Mitt konto", everyone else "Logga in"
+// A logged-in customer sees "My account", everyone else "Log in"
 async function AccountLink() {
   const user = await getUser();
 
   if (user) {
     return (
-      <Link href="/konto" className="flex items-center gap-2">
+      <Link href="/account" className="flex items-center gap-2">
         <UserIcon />
-        <span className="hidden sm:inline">Mitt konto</span>
+        <span className="hidden sm:inline">My account</span>
       </Link>
     );
   }
 
   return (
-    <Link href="/logga-in" className="flex items-center gap-2">
+    <Link href="/login" className="flex items-center gap-2">
       <UserIcon />
-      <span className="hidden sm:inline">Logga in</span>
+      <span className="hidden sm:inline">Log in</span>
     </Link>
   );
 }

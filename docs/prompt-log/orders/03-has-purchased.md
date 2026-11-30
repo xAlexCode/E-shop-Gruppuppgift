@@ -1,9 +1,9 @@
-# 06: Filter, sort and search
+# 03: Has the customer bought the wine?
 
-**Owner:** Products   **Branch:** `06-filtrera-sortera-soka`   **Date:** <YYYY-MM-DD>
+**Owner:** Orders   **Branch:** `03-has-purchased`   **Date:** <YYYY-MM-DD>
 
 ## Prompts
-What we wrote to the AI, in order. Copy or summarise briefly.
+What we wrote to the AI, in order. Copy or summarize briefly.
 
 1. "<prompt>"
    - Answer/result: <what the AI did or suggested>

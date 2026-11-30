@@ -6,13 +6,15 @@
 Lottie started setting up the project on her computer with Claude, but her computer had problems, so we decided that Alexandra would redo the project with Claude on her computer. Alexandra created a project in Supabase and started ticket 01.
 
 ## Prompts
-1. "Okej då kan vi börja med ticket 01" (OK, then we can start with ticket 01)
+Translated from Swedish.
+
+1. "OK, then we can start with ticket 01"
    - Answer/result: The AI made a plan for the ticket and waited for our OK before writing code.
-2. "ta bort puns table" (remove the puns table)
+2. "remove the puns table"
    - Answer/result: An old table `puns` (without RLS) was removed, so that only our seven tables remain.
-3. "Vi tänkte ha random hemsidor och länka till dessa då det är ett skolprojekt" (We thought we'd use random websites and link to them, since it's a school project)
+3. "We thought we'd use random websites and link to them, since it's a school project"
    - Answer/result: `next.config.ts` now allows images from every https site (`hostname: "**"`).
-4. "Bekräftade att jag uppdaterat setup … med nya bildadresser och även lagt in dem i supabase" (Confirmed that I've updated setup … with new image addresses and also added them in Supabase)
+4. "Confirmed that I've updated setup … with new image addresses and also added them in Supabase"
    - Answer/result: The AI checked that the file and the database have the same 40 addresses, removed a `$0` from a link and found an image that responded 403. We replaced that image.
 
 ## What we built
@@ -21,7 +23,7 @@ Lottie started setting up the project on her computer with Claude, but her compu
 - `lib/db.ts`, which connects the server to the database
 - `.env.example` with every environment variable without values
 - Vitest with a test that fetches `/` and checks status 200, "Korka Upp" and the type menu
-- The layout: top banner, header with logo, search field, type menu, Favoriter, Logga in, cart icon and footer
+- The layout: top banner, header with logo, search field, type menu, Favorites, Log in, cart icon and footer
 - A temporary home page (the real one is built in ticket 08)
 
 ## What went well

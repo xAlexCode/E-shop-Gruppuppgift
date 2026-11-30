@@ -9,7 +9,7 @@ export async function POST(request: Request) {
   const { error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
-    return Response.json({ error: "Fel mejl eller lösenord" }, { status: 401 });
+    return Response.json({ error: "Wrong email or password" }, { status: 401 });
   }
 
   return Response.json({ ok: true }, { status: 200 });

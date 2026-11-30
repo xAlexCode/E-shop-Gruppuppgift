@@ -18,15 +18,15 @@ The touchpoint `hasPurchased(userId, productId)`, which P needs in 09 to let onl
 **Owner:** Orders   **User stories:** O1   **Blocked by:** 04, 07
 
 ### What to build
-A visitor can add wines to the cart from the cards (one bottle) and from the product page (a chosen quantity 1–12), see the number of bottles in the header, and change or remove rows on `/varukorg`. The cart is saved in the browser and stays after a reload. `/varukorg` fetches current names and prices from the server. O adds the button to `ProductCard` (agreed in the touchpoints) and gives P an `AddToCartButton` to put on the product page. The cart page follows the mockup, but the summary shows the shipping 59 kr instead of the text about free shipping.
+A visitor can add wines to the cart from the cards (one bottle) and from the product page (a chosen quantity 1–12), see the number of bottles in the header, and change or remove rows on `/cart`. The cart is saved in the browser and stays after a reload. `/cart` fetches current names and prices from the server. O adds the button to `ProductCard` (agreed in the touchpoints) and gives P an `AddToCartButton` to put on the product page. The cart page follows the mockup, but the summary shows the shipping 59 SEK instead of the text about free shipping.
 
 ### Acceptance criteria
-- [ ] The product page has a quantity field (1–12) and "Lägg i varukorg"; the cards have "Lägg i varukorg" for one bottle
+- [ ] The product page has a quantity field (1–12) and "Add to cart"; the cards have "Add to cart" for one bottle
 - [ ] If the wine is already in the cart, the quantity increases, never above 12
 - [ ] The header shows the number of bottles in the cart, even after the page has been reloaded
-- [ ] `/varukorg` shows image, name, vintage, unit price, quantity with +/−, Ta bort, row total, shipping 59 kr and total
+- [ ] `/cart` shows image, name, vintage, unit price, quantity with +/−, Remove, row total, shipping 59 SEK and total
 - [ ] `GET /api/products?ids=…` with known ids responds `200` with name, price, vintage and image
-- [ ] An empty cart shows "Din varukorg är tom" and a link to `/viner`
+- [ ] An empty cart shows "Your cart is empty" and a link to `/wines`
 - [ ] Error case: `GET /api/products?ids=…` with an unknown id responds `400`
 
 ### Done when
@@ -36,13 +36,13 @@ A visitor can add wines to the cart from the cards (one bottle) and from the pro
 **Owner:** Orders   **User stories:** O5   **Blocked by:** 01
 
 ### What to build
-On the first visit a box covers the page and asks whether the visitor is 20 or older. Ja is saved in a cookie for 30 days so that the question doesn't come back; Nej shows a message and saves nothing. The server reads the cookie, so someone who has already answered Ja never sees the box flash.
+On the first visit a box covers the page and asks whether the visitor is 20 or older. Yes is saved in a cookie for 30 days so that the question doesn't come back; No shows a message and saves nothing. The server reads the cookie, so someone who has already answered Yes never sees the box flash.
 
 ### Acceptance criteria
-- [ ] On the first visit a box covers the page: "Du måste ha fyllt 20 år för att handla vin. Har du fyllt 20?" with Ja and Nej
-- [ ] Ja closes the box and saves the cookie `age_ok` for 30 days; after a reload the box isn't shown
+- [ ] On the first visit a box covers the page: "You must be 20 or older to buy wine. Are you 20 or older?" with Yes and No
+- [ ] Yes closes the box and saves the cookie `age_ok` for 30 days; after a reload the box isn't shown
 - [ ] A page fetched with the cookie `age_ok=1` doesn't contain the question
-- [ ] Error case: Nej shows "Du behöver vara 20 år för att besöka sidan." and saves no cookie, so the question comes back on reload
+- [ ] Error case: No shows "You need to be 20 to visit this site." and saves no cookie, so the question comes back on reload
 
 ### Done when
 - [ ] Every criterion passes, checked by hand, and the tests and the build pass
@@ -51,15 +51,15 @@ On the first visit a box covers the page and asks whether the visitor is 20 or o
 **Owner:** Orders   **User stories:** O2   **Blocked by:** 02, 11
 
 ### What to build
-A visitor orders the cart on `/kassa`, as a guest or logged in. The form has three sections in the mockup's style (Dina uppgifter, Leverans, Betalning), the 20-year checkbox and "Lägg beställning", and "Din beställning" shows the summary. The server checks everything, calculates the total with the prices in the database plus 59 kr shipping, and saves the order with the status mottagen. After the purchase the cart is emptied and the customer is sent to the confirmation page. Errors are shown in the form.
+A visitor orders the cart on `/checkout`, as a guest or logged in. The form has three sections in the mockup's style (Your details, Delivery, Payment), the 20-year checkbox and "Place order", and "Your order" shows the summary. The server checks everything, calculates the total with the prices in the database plus 59 SEK shipping, and saves the order with the status received. After the purchase the cart is emptied and the customer is sent to the confirmation page. Errors are shown in the form.
 
 ### Acceptance criteria
-- [ ] `/kassa` shows Dina uppgifter (name, email, street address, postal code, city), Leverans ("Hemleverans, 59 kr") and Betalning (Kort, Faktura, Swish), plus the 20-year checkbox and "Lägg beställning"
-- [ ] A guest sees "Fortsätt som gäst" and "Logga in"; a logged-in customer doesn't see them, and name and email are filled in
-- [ ] `POST /api/orders` with a valid cart and valid fields responds `201` with the order's id, and the total is the sum of the items plus 59 kr
+- [ ] `/checkout` shows Your details (name, email, street address, postal code, city), Delivery ("Home delivery, 59 SEK") and Payment (Card, Invoice, Swish), plus the 20-year checkbox and "Place order"
+- [ ] A guest sees "Continue as guest" and "Log in"; a logged-in customer doesn't see them, and name and email are filled in
+- [ ] `POST /api/orders` with a valid cart and valid fields responds `201` with the order's id, and the total is the sum of the items plus 59 SEK
 - [ ] A logged-in customer's order is linked to the account
 - [ ] After the purchase the cart is emptied and the customer is sent to `/order/[uuid]`
-- [ ] With an empty cart `/kassa` shows "Din varukorg är tom" and a link to `/viner`
+- [ ] With an empty cart `/checkout` shows "Your cart is empty" and a link to `/wines`
 - [ ] Error case: `POST /api/orders` without the 20-year checkbox ticked responds `400`, and the form shows the error
 
 ### Done when
@@ -73,7 +73,7 @@ After the purchase the customer sees their order on `/order/[uuid]`. A guest ord
 
 ### Acceptance criteria
 - [ ] `/order/[uuid]` shows the order number (e.g. #1042), date, wines, quantity, unit price, shipping, total, payment method and delivery address
-- [ ] A guest order is shown to anyone with the link, and shows "Skapa ett konto nästa gång, så sparas dina ordrar och favoriter." with a link to `/registrera`
+- [ ] A guest order is shown to anyone with the link, and shows "Create an account next time, and your orders and favorites are saved." with a link to `/register`
 - [ ] An account order is shown to the logged-in owner
 - [ ] Error case: an account order opened without being logged in as the owner responds `404`
 
@@ -84,14 +84,14 @@ After the purchase the customer sees their order on `/order/[uuid]`. A guest ord
 **Owner:** Orders   **User stories:** O4   **Blocked by:** 02, 05
 
 ### What to build
-A logged-in customer sees their orders on `/konto/ordrar`, with the account menu from 05, and can open each order. Guest orders with the same email are not shown. The page checks the login itself.
+A logged-in customer sees their orders on `/account/orders`, with the account menu from 05, and can open each order. Guest orders with the same email are not shown. The page checks the login itself.
 
 ### Acceptance criteria
-- [ ] `/konto/ordrar` shows the customer's orders with date, order number, number of bottles and total, newest first
+- [ ] `/account/orders` shows the customer's orders with date, order number, number of bottles and total, newest first
 - [ ] A click on an order opens `/order/[uuid]`
 - [ ] Guest orders with the same email are not shown
-- [ ] Without orders the page shows "Du har inga ordrar än" and a link to `/viner`
-- [ ] Error case: a logged-out visitor is sent to `/logga-in`
+- [ ] Without orders the page shows "You have no orders yet" and a link to `/wines`
+- [ ] Error case: a logged-out visitor is sent to `/login`
 
 ### Done when
 - [ ] Every criterion passes, checked by hand, and the tests and the build pass
