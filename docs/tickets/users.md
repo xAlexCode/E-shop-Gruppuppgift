@@ -23,13 +23,13 @@ A customer can log in with email and password on `/logga-in` and log out again. 
 A logged-in customer sees their profile on `/konto`: name, email and when the account was created, and can log out from there. The ticket also builds the touchpoint the account menu, with links to Mitt konto, Mina ordrar, Mina favoriter and Mina recensioner, which P and O put on their account pages. The page checks the login itself.
 
 ### Acceptance criteria
-- [ ] `/konto` shows name, email and "Medlem sedan <date>"
-- [ ] The account menu links to `/konto`, `/konto/ordrar`, `/favoriter` and `/konto/recensioner`
-- [ ] "Logga ut" logs the customer out and sends them to `/`
-- [ ] Error case: a logged-out visitor who opens `/konto` is sent to `/logga-in`
+- [x] `/konto` shows name, email and "Medlem sedan <date>"
+- [x] The account menu links to `/konto`, `/konto/ordrar`, `/favoriter` and `/konto/recensioner`
+- [x] "Logga ut" logs the customer out and sends them to `/`
+- [x] Error case: a logged-out visitor who opens `/konto` is sent to `/logga-in`
 
 ### Done when
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 16: Create an account
 **Owner:** Users   **User stories:** A2   **Blocked by:** 02
