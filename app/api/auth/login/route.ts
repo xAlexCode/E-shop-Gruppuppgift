@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 
-// POST /api/auth/login med { email, password }
-// 200 och en inloggningscookie, eller 401 om mejl eller lösenord är fel.
+// POST /api/auth/login with { email, password }
+// 200 and a login cookie, or 401 if the email or password is wrong.
 export async function POST(request: Request) {
   const { email, password } = await request.json();
 

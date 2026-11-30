@@ -1,5 +1,5 @@
-// De sju vintyperna. `value` sparas i databasen och används i URL:en (?typ=rott),
-// `label` är det som visas för kunden.
+// The seven wine types. `value` is stored in the database and used in the URL (?typ=rott),
+// `label` is what the customer sees.
 export const WINE_TYPES = [
   { value: "rott", label: "Rött" },
   { value: "vitt", label: "Vitt" },

@@ -1,25 +1,25 @@
-# <NN>: <ticketens titel>
+# <NN>: <the ticket's title>
 
-**Ägare:** <namn/roll>   **Gren:** `<NN>-<namn>`   **Datum:** <ÅÅÅÅ-MM-DD>
+**Owner:** <name/role>   **Branch:** `<NN>-<name>`   **Date:** <YYYY-MM-DD>
 
-## Prompter
-Det vi skrev till AI:n, i ordning. Kopiera eller sammanfatta kort.
+## Prompts
+What we wrote to the AI, in order. Copy or summarise briefly.
 
 1. "<prompt>"
-   - Svar/resultat: <vad AI:n gjorde eller föreslog>
+   - Answer/result: <what the AI did or suggested>
 
-## Vad vi byggde
-- <det som nu fungerar, sett från användaren>
+## What we built
+- <what works now, seen from the user's side>
 
-## Problem och hur vi löste dem
-- <problem> → <lösning>
+## Problems and how we solved them
+- <problem> → <solution>
 
-## Egna beslut
-- <något vi valde själva eller ändrade i AI:ns förslag, och varför>
+## Our own decisions
+- <something we chose ourselves or changed in the AI's suggestion, and why>
 
-## Kontroll
-- [ ] `npm test` går igenom
-- [ ] `npm run build` går igenom
-- [ ] `npm run lint` går igenom
-- [ ] Kontrollerat för hand i webbläsaren: <vad vi klickade på>
-- [ ] Testet sett misslyckas en gång: <hur vi bröt koden>
+## Check
+- [ ] `npm test` passes
+- [ ] `npm run build` passes
+- [ ] `npm run lint` passes
+- [ ] Checked by hand in the browser: <what we clicked>
+- [ ] Test seen failing once: <how we broke the code>

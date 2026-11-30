@@ -3,9 +3,9 @@ import { Suspense } from "react";
 import { WINE_TYPES } from "@/lib/wine-types";
 import { getUser } from "@/lib/auth";
 
-// Headern som syns på alla sidor. Allt här är vanliga länkar och ett
-// GET-formulär, så den behöver ingen JavaScript.
-// O lägger in antal flaskor i ticket 11.
+// The header shown on every page. Everything here is plain links and a
+// GET form, so it needs no JavaScript.
+// O adds the number of bottles in ticket 11.
 export default function Header() {
   return (
     <header className="border-b border-line">
@@ -40,8 +40,8 @@ export default function Header() {
             <HeartIcon />
             <span className="hidden sm:inline">Favoriter</span>
           </Link>
-          {/* Kontolänken läser inloggningen och visas när den är klar.
-              Under tiden syns bara ikonen, resten av headern väntar inte. */}
+          {/* The account link reads the login and shows up when it is ready.
+              Meanwhile only the icon is shown; the rest of the header doesn't wait. */}
           <Suspense fallback={<UserIcon />}>
             <AccountLink />
           </Suspense>
@@ -54,7 +54,7 @@ export default function Header() {
         </nav>
       </div>
 
-      {/* Typmenyn scrollar i sidled på mobil i stället för att brytas */}
+      {/* The type menu scrolls sideways on mobile instead of wrapping */}
       <nav className="mx-auto flex max-w-6xl gap-6 overflow-x-auto whitespace-nowrap border-t border-line px-4 py-3 text-sm sm:px-6">
         <Link href="/viner" className="font-medium">
           Alla viner
@@ -69,7 +69,7 @@ export default function Header() {
   );
 }
 
-// Inloggad kund ser "Mitt konto", alla andra "Logga in"
+// A logged-in customer sees "Mitt konto", everyone else "Logga in"
 async function AccountLink() {
   const user = await getUser();
 

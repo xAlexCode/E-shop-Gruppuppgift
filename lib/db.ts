@@ -1,7 +1,7 @@
 import postgres from "postgres";
 
-// En anslutning till Supabase-databasen som hela servern delar.
-// Adressen kommer från DATABASE_URL i .env och används bara på servern.
+// One connection to the Supabase database, shared by the whole server.
+// The address comes from DATABASE_URL in .env and is only used on the server.
 const sql = postgres(process.env.DATABASE_URL!);
 
 export default sql;

@@ -1,13 +1,13 @@
--- Korka Upp: tabeller och testdata.
--- Kör hela filen i Supabase → SQL Editor.
+-- Korka Upp: tables and test data.
+-- Run the whole file in Supabase → SQL Editor.
 --
--- OBS: raderna nedan tar bort tabellerna och all data i dem, även ordrar,
--- favoriter och recensioner. Kör bara om filen under dag 1, innan någon
--- har riktig data i appen.
+-- NOTE: the lines below drop the tables and all data in them, including orders,
+-- favourites and reviews. Only rerun the file on day 1, before anyone
+-- has real data in the app.
 drop table if exists reviews, favorites, order_items, orders, profiles, products, producers cascade;
 
 -- ---------------------------------------------------------------------------
--- Tabeller (se docs/ER.md)
+-- Tables (see docs/ER.md)
 -- ---------------------------------------------------------------------------
 
 create table producers (
@@ -86,8 +86,8 @@ create table reviews (
   unique (user_id, product_id)
 );
 
--- Row level security på, utan policies: webbläsaren når inga tabeller direkt.
--- All åtkomst går via servern och lib/db.ts.
+-- Row level security on, with no policies: the browser can't reach any table directly.
+-- All access goes through the server and lib/db.ts.
 alter table producers enable row level security;
 alter table products enable row level security;
 alter table profiles enable row level security;
@@ -97,7 +97,7 @@ alter table favorites enable row level security;
 alter table reviews enable row level security;
 
 -- ---------------------------------------------------------------------------
--- Testdata: producenter
+-- Test data: producers
 -- ---------------------------------------------------------------------------
 
 insert into producers (id, name, country) values
@@ -122,26 +122,26 @@ insert into producers (id, name, country) values
   (19, 'Domaine Weinbach', 'Frankrike'),
   (20, 'Codorníu', 'Spanien');
 
--- Nästa producent som läggs till utan id får id 21.
+-- The next producer added without an id gets id 21.
 select setval(pg_get_serial_sequence('producers', 'id'), 20);
 
 -- ---------------------------------------------------------------------------
--- Testdata: viner
+-- Test data: wines
 --
--- BYT image_url: varje vin har en tillfällig adress. Ersätt den med en riktig
--- bildlänk från images.unsplash.com eller upload.wikimedia.org (högerklicka
--- på bilden → Kopiera bildadress). Andra sajter måste först läggas till i
+-- REPLACE image_url: every wine has a temporary address. Replace it with a real
+-- image link from images.unsplash.com or upload.wikimedia.org (right-click
+-- the image → Copy image address). Other sites must first be added to
 -- next.config.ts.
 --
--- Fördelning: rad 1–13 (person 1), 14–27 (person 2), 28–40 (person 3).
--- created_at skiljer sig per vin, så att "de fyra nyaste" på startsidan blir
--- tydligt (lägst antal dagar = nyast).
+-- Split: rows 1–13 (person 1), 14–27 (person 2), 28–40 (person 3).
+-- created_at differs per wine, so that "the four newest" on the home page is
+-- clear (fewest days = newest).
 -- ---------------------------------------------------------------------------
 
 insert into products
   (slug, name, type, producer_id, country, region, grape, vintage, price, volume_ml, alcohol, body, sweetness, tannin, acidity, food_pairing, description, image_url, created_at)
 values
-  -- Rött
+  -- Red (rott)
   ('chianti-classico-2022', 'Chianti Classico', 'rott', 1, 'Italien', 'Toscana', 'Sangiovese', 2022, 149, 750, 13.5, 4, 1, 3, 4,
    'Grillat, pasta med tomatsås, lagrade ostar',
    'Ett uttrycksfullt rött vin med härlig balans och en lång, elegant avslutning. Ett vin att samlas kring, från första skålen till sista samtalet.',
@@ -190,13 +190,13 @@ values
    'Oxfilé, lagrade ostar',
    'Tät och kraftfull med mörk frukt, choklad och ek.',
    'https://vinparkch-21644.kxcdn.com/wp-content/uploads/2024/02/red_placeholder.jpg', now() - interval '29 days'),
-  -- Saknar årgång, region, smakvärden och matpassning (testar "Utan årgång" och dolda fält)
+  -- No vintage, region, taste values or food pairing (tests "Utan årgång" and hidden fields)
   ('santa-cristina-rosso', 'Santa Cristina Rosso', 'rott', 1, 'Italien', null, 'Cuvée', null, 79, 750, 13.0, null, null, null, null,
    null,
    'Ett enkelt och fruktigt rött vin för vardagen.',
    'https://www.dryckeslaget.com/tuotekuvat/1200x1200/Santa%20Cristina%20Toscana%20IGP%20trocken.jpg', now() - interval '28 days'),
 
-  -- Vitt
+  -- White (vitt)
   ('sancerre-les-baronnes-2023', 'Sancerre Les Baronnes', 'vitt', 3, 'Frankrike', 'Loire', 'Sauvignon Blanc', 2023, 229, 750, 12.5, 2, 1, null, 5,
    'Skaldjur, getost',
    'Krispig Sancerre med citrus, krusbär och mineralitet.',
@@ -234,7 +234,7 @@ values
    'Frisk och örtig med citrus och en lätt bitterhet i avslutningen.',
    'https://dittvin.se/cdn/shop/files/Condominio-Verdejo-2023_b11.jpg?v=1758801090', now() - interval '19 days'),
 
-  -- Rosé
+  -- Rosé (rose)
   ('cotes-de-provence-2023', 'Côtes de Provence', 'rose', 4, 'Frankrike', 'Provence', 'Grenache', 2023, 179, 750, 12.5, 2, 1, null, 4,
    'Sallad, skaldjur, sommarmat',
    'Ljus och torr rosé med jordgubbar, persika och en frisk avslutning.',
@@ -252,7 +252,7 @@ values
    'Krispig rosé av Pinot Noir med röda vinbär och mineralitet.',
    'https://winesf.com/cdn/shop/files/2023-daniel-reverdy-sancerre-rose_600x.jpg?v=1741991424', now() - interval '15 days'),
 
-  -- Mousserande
+  -- Sparkling (mousserande)
   ('prosecco-superiore-2023', 'Prosecco Superiore', 'mousserande', 5, 'Italien', 'Veneto', 'Glera', 2023, 139, 750, 11.0, 1, 2, null, 4,
    'Aperitif, tapas',
    'Livlig Prosecco med päron, äpple och fina bubblor.',
@@ -274,7 +274,7 @@ values
    'Fruktig och lätt Prosecco med citrus och honungsmelon.',
    'https://ik.imagekit.io/empirewine/item-uuid/17279-29D7000C.jpg?tr=f-jpg,c-at_max,bg-FFFFFF,b-20_FFFFFF,h-600,w-600', now() - interval '10 days'),
 
-  -- Dessertvin
+  -- Dessert wine (dessert)
   ('10-year-old-tawny', '10 Year Old Tawny', 'dessert', 10, 'Portugal', 'Douro', 'Cuvée', null, 299, 750, 20.0, 4, 4, null, 3,
    'Blåmögelost, choklad',
    'Nötig och mjuk portvin med torkad frukt, kola och kryddor.',
@@ -288,7 +288,7 @@ values
    'Söt och elegant med aprikos, honung och en frisk syra som balanserar sötman.',
    'https://pleasurewine.com/23845-superlarge_default/riesling-great-growth-geisberg-2019-maison-trimbach.jpg', now() - interval '7 days'),
 
-  -- Orange
+  -- Orange (orange)
   ('ribolla-gialla-2015', 'Ribolla Gialla', 'orange', 15, 'Italien', 'Friuli', 'Ribolla Gialla', 2015, 899, 750, 14.0, 4, 1, 2, 4,
    'Kryddig mat, lagrade ostar',
    'Skalmacererat i amforor, med torkad aprikos, te och en fast struktur.',
@@ -297,13 +297,13 @@ values
    'Viltfågel, svamp',
    'Komplext orangevin med apelsinskal, nötter och kryddor.',
    'https://static.wixstatic.com/media/563a4c_ab838d0c22a24dd2856632839f5d2ac9~mv2.png/v1/fill/w_568,h_500,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/563a4c_ab838d0c22a24dd2856632839f5d2ac9~mv2.png', now() - interval '5 days'),
-  -- Saknar matpassning (testar dolda fält)
+  -- No food pairing (tests hidden fields)
   ('gewurztraminer-maceration-2022', 'Gewurztraminer Macération', 'orange', 19, 'Frankrike', 'Alsace', 'Gewürztraminer', 2022, 249, 750, 13.0, 3, 1, 2, 3,
    null,
    'Aromatiskt orangevin med ros, litchi och en lätt strävhet.',
    'https://ardornaturalwines.com/cdn/shop/files/CyRD0q_96b30cee-b568-40aa-8c2c-074432158362_2048x.jpg?v=1690485578', now() - interval '4 days'),
 
-  -- Alkoholfritt
+  -- Alcohol-free (alkoholfritt)
   ('natureo-red-2022', 'Natureo Red', 'alkoholfritt', 16, 'Spanien', 'Katalonien', 'Cuvée', 2022, 79, 750, 0.5, 2, 2, 1, 3,
    'Pasta, pizza',
    'Alkoholfritt rött med mjuk, bärig frukt.',
@@ -312,7 +312,7 @@ values
    'Sallad, asiatiskt',
    'Alkoholfritt vitt med blommig doft och druvig sötma.',
    'https://eshop.culina.com.sg/cdn/shop/products/221020449619_2005MTS-D-W04017_1_RM_1600x1600-1_1200x1200.jpg?v=1675681051', now() - interval '2 days'),
-  -- Saknar årgång, smakvärden och matpassning (testar "Utan årgång" och dolda fält)
+  -- No vintage, taste values or food pairing (tests "Utan årgång" and hidden fields)
   ('zero-brut', 'Zero Brut', 'alkoholfritt', 20, 'Spanien', 'Penedès', 'Cuvée', null, 89, 750, 0.0, null, null, null, null,
    null,
    'Alkoholfria bubblor för den som vill skåla utan alkohol.',

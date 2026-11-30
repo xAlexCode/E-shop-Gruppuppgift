@@ -1,79 +1,79 @@
-# Användare (A)
+# Users (A)
 
-## 02: Logga in och ut
-**Owner:** Användare   **User stories:** A1   **Blocked by:** 01
+## 02: Log in and out
+**Owner:** Users   **User stories:** A1   **Blocked by:** 01
 
 ### What to build
-En kund kan logga in med e-post och lösenord på `/logga-in` och logga ut igen. Headern visar "Mitt konto" för en inloggad kund och "Logga in" annars. Ticketen bygger också touchpointen `getUser()`, som returnerar den inloggade kunden (`{ id, email, name }`) eller `null`, och som P och O använder på alla sidor och routes som kräver inloggning. Sidan följer mockupen, utan "Glömt lösenord?", och informationsrutan säger "Det här är ett skolprojekt. Använd inte ett lösenord du har på andra sidor."
+A customer can log in with email and password on `/logga-in` and log out again. The header shows "Mitt konto" for a logged-in customer and "Logga in" otherwise. The ticket also builds the touchpoint `getUser()`, which returns the logged-in customer (`{ id, email, name }`) or `null`, and which P and O use on every page and route that requires a login. The page follows the mockup, without "Glömt lösenord?", and the info box says "Det här är ett skolprojekt. Använd inte ett lösenord du har på andra sidor."
 
 ### Acceptance criteria
-- [x] `/logga-in` har e-post, lösenord, "Logga in" och länken "Ny här? Skapa ett konto"
-- [x] `POST /api/auth/login` med rätt uppgifter svarar `200`, och kunden skickas till `/konto`
-- [x] Inloggad visar headern "Mitt konto"; utloggad visar den "Logga in"
-- [x] `POST /api/auth/logout` svarar `200`, och headern visar "Logga in" igen
-- [x] Felfall: `POST /api/auth/login` med fel lösenord svarar `401`, och sidan visar "Fel mejl eller lösenord"
+- [x] `/logga-in` has email, password, "Logga in" and the link "Ny här? Skapa ett konto"
+- [x] `POST /api/auth/login` with the right details responds `200`, and the customer is sent to `/konto`
+- [x] Logged in, the header shows "Mitt konto"; logged out, it shows "Logga in"
+- [x] `POST /api/auth/logout` responds `200`, and the header shows "Logga in" again
+- [x] Error case: `POST /api/auth/login` with the wrong password responds `401`, and the page shows "Fel mejl eller lösenord"
 
 ### Done when
 - [x] Every criterion passes, checked by hand, and the tests and the build pass
 
-## 05: Min profil
-**Owner:** Användare   **User stories:** A3   **Blocked by:** 02
+## 05: My profile
+**Owner:** Users   **User stories:** A3   **Blocked by:** 02
 
 ### What to build
-En inloggad kund ser sin profil på `/konto`: namn, e-post och när kontot skapades, och kan logga ut därifrån. Ticketen bygger också touchpointen kontomenyn, med länkar till Mitt konto, Mina ordrar, Mina favoriter och Mina recensioner, som P och O lägger på sina kontosidor. Sidan kontrollerar själv inloggningen.
+A logged-in customer sees their profile on `/konto`: name, email and when the account was created, and can log out from there. The ticket also builds the touchpoint the account menu, with links to Mitt konto, Mina ordrar, Mina favoriter and Mina recensioner, which P and O put on their account pages. The page checks the login itself.
 
 ### Acceptance criteria
-- [ ] `/konto` visar namn, e-post och "Medlem sedan <datum>"
-- [ ] Kontomenyn länkar till `/konto`, `/konto/ordrar`, `/favoriter` och `/konto/recensioner`
-- [ ] "Logga ut" loggar ut kunden och skickar till `/`
-- [ ] Felfall: en utloggad besökare som öppnar `/konto` skickas till `/logga-in`
+- [ ] `/konto` shows name, email and "Medlem sedan <date>"
+- [ ] The account menu links to `/konto`, `/konto/ordrar`, `/favoriter` and `/konto/recensioner`
+- [ ] "Logga ut" logs the customer out and sends them to `/`
+- [ ] Error case: a logged-out visitor who opens `/konto` is sent to `/logga-in`
 
 ### Done when
 - [ ] Every criterion passes, checked by hand, and the tests and the build pass
 
-## 16: Skapa konto
-**Owner:** Användare   **User stories:** A2   **Blocked by:** 02
+## 16: Create an account
+**Owner:** Users   **User stories:** A2   **Blocked by:** 02
 
 ### What to build
-En besökare kan skapa ett konto på `/registrera` med namn, e-post och lösenord, och är inloggad direkt efteråt, utan mejlbekräftelse. Namnet sparas i kundens profil. Sidan följer mockupen, utan "Glömt lösenord?", med fältet "Lösenord" och knappen "Skapa konto".
+A visitor can create an account on `/registrera` with name, email and password, and is logged in right afterwards, without email confirmation. The name is saved in the customer's profile. The page follows the mockup, without "Glömt lösenord?", with the field "Lösenord" and the button "Skapa konto".
 
 ### Acceptance criteria
-- [ ] `/registrera` har namn, e-post, lösenord (minst 6 tecken), "Skapa konto" och länken "Har du redan ett konto? Logga in"
-- [ ] `POST /api/auth/register` med nya uppgifter svarar `201`; kunden är inloggad och skickas till `/konto`
-- [ ] Namnet visas på `/konto`
-- [ ] Felfall: ett mejl som redan finns svarar `400`, och sidan visar ett felmeddelande
+- [ ] `/registrera` has name, email, password (at least 6 characters), "Skapa konto" and the link "Har du redan ett konto? Logga in"
+- [ ] `POST /api/auth/register` with new details responds `201`; the customer is logged in and sent to `/konto`
+- [ ] The name is shown on `/konto`
+- [ ] Error case: an email that already exists responds `400`, and the page shows an error message
 
 ### Done when
 - [ ] Every criterion passes, checked by hand, and the tests and the build pass
 
-## 17: Spara favoriter
-**Owner:** Användare   **User stories:** A4   **Blocked by:** 02, 04, 07
+## 17: Save favourites
+**Owner:** Users   **User stories:** A4   **Blocked by:** 02, 04, 07
 
 ### What to build
-En inloggad kund kan klicka på hjärtat på ett vinkort eller på produktsidan för att spara vinet som favorit, och klicka igen för att ta bort det. Hjärtat är ifyllt för viner som redan är favoriter. En utloggad besökare som klickar skickas till `/logga-in`. A lägger in hjärtat i `ProductCard` (avtalat i touchpoints) och ger P en `FavoriteButton` att placera på produktsidan.
+A logged-in customer can click the heart on a wine card or on the product page to save the wine as a favourite, and click again to remove it. The heart is filled in for wines that already are favourites. A logged-out visitor who clicks is sent to `/logga-in`. A adds the heart to `ProductCard` (agreed in the touchpoints) and gives P a `FavoriteButton` to put on the product page.
 
 ### Acceptance criteria
-- [ ] Hjärtat finns på korten och på produktsidan
-- [ ] `POST /api/favorites` svarar `201`, och hjärtat blir ifyllt; efter omladdning är det fortfarande ifyllt
-- [ ] Att spara samma vin två gånger ger ändå bara en favorit
-- [ ] `DELETE /api/favorites/[productId]` svarar `200`, och hjärtat blir tomt
-- [ ] En utloggad besökare som klickar på hjärtat skickas till `/logga-in`
-- [ ] Felfall: `POST /api/favorites` utan inloggning svarar `401`
+- [ ] The heart is on the cards and on the product page
+- [ ] `POST /api/favorites` responds `201`, and the heart is filled in; after a reload it is still filled in
+- [ ] Saving the same wine twice still gives only one favourite
+- [ ] `DELETE /api/favorites/[productId]` responds `200`, and the heart is empty
+- [ ] A logged-out visitor who clicks the heart is sent to `/logga-in`
+- [ ] Error case: `POST /api/favorites` without a login responds `401`
 
 ### Done when
 - [ ] Every criterion passes, checked by hand, and the tests and the build pass
 
-## 18: Mina favoriter
-**Owner:** Användare   **User stories:** A5   **Blocked by:** 17
+## 18: My favourites
+**Owner:** Users   **User stories:** A5   **Blocked by:** 17
 
 ### What to build
-En inloggad kund ser sina favoritviner som kort på `/favoriter`, dit headerns "Favoriter" leder, och kan ta bort dem med hjärtat. Utan favoriter visar sidan mockupens tomma läge. Sidan kontrollerar själv inloggningen.
+A logged-in customer sees their favourite wines as cards on `/favoriter`, where the header's "Favoriter" leads, and can remove them with the heart. Without favourites the page shows the mockup's empty state. The page checks the login itself.
 
 ### Acceptance criteria
-- [ ] `/favoriter` visar kundens favoritviner som kort; headerns "Favoriter" leder hit
-- [ ] Ett klick på hjärtat tar bort vinet från sidan
-- [ ] En utloggad besökare skickas till `/logga-in`
-- [ ] Felfall: utan favoriter visar sidan "Dina framtida favoriter väntar. Tryck på hjärtat vid ett vin för att spara det här." och knappen "Hitta en favorit" till `/viner`
+- [ ] `/favoriter` shows the customer's favourite wines as cards; the header's "Favoriter" leads here
+- [ ] A click on the heart removes the wine from the page
+- [ ] A logged-out visitor is sent to `/logga-in`
+- [ ] Error case: without favourites the page shows "Dina framtida favoriter väntar. Tryck på hjärtat vid ett vin för att spara det här." and the button "Hitta en favorit" to `/viner`
 
 ### Done when
 - [ ] Every criterion passes, checked by hand, and the tests and the build pass

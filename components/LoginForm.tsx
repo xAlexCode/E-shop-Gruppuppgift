@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-// Formuläret på /logga-in. Skickar uppgifterna till POST /api/auth/login
-// och skickar kunden till /konto, eller visar felet.
+// The form on /logga-in. Sends the details to POST /api/auth/login
+// and sends the customer to /konto, or shows the error.
 export default function LoginForm() {
   const router = useRouter();
   const [error, setError] = useState("");
@@ -28,7 +28,7 @@ export default function LoginForm() {
     }
 
     router.push("/konto");
-    // Hämtar om headern från servern så att den visar "Mitt konto"
+    // Refetches the header from the server so that it shows "Mitt konto"
     router.refresh();
   }
 

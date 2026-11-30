@@ -1,8 +1,8 @@
 import { defineConfig } from "vitest/config";
 import { loadEnv } from "vite";
 
-// Vitest läser inte .env själv. loadEnv hämtar alla variabler därifrån
-// (tredje argumentet "" betyder: inte bara de som börjar med VITE_).
+// Vitest doesn't read .env by itself. loadEnv loads every variable from it
+// (the third argument "" means: not only those starting with VITE_).
 export default defineConfig(({ mode }) => ({
   test: {
     env: loadEnv(mode, process.cwd(), ""),

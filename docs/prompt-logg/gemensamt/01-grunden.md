@@ -1,45 +1,45 @@
-# 01: Grunden
+# 01: The foundation
 
-**Ägare:** Alla/Alexandra   **Gren:** `01-grunden`   **Datum:** 2026-11-27
+**Owner:** Everyone/Alexandra   **Branch:** `01-grunden`   **Date:** 2026-11-27
 
-## Bakgrund
-Lottie började bygga upp projektet på sin dator med Claude, men hennes dator krånglade, så vi bestämde oss för att Alexandra skulle göra om projektet med Claude på sin dator. Alexandra skapade ett projekt i Supabase och startade ticket 01.
+## Background
+Lottie started setting up the project on her computer with Claude, but her computer had problems, so we decided that Alexandra would redo the project with Claude on her computer. Alexandra created a project in Supabase and started ticket 01.
 
-## Prompter
-1. "Okej då kan vi börja med ticket 01"
-   - Svar/resultat: AI:n gjorde en plan för ticketen och väntade på vårt OK innan den skrev kod.
-2. "ta bort puns table"
-   - Svar/resultat: En gammal tabell `puns` (utan RLS) togs bort, så att bara våra sju tabeller finns kvar.
-3. "Vi tänkte ha random hemsidor och länka till dessa då det är ett skolprojekt"
-   - Svar/resultat: `next.config.ts` tillåter nu bilder från alla https-sajter (`hostname: "**"`).
-4. "Bekräftade att jag uppdaterat setup … med nya bildadresser och även lagt in dem i supabase"
-   - Svar/resultat: AI:n kontrollerade att filen och databasen har samma 40 adresser, tog bort ett `$0` i en länk och hittade en bild som svarade 403. Vi bytte den bilden.
+## Prompts
+1. "Okej då kan vi börja med ticket 01" (OK, then we can start with ticket 01)
+   - Answer/result: The AI made a plan for the ticket and waited for our OK before writing code.
+2. "ta bort puns table" (remove the puns table)
+   - Answer/result: An old table `puns` (without RLS) was removed, so that only our seven tables remain.
+3. "Vi tänkte ha random hemsidor och länka till dessa då det är ett skolprojekt" (We thought we'd use random websites and link to them, since it's a school project)
+   - Answer/result: `next.config.ts` now allows images from every https site (`hostname: "**"`).
+4. "Bekräftade att jag uppdaterat setup … med nya bildadresser och även lagt in dem i supabase" (Confirmed that I've updated setup … with new image addresses and also added them in Supabase)
+   - Answer/result: The AI checked that the file and the database have the same 40 addresses, removed a `$0` from a link and found an image that responded 403. We replaced that image.
 
-## Vad vi byggde
-- Sju tabeller i Supabase enligt `docs/ER.md`, med RLS påslaget och inga policies
-- Testdata: 20 producenter och 40 viner av alla sju typerna, där 6 viner saknar årgång
-- `lib/db.ts` som kopplar servern till databasen
-- `.env.example` med alla miljövariabler utan värden
-- Vitest med ett test som hämtar `/` och kontrollerar status 200, "Korka Upp" och typmenyn
-- Layouten: topbanner, header med logga, sökfält, typmeny, Favoriter, Logga in, varukorgsikon och footer
-- En tillfällig startsida (den riktiga byggs i ticket 08)
+## What we built
+- Seven tables in Supabase as in `docs/ER.md`, with RLS on and no policies
+- Test data: 20 producers and 40 wines of all seven types, where 6 wines have no vintage
+- `lib/db.ts`, which connects the server to the database
+- `.env.example` with every environment variable without values
+- Vitest with a test that fetches `/` and checks status 200, "Korka Upp" and the type menu
+- The layout: top banner, header with logo, search field, type menu, Favoriter, Logga in, cart icon and footer
+- A temporary home page (the real one is built in ticket 08)
 
-## Vad som gick bra
-Vi la in mycket information från början, men den var inte tillräckligt specificerad. Därför fick vi väldigt många grill-me-frågor (runt 40), och vi ställde följdfrågor på många av dem. Det gjorde att kraven blev tydligare innan någon kod skrevs.
+## What went well
+We put in a lot of information from the start, but it wasn't specific enough. So we got a great many grill-me questions (around 40), and we asked follow-up questions on many of them. That made the requirements clearer before any code was written.
 
-## Problem och hur vi löste dem
-- `npm run dev` skrev över vår `AGENTS.md` → Gruppens regler flyttades utanför Next.js-blocket (`<!-- BEGIN/END:nextjs-agent-rules -->`), så att de inte skrivs över igen.
-- En tabell `puns` låg kvar i databasen utan RLS → Vi tog bort den.
-- En bildlänk slutade på `$0` → `$0` togs bort.
-- En bild från raschvin.com svarade 403 → Vi bytte till en annan bild.
-- Claude missuppfattade hur produktbilderna skulle hanteras, eftersom vi inte var tydliga med att vi ville använda URL:er. Vi fick diskutera en stund med Claude för att rätta till det, och nu kan vi använda vilken bild-URL som helst.
+## Problems and how we solved them
+- `npm run dev` overwrote our `AGENTS.md` → The group's rules were moved outside the Next.js block (`<!-- BEGIN/END:nextjs-agent-rules -->`), so that they aren't overwritten again.
+- A table `puns` was left in the database without RLS → We removed it.
+- An image link ended in `$0` → `$0` was removed.
+- An image from raschvin.com responded 403 → We switched to another image.
+- Claude misunderstood how the product images should be handled, because we weren't clear that we wanted to use URLs. We had to discuss it with Claude for a while to set it right, and now we can use any image URL.
 
-## Egna beslut
-- Bilderna länkas från olika sajter på nätet i stället för att ligga i projektet. Det är inte optimalt, eftersom bildadresserna måste matas in manuellt i efterhand och länkar kan sluta fungera. Eftersom vi inte ska bygga någon adminpanel i nuläget fick det bli så för det här projektet.
+## Our own decisions
+- The images are linked from different sites on the web instead of being stored in the project. It isn't ideal, since the image addresses have to be entered by hand afterwards and links can stop working. Since we're not building an admin panel for now, that's how it is for this project.
 
-## Kontroll
-- [x] `npm test` går igenom
-- [x] `npm run build` går igenom
-- [x] `npm run lint` går igenom
-- [x] Kontrollerat för hand i webbläsaren: <vad vi klickade på>
-- [x] Testet sett misslyckas en gång: startsidan fick kasta ett fel, och testet svarade "expected 500 to be 200"
+## Check
+- [x] `npm test` passes
+- [x] `npm run build` passes
+- [x] `npm run lint` passes
+- [x] Checked by hand in the browser: <what we clicked>
+- [x] Test seen failing once: the home page was made to throw an error, and the test answered "expected 500 to be 200"

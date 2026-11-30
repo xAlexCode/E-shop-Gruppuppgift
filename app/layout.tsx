@@ -15,7 +15,7 @@ const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
 });
 
-// En sida som sätter sin egen titel får "<titel> | Korka Upp"
+// A page that sets its own title gets "<title> | Korka Upp"
 export const metadata: Metadata = {
   title: {
     default: "Korka Upp",
