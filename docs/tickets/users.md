@@ -38,13 +38,13 @@ A logged-in customer sees their profile on `/konto`: name, email and when the ac
 A visitor can create an account on `/registrera` with name, email and password, and is logged in right afterwards, without email confirmation. The name is saved in the customer's profile. The page follows the mockup, without "Glömt lösenord?", with the field "Lösenord" and the button "Skapa konto".
 
 ### Acceptance criteria
-- [ ] `/registrera` has name, email, password (at least 6 characters), "Skapa konto" and the link "Har du redan ett konto? Logga in"
-- [ ] `POST /api/auth/register` with new details responds `201`; the customer is logged in and sent to `/konto`
-- [ ] The name is shown on `/konto`
-- [ ] Error case: an email that already exists responds `400`, and the page shows an error message
+- [x] `/registrera` has name, email, password (at least 6 characters), "Skapa konto" and the link "Har du redan ett konto? Logga in"
+- [x] `POST /api/auth/register` with new details responds `201`; the customer is logged in and sent to `/konto`
+- [x] The name is shown on `/konto`
+- [x] Error case: an email that already exists responds `400`, and the page shows an error message
 
 ### Done when
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 17: Save favorites
 **Owner:** Users   **User stories:** A4   **Blocked by:** 02, 04, 07
