@@ -14,8 +14,8 @@ export default function Footer() {
           <p className="font-medium">Discover</p>
           <ul className="mt-4 space-y-3 text-sm">
             <li><Link href="/wines">All wines</Link></li>
-            <li><Link href="/wines?type=red">Red</Link></li>
-            <li><Link href="/wines?type=white">White</Link></li>
+            <li><Link href="/wines?type=rott">Red</Link></li>
+            <li><Link href="/wines?type=vitt">White</Link></li>
           </ul>
         </div>
 

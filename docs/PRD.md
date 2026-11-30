@@ -42,8 +42,8 @@ As a visitor, I want to see all wines as cards, so that I get an overview of the
 
 **P2. Filter, sort and search the wines**
 As a visitor, I want to filter by wine type, country, grape and price, sort and search, so that I quickly find a wine that suits me.
-- [ ] `/wines?type=red` shows only red wines, and the heading becomes "Red"
-- [ ] `/wines?country=france&price=150-250` shows only French wines for 150–250 SEK
+- [ ] `/wines?type=rott` shows only red wines, and the heading becomes "Red"
+- [ ] `/wines?country=frankrike&price=150-250` shows only French wines for 150–250 SEK
 - [ ] The price ranges are under 100, 100–150, 150–250, 250–500 and 500+
 - [ ] `/wines?grape=…` shows only wines with that grape
 - [ ] `/wines?sort=price-asc` and `sort=price-desc` sort by price; without `sort` the list is sorted by name A–Z
@@ -65,7 +65,7 @@ As a visitor, I want a home page that shows ways into the range, so that I know 
 - [ ] `/` shows a hero with a search field; a search for "rioja" leads to `/wines?q=rioja`
 - [ ] The seven types are shown as circles that link to `/wines?type=…`
 - [ ] The four most recently added wines are shown as cards, and "See all wines" leads to `/wines`
-- [ ] The card "Big reds. Small prices." leads to `/wines?type=red&price=100-150`
+- [ ] The card "Big reds. Small prices." leads to `/wines?type=rott&price=100-150`
 - [ ] The card "Good wines. Glowing evenings." leads to `/wines?q=grill`
 - [ ] Error case: a collection link with no hits shows "No wines match your filters" on `/wines`
 
@@ -172,7 +172,7 @@ As a logged-in customer, I want to see all my favorites, so that I can buy them 
 | Method | Route | Takes | Who may call it | Status codes |
 |---|---|---|---|---|
 | GET | `/api/products?ids=1,2` | comma-separated product ids | Everyone | `200` name, price, vintage, image, slug per id · `400` unknown or invalid id |
-| POST | `/api/orders` | `{ items: [{ productId, quantity }], name, email, street, postalCode, city, paymentMethod: "card" \| "invoice" \| "swish", ageConfirmed }` | Everyone (a logged-in customer's order gets `user_id`) | `201` `{ id }` · `400` empty cart, unknown wine, quantity outside 1–12, missing field, postal code that isn't 5 digits, invalid payment method or `ageConfirmed` not `true` |
+| POST | `/api/orders` | `{ items: [{ productId, quantity }], name, email, street, postalCode, city, paymentMethod: "kort" \| "faktura" \| "swish", ageConfirmed }` | Everyone (a logged-in customer's order gets `user_id`) | `201` `{ id }` · `400` empty cart, unknown wine, quantity outside 1–12, missing field, postal code that isn't 5 digits, invalid payment method or `ageConfirmed` not `true` |
 | POST | `/api/reviews` | `{ productId, rating, text? }` | Logged-in customer who has bought the wine | `201` · `400` rating outside 1–5 or text over 1,000 characters · `401` not logged in · `403` hasn't bought the wine · `409` has already reviewed the wine |
 | POST | `/api/auth/register` | `{ name, email, password }` | Everyone | `201` logged in · `400` missing field, password under 6 characters or an email that already exists |
 | POST | `/api/auth/login` | `{ email, password }` | Everyone | `200` logged in · `401` wrong email or password |
@@ -202,9 +202,9 @@ The integration tests run with Vitest against `npm run dev`. Every test goes thr
 | Story | What the test checks |
 |---|---|
 | P1 | `/wines` responds `200` and contains a known wine; a wine without a vintage shows "Non-vintage" |
-| P2 | `/wines?type=red` contains a red and no white wine; `?q=…` finds a wine by producer; filters with no hits show "No wines match your filters" |
+| P2 | `/wines?type=rott` contains a red and no white wine; `?q=…` finds a wine by producer; filters with no hits show "No wines match your filters" |
 | P3 | `/wines/[slug]` for a known wine responds `200` and shows name and price; an unknown slug responds `404` |
-| P4 | `/` responds `200` and contains the links to `/wines?type=red&price=100-150` and `/wines?q=grill` |
+| P4 | `/` responds `200` and contains the links to `/wines?type=rott&price=100-150` and `/wines?q=grill` |
 | P5 | `POST /api/reviews` responds `201` after a test order with the wine, `403` without a purchase, and `409` for a second review |
 | P6 | `/account/reviews` without a login sends to `/login`; logged in, it shows a test review |
 | O1 | `GET /api/products?ids=…` responds `200` with the right price; an unknown id responds `400` |

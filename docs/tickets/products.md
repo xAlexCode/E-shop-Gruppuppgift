@@ -22,8 +22,8 @@ A visitor sees all wines as cards on `/wines`, sorted by name, and can click thr
 A visitor can narrow the list on `/wines` by wine type, country, grape and price, sort it and search. Everything is in the URL, so a filtered list can be shared as a link and works without JavaScript. The page shows the number of hits, chips for active filters and "Clear". On mobile the filter panel folds up under the heading "Filter".
 
 ### Acceptance criteria
-- [ ] `/wines?type=red` shows only red wines, and the heading becomes "Red"
-- [ ] `/wines?country=france&price=150-250` shows only French wines for 150–250 SEK
+- [ ] `/wines?type=rott` shows only red wines, and the heading becomes "Red"
+- [ ] `/wines?country=frankrike&price=150-250` shows only French wines for 150–250 SEK
 - [ ] The price ranges are under 100, 100–150, 150–250, 250–500 and 500+
 - [ ] `/wines?grape=…` shows only wines with that grape
 - [ ] `/wines?sort=price-asc` and `sort=price-desc` sort by price; without `sort` the list is sorted by name A–Z
@@ -61,7 +61,7 @@ A visitor is met by the home page from the mockup: a hero with a search field an
 - [ ] `/` shows a hero with a search field; a search for "rioja" leads to `/wines?q=rioja`
 - [ ] The seven types are shown as circles that link to `/wines?type=…`
 - [ ] The four most recently added wines are shown as cards, and "See all wines" leads to `/wines`
-- [ ] The card "Big reds. Small prices." leads to `/wines?type=red&price=100-150`
+- [ ] The card "Big reds. Small prices." leads to `/wines?type=rott&price=100-150`
 - [ ] The card "Good wines. Glowing evenings." leads to `/wines?q=grill`
 - [ ] Error case: a collection link with no hits shows "No wines match your filters" on `/wines`
 

@@ -51,7 +51,7 @@ On the first visit a box covers the page and asks whether the visitor is 20 or o
 **Owner:** Orders   **User stories:** O2   **Blocked by:** 02, 11
 
 ### What to build
-A visitor orders the cart on `/checkout`, as a guest or logged in. The form has three sections in the mockup's style (Your details, Delivery, Payment), the 20-year checkbox and "Place order", and "Your order" shows the summary. The server checks everything, calculates the total with the prices in the database plus 59 SEK shipping, and saves the order with the status received. After the purchase the cart is emptied and the customer is sent to the confirmation page. Errors are shown in the form.
+A visitor orders the cart on `/checkout`, as a guest or logged in. The form has three sections in the mockup's style (Your details, Delivery, Payment), the 20-year checkbox and "Place order", and "Your order" shows the summary. The server checks everything, calculates the total with the prices in the database plus 59 SEK shipping, and saves the order with the status mottagen. After the purchase the cart is emptied and the customer is sent to the confirmation page. Errors are shown in the form.
 
 ### Acceptance criteria
 - [ ] `/checkout` shows Your details (name, email, street address, postal code, city), Delivery ("Home delivery, 59 SEK") and Payment (Card, Invoice, Swish), plus the 20-year checkbox and "Place order"

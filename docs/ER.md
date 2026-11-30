@@ -89,15 +89,15 @@ erDiagram
 - `users` is Supabase's own `auth.users` and is not created in `db/setup.sql`
 - `producers.name` is unique
 - `products.slug` is unique
-- `products.type` is one of `red`, `white`, `rose`, `sparkling`, `dessert`, `orange`, `alcohol-free` (check)
+- `products.type` is one of `rott`, `vitt`, `rose`, `mousserande`, `dessert`, `orange`, `alkoholfritt` (check)
 - `products.price` and `products.volume_ml` are greater than 0 (check)
 - `products.body`, `sweetness`, `tannin` and `acidity` are between 1 and 5 when filled in (check)
 - `products.created_at` defaults to `now()`; the home page shows the four newest
 - Deleting a producer that has wines is blocked (`products.producer_id` on delete restrict)
 - `orders.id` defaults to `gen_random_uuid()`; `orders.order_number` is unique and counts up automatically (identity)
-- `orders.payment_method` is one of `card`, `invoice`, `swish` (check)
+- `orders.payment_method` is one of `kort`, `faktura`, `swish` (check)
 - `orders.postal_code` is five digits (check)
-- `orders.shipping` defaults to 59 and `orders.status` to `received`
+- `orders.shipping` defaults to 59 and `orders.status` to `mottagen`
 - Deleting a user sets `orders.user_id` to empty; the order stays (on delete set null)
 - Deleting an order deletes its order rows (`order_items.order_id` on delete cascade)
 - Deleting a wine that is on an order row is blocked (`order_items.product_id` on delete restrict)
@@ -107,3 +107,4 @@ erDiagram
 - `favorites` has the primary key `user_id` + `product_id`, so a wine can only be a favorite once per customer
 - `reviews` is unique on `user_id` + `product_id`, so a customer can only review a wine once
 - `reviews.rating` is between 1 and 5 (check), and `reviews.text` is at most 1,000 characters (check)
+- The stored values (`products.type`, `orders.payment_method`, `orders.status`) and the test data (countries, descriptions) are in Swedish, because the database in Supabase is set up and is not changed. The app shows English labels for them
