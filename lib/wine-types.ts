@@ -1,11 +1,11 @@
-// The seven wine types. `value` is stored in the database and used in the URL (?type=red),
+// The seven wine types. `value` is stored in the database and used in the URL (?typ=rott),
 // `label` is what the customer sees.
 export const WINE_TYPES = [
-  { value: "red", label: "Red" },
-  { value: "white", label: "White" },
+  { value: "rott", label: "Rött" },
+  { value: "vitt", label: "Vitt" },
   { value: "rose", label: "Rosé" },
-  { value: "sparkling", label: "Sparkling" },
-  { value: "dessert", label: "Dessert wine" },
+  { value: "mousserande", label: "Mousserande" },
+  { value: "dessert", label: "Dessertvin" },
   { value: "orange", label: "Orange" },
-  { value: "alcohol-free", label: "Alcohol-free" },
+  { value: "alkoholfritt", label: "Alkoholfritt" },
 ];

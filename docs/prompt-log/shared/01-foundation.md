@@ -23,7 +23,7 @@ Translated from Swedish.
 - `lib/db.ts`, which connects the server to the database
 - `.env.example` with every environment variable without values
 - Vitest with a test that fetches `/` and checks status 200, "Korka Upp" and the type menu
-- The layout: top banner, header with logo, search field, type menu, Favorites, Log in, cart icon and footer
+- The layout: top banner, header with logo, search field, type menu, Favoriter, Logga in, cart icon and footer
 - A temporary home page (the real one is built in ticket 08)
 
 ## What went well

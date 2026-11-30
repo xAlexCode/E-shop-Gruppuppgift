@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Colors and fonts from docs/design. Used as bg-wine, text-ink, font-serif etc. */
+/* Colours and fonts from docs/design. Used as bg-wine, text-ink, font-serif etc. */
 @theme inline {
   --color-wine: #6a1f35;
   --color-cream: #fcfbf8;

@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     default: "Korka Upp",
     template: "%s | Korka Upp",
   },
-  description: "Carefully selected wines for big and small moments.",
+  description: "Noggrant utvalda viner för stora och små ögonblick.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="sv"
       className={`${dmSans.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
