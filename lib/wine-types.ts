@@ -1,12 +1,11 @@
-// The seven wine types. `value` is stored in the database and used in the URL (?type=rott),
-// `label` is what the customer sees. The values are Swedish because the
-// database in Supabase uses them, and it stays as it is.
+// The seven wine types. `value` is stored in the database and used in the URL (?typ=rott),
+// `label` is what the customer sees.
 export const WINE_TYPES = [
-  { value: "rott", label: "Red" },
-  { value: "vitt", label: "White" },
+  { value: "rott", label: "Rött" },
+  { value: "vitt", label: "Vitt" },
   { value: "rose", label: "Rosé" },
-  { value: "mousserande", label: "Sparkling" },
-  { value: "dessert", label: "Dessert wine" },
+  { value: "mousserande", label: "Mousserande" },
+  { value: "dessert", label: "Dessertvin" },
   { value: "orange", label: "Orange" },
-  { value: "alkoholfritt", label: "Alcohol-free" },
+  { value: "alkoholfritt", label: "Alkoholfritt" },
 ];

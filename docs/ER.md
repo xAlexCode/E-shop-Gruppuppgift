@@ -35,7 +35,7 @@ erDiagram
         text country
         text region "optional"
         text grape "optional"
-        int vintage "optional, empty = Non-vintage"
+        int vintage "optional, empty = Utan årgång"
         int price "whole kronor"
         int volume_ml
         numeric alcohol "optional"
@@ -58,8 +58,8 @@ erDiagram
         text postal_code
         text city
         text payment_method
-        int shipping "SEK"
-        int total "SEK"
+        int shipping "kr"
+        int total "kr"
         text status
         timestamptz created_at
     }
@@ -68,7 +68,7 @@ erDiagram
         uuid order_id FK
         int product_id FK
         int quantity
-        int unit_price "SEK, the price at purchase"
+        int unit_price "kr, the price at purchase"
     }
     favorites {
         uuid user_id PK, FK
@@ -107,4 +107,3 @@ erDiagram
 - `favorites` has the primary key `user_id` + `product_id`, so a wine can only be a favorite once per customer
 - `reviews` is unique on `user_id` + `product_id`, so a customer can only review a wine once
 - `reviews.rating` is between 1 and 5 (check), and `reviews.text` is at most 1,000 characters (check)
-- The stored values (`products.type`, `orders.payment_method`, `orders.status`) and the test data (countries, descriptions) are in Swedish, because the database in Supabase is set up and is not changed. The app shows English labels for them

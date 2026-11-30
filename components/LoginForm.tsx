@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-// The form on /login. Sends the details to POST /api/auth/login
-// and sends the customer to /account, or shows the error.
+// The form on /logga-in. Sends the details to POST /api/auth/login
+// and sends the customer to /konto, or shows the error.
 export default function LoginForm() {
   const router = useRouter();
   const [error, setError] = useState("");
@@ -23,19 +23,19 @@ export default function LoginForm() {
     });
 
     if (!response.ok) {
-      setError("Wrong email or password");
+      setError("Fel mejl eller lösenord");
       return;
     }
 
-    router.push("/account");
-    // Refetches the header from the server so that it shows "My account"
+    router.push("/konto");
+    // Refetches the header from the server so that it shows "Mitt konto"
     router.refresh();
   }
 
   return (
     <form onSubmit={handleSubmit} className="mt-6 flex flex-col gap-5">
       <label className="flex flex-col gap-2 text-sm">
-        Email
+        E-post
         <input
           type="email"
           name="email"
@@ -45,7 +45,7 @@ export default function LoginForm() {
       </label>
 
       <label className="flex flex-col gap-2 text-sm">
-        Password
+        Lösenord
         <input
           type="password"
           name="password"
@@ -61,7 +61,7 @@ export default function LoginForm() {
       )}
 
       <button type="submit" className="bg-wine py-3 text-sm font-medium text-white">
-        Log in
+        Logga in
       </button>
     </form>
   );

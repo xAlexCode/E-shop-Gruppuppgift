@@ -5,12 +5,12 @@ export default function Home() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
       <h1 className="font-serif text-5xl sm:text-6xl">
-        Good wine.
+        Gott vin.
         <br />
-        Fine moments.
+        Fina ögonblick.
       </h1>
-      <Link href="/wines" className="mt-8 inline-block underline">
-        Explore all wines
+      <Link href="/viner" className="mt-8 inline-block underline">
+        Utforska alla viner
       </Link>
     </section>
   );
