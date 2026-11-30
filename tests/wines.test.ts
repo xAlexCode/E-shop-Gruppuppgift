@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+
+// Requires `npm run dev` to be running.
+// Only reads the shop's own wines, so no rows are created or removed.
+const BASE_URL = "http://localhost:3000";
+
+async function getWinesPage() {
+  const response = await fetch(`${BASE_URL}/viner`);
+  const html = await response.text();
+  return { response, html };
+}
+
+describe("P1: see all wines", () => {
+  it("/viner responds 200 and shows a known wine with its producer", async () => {
+    const { response, html } = await getWinesPage();
+
+    expect(response.status).toBe(200);
+    expect(html).toContain("Chianti Classico");
+    expect(html).toContain("Villa Antinori");
+  });
+
+  it("a card links to the wine's own page", async () => {
+    const { html } = await getWinesPage();
+
+    expect(html).toContain('href="/viner/chianti-classico-2022"');
+  });
+
+  it("the wines are sorted by name A–Ö", async () => {
+    const { html } = await getWinesPage();
+
+    const barolo = html.indexOf("Barolo");
+    const chianti = html.indexOf("Chianti Classico");
+    const tignanello = html.indexOf("Tignanello");
+
+    expect(barolo).toBeGreaterThan(-1);
+    expect(barolo).toBeLessThan(chianti);
+    expect(chianti).toBeLessThan(tignanello);
+  });
+
+  it("a wine without a vintage shows Utan årgång", async () => {
+    const { html } = await getWinesPage();
+
+    expect(html).toContain("Utan årgång");
+  });
+});
