@@ -1,8 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
-// Skapar en Supabase-klient på servern som sparar inloggningen i cookies.
-// Används i Route Handlers (som får skriva cookies) och i getUser() (som bara läser).
+// Creates a Supabase client on the server that keeps the login in cookies.
+// Used in Route Handlers (which may write cookies) and in getUser() (which only reads).
 export async function createClient() {
   const cookieStore = await cookies();
 
@@ -15,8 +15,8 @@ export async function createClient() {
           return cookieStore.getAll();
         },
         setAll(cookiesToSet) {
-          // En Server Component får inte skriva cookies. Då hoppar vi över det,
-          // eftersom proxy.ts redan har förnyat inloggningen.
+          // A Server Component may not write cookies. Then we skip it,
+          // since proxy.ts has already refreshed the login.
           try {
             cookiesToSet.forEach(({ name, value, options }) =>
               cookieStore.set(name, value, options),

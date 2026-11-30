@@ -1,9 +1,9 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-// Körs före varje sida. Inloggningen i cookien går ut efter ungefär en timme,
-// så här förnyar Supabase den och skickar med den nya cookien i svaret.
-// Proxyn skyddar inga sidor: det gör varje sida själv med getUser().
+// Runs before every page. The login in the cookie expires after about an hour,
+// so here Supabase refreshes it and sends the new cookie with the response.
+// The proxy protects no pages: each page does that itself with getUser().
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
@@ -26,13 +26,13 @@ export async function proxy(request: NextRequest) {
     },
   );
 
-  // getUser() är det som förnyar inloggningen om den har gått ut
+  // getUser() is what refreshes the login if it has expired
   await supabase.auth.getUser();
 
   return response;
 }
 
-// Kör inte proxyn för Nexts egna filer och bilder
+// Don't run the proxy for Next's own files and images
 export const config = {
   matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|webp)$).*)"],
 };

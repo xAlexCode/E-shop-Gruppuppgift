@@ -1,100 +1,100 @@
-# Produkter (P)
+# Products (P)
 
-## 04: Se alla viner
-**Owner:** Produkter   **User stories:** P1   **Blocked by:** 01
+## 04: See all wines
+**Owner:** Products   **User stories:** P1   **Blocked by:** 01
 
 ### What to build
-En besökare ser alla viner som kort på `/viner`, sorterade på namn, och kan klicka sig vidare till ett vin. Ticketen bygger touchpointen `ProductCard`: bild, land, typ, årgång (eller "Utan årgång"), namn, producent och pris, i mockupens stil. A och O lägger senare in sina knappar i kortet (avtalat i touchpoints). På mobil har griden en kolumn, på dator tre till fyra.
+A visitor sees all wines as cards on `/viner`, sorted by name, and can click through to a wine. The ticket builds the touchpoint `ProductCard`: image, country, type, vintage (or "Utan årgång"), name, producer and price, in the mockup's style. A and O later add their buttons to the card (agreed in the touchpoints). On mobile the grid has one column, on desktop three to four.
 
 ### Acceptance criteria
-- [ ] `/viner` visar alla viner som kort med bild, land, typ, årgång, namn, producent och pris
-- [ ] Ett klick på ett kort öppnar `/viner/[slug]` för det vinet
-- [ ] Listan är sorterad på namn A–Ö
-- [ ] Felfall: ett vin utan årgång visar "Utan årgång" på kortet
+- [ ] `/viner` shows all wines as cards with image, country, type, vintage, name, producer and price
+- [ ] A click on a card opens `/viner/[slug]` for that wine
+- [ ] The list is sorted by name A–Ö
+- [ ] Error case: a wine without a vintage shows "Utan årgång" on the card
 
 ### Done when
 - [ ] Every criterion passes, checked by hand, and the tests and the build pass
 
-## 06: Filtrera, sortera och söka
-**Owner:** Produkter   **User stories:** P2   **Blocked by:** 04
+## 06: Filter, sort and search
+**Owner:** Products   **User stories:** P2   **Blocked by:** 04
 
 ### What to build
-En besökare kan smalna av listan på `/viner` med vintyp, land, druva och pris, sortera den och söka. Allt ligger i URL:en, så en filtrerad lista går att dela som länk och fungerar utan JavaScript. Sidan visar antal träffar, chips för aktiva filter och "Rensa". På mobil fälls filterpanelen ihop under rubriken "Filter".
+A visitor can narrow the list on `/viner` by wine type, country, grape and price, sort it and search. Everything is in the URL, so a filtered list can be shared as a link and works without JavaScript. The page shows the number of hits, chips for active filters and "Rensa". On mobile the filter panel folds up under the heading "Filter".
 
 ### Acceptance criteria
-- [ ] `/viner?typ=rott` visar bara röda viner, och rubriken blir "Rött"
-- [ ] `/viner?land=frankrike&pris=150-250` visar bara franska viner för 150–250 kr
-- [ ] Prisintervallen är under 100, 100–150, 150–250, 250–500 och 500+
-- [ ] `/viner?druva=…` visar bara viner med den druvan
-- [ ] `/viner?sort=pris-asc` och `sort=pris-desc` sorterar på pris; utan `sort` sorteras på namn A–Ö
-- [ ] `/viner?q=rioja` visar viner där namn, producent, druva eller matpassning innehåller "rioja"
-- [ ] Sidan visar antal träffar, ett chip per aktivt filter (ett klick tar bort just det filtret) och länken "Rensa" till `/viner`
-- [ ] Felfall: filter utan träffar visar "Inga viner matchar dina filter" och en länk som rensar filtren
+- [ ] `/viner?typ=rott` shows only red wines, and the heading becomes "Rött"
+- [ ] `/viner?land=frankrike&pris=150-250` shows only French wines for 150–250 kr
+- [ ] The price ranges are under 100, 100–150, 150–250, 250–500 and 500+
+- [ ] `/viner?druva=…` shows only wines with that grape
+- [ ] `/viner?sort=pris-asc` and `sort=pris-desc` sort by price; without `sort` the list is sorted by name A–Ö
+- [ ] `/viner?q=rioja` shows wines whose name, producer, grape or food pairing contains "rioja"
+- [ ] The page shows the number of hits, one chip per active filter (a click removes just that filter) and the link "Rensa" to `/viner`
+- [ ] Error case: filters with no hits show "Inga viner matchar dina filter" and a link that clears the filters
 
 ### Done when
 - [ ] Every criterion passes, checked by hand, and the tests and the build pass
 
-## 07: Produktsidan
-**Owner:** Produkter   **User stories:** P3   **Blocked by:** 01
+## 07: The product page
+**Owner:** Products   **User stories:** P3   **Blocked by:** 01
 
 ### What to build
-En besökare öppnar ett vin på `/viner/[slug]` och ser allt om det, i mockupens stil: land och region, namn, producent och årgång, beskrivning, druva, volym och alkoholhalt, pris, smakstaplar och matpassning. Fält utan värde döljs. Sidan visar snittbetyg och antal recensioner, och har en titel i fliken för sökmotorer. O lägger in "Lägg i varukorg" i 11, A lägger in hjärtat i 17 och recensionerna kommer i 09.
+A visitor opens a wine on `/viner/[slug]` and sees everything about it, in the mockup's style: country and region, name, producer and vintage, description, grape, volume and alcohol, price, taste bars and food pairing. Fields without a value are hidden. The page shows the average rating and the number of reviews, and has a title in the tab for search engines. O adds "Lägg i varukorg" in 11, A adds the heart in 17 and the reviews come in 09.
 
 ### Acceptance criteria
-- [ ] `/viner/[slug]` visar land och region, namn, producent, årgång, beskrivning, druva, volym, alkoholhalt, pris och matpassning
-- [ ] Fyllighet, sötma, strävhet och fruktsyra visas som staplar med fem steg, en per ifyllt värde
-- [ ] Fält utan värde visas inte
-- [ ] Sidans titel i fliken är "<vinets namn> <årgång> | Korka Upp"
-- [ ] Sidan visar snittbetyget med en decimal och antalet recensioner, eller inget betyg om vinet saknar recensioner
-- [ ] Felfall: `/viner/finns-inte` svarar `404`
+- [ ] `/viner/[slug]` shows country and region, name, producer, vintage, description, grape, volume, alcohol, price and food pairing
+- [ ] Body, sweetness, tannin and acidity are shown as bars with five steps, one per filled-in value
+- [ ] Fields without a value are not shown
+- [ ] The page title in the tab is "<wine name> <vintage> | Korka Upp"
+- [ ] The page shows the average rating with one decimal and the number of reviews, or no rating if the wine has no reviews
+- [ ] Error case: `/viner/finns-inte` responds `404`
 
 ### Done when
 - [ ] Every criterion passes, checked by hand, and the tests and the build pass
 
-## 08: Startsidan
-**Owner:** Produkter   **User stories:** P4   **Blocked by:** 04
+## 08: The home page
+**Owner:** Products   **User stories:** P4   **Blocked by:** 04
 
 ### What to build
-En besökare möts av startsidan från mockupen: hero med sökfält och "Utforska alla viner", de sju typerna som cirklar, de fyra senast tillagda vinerna som kort, de två samlingskorten och avsnittet "En god historia i varje flaska". Texterna om fri frakt tas bort.
+A visitor is met by the home page from the mockup: a hero with a search field and "Utforska alla viner", the seven types as circles, the four most recently added wines as cards, the two collection cards and the section "En god historia i varje flaska". The texts about free shipping are removed.
 
 ### Acceptance criteria
-- [ ] `/` visar hero med sökfält; en sökning på "rioja" leder till `/viner?q=rioja`
-- [ ] De sju typerna visas som cirklar som länkar till `/viner?typ=…`
-- [ ] De fyra senast tillagda vinerna visas som kort, och "Se alla viner" leder till `/viner`
-- [ ] Kortet "Stora röda. Små priser." leder till `/viner?typ=rott&pris=100-150`
-- [ ] Kortet "Goda viner. Glödande kvällar." leder till `/viner?q=grill`
-- [ ] Felfall: en samlingslänk utan träffar visar "Inga viner matchar dina filter" på `/viner`
+- [ ] `/` shows a hero with a search field; a search for "rioja" leads to `/viner?q=rioja`
+- [ ] The seven types are shown as circles that link to `/viner?typ=…`
+- [ ] The four most recently added wines are shown as cards, and "Se alla viner" leads to `/viner`
+- [ ] The card "Stora röda. Små priser." leads to `/viner?typ=rott&pris=100-150`
+- [ ] The card "Goda viner. Glödande kvällar." leads to `/viner?q=grill`
+- [ ] Error case: a collection link with no hits shows "Inga viner matchar dina filter" on `/viner`
 
 ### Done when
 - [ ] Every criterion passes, checked by hand, and the tests and the build pass
 
-## 09: Recensera ett vin
-**Owner:** Produkter   **User stories:** P5   **Blocked by:** 02, 03, 07
+## 09: Review a wine
+**Owner:** Products   **User stories:** P5   **Blocked by:** 02, 03, 07
 
 ### What to build
-En inloggad kund som har köpt ett vin kan ge det ett betyg 1–5 och en valfri text på produktsidan, och recensionen syns direkt under "Omdömen". Andra ser en förklaring i stället för formuläret: utloggade uppmanas logga in, och inloggade som inte köpt vinet får veta att de behöver köpa det först. Servern kontrollerar köpet med `hasPurchased()` och att kunden inte redan recenserat vinet.
+A logged-in customer who has bought a wine can give it a rating 1–5 and an optional text on the product page, and the review shows up right away under "Omdömen". Others see an explanation instead of the form: logged-out visitors are asked to log in, and logged-in customers who haven't bought the wine are told they need to buy it first. The server checks the purchase with `hasPurchased()` and that the customer hasn't already reviewed the wine.
 
 ### Acceptance criteria
-- [ ] En kund som köpt vinet ser ett formulär med betyg 1–5 och en valfri text (max 1 000 tecken)
-- [ ] `POST /api/reviews` med giltigt betyg svarar `201`, och recensionen syns direkt på produktsidan med förnamn och datum, nyast först
-- [ ] En utloggad besökare ser "Logga in för att skriva ett omdöme" och en knapp till `/logga-in`
-- [ ] En inloggad kund som inte köpt vinet ser "Köp vinet för att kunna recensera det."
-- [ ] Felfall: `POST /api/reviews` för ett vin kunden inte köpt svarar `403`
-- [ ] Felfall: en andra recension av samma vin svarar `409`
+- [ ] A customer who has bought the wine sees a form with a rating 1–5 and an optional text (max 1,000 characters)
+- [ ] `POST /api/reviews` with a valid rating responds `201`, and the review shows up right away on the product page with first name and date, newest first
+- [ ] A logged-out visitor sees "Logga in för att skriva ett omdöme" and a button to `/logga-in`
+- [ ] A logged-in customer who hasn't bought the wine sees "Köp vinet för att kunna recensera det."
+- [ ] Error case: `POST /api/reviews` for a wine the customer hasn't bought responds `403`
+- [ ] Error case: a second review of the same wine responds `409`
 
 ### Done when
 - [ ] Every criterion passes, checked by hand, and the tests and the build pass
 
-## 10: Mina recensioner
-**Owner:** Produkter   **User stories:** P6   **Blocked by:** 02, 05
+## 10: My reviews
+**Owner:** Products   **User stories:** P6   **Blocked by:** 02, 05
 
 ### What to build
-En inloggad kund ser alla sina recensioner på `/konto/recensioner`, med kontomenyn från 05. Sidan kontrollerar själv inloggningen.
+A logged-in customer sees all their reviews on `/konto/recensioner`, with the account menu from 05. The page checks the login itself.
 
 ### Acceptance criteria
-- [ ] `/konto/recensioner` visar kundens recensioner med vinets namn (länk till vinet), betyg, text och datum, nyast först
-- [ ] Utan recensioner visar sidan "Du har inte recenserat något vin än"
-- [ ] Felfall: en utloggad besökare skickas till `/logga-in`
+- [ ] `/konto/recensioner` shows the customer's reviews with the wine's name (a link to the wine), rating, text and date, newest first
+- [ ] Without reviews the page shows "Du har inte recenserat något vin än"
+- [ ] Error case: a logged-out visitor is sent to `/logga-in`
 
 ### Done when
 - [ ] Every criterion passes, checked by hand, and the tests and the build pass

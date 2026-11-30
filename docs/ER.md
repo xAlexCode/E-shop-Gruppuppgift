@@ -2,15 +2,15 @@
 
 ```mermaid
 erDiagram
-    producers ||--o{ products : "gör"
-    products ||--o{ order_items : "finns på"
-    orders ||--|{ order_items : "har"
-    users ||--o| profiles : "har"
-    users ||--o{ orders : "lägger"
-    users ||--o{ favorites : "sparar"
-    products ||--o{ favorites : "sparas i"
-    users ||--o{ reviews : "skriver"
-    products ||--o{ reviews : "får"
+    producers ||--o{ products : "makes"
+    products ||--o{ order_items : "is on"
+    orders ||--|{ order_items : "has"
+    users ||--o| profiles : "has"
+    users ||--o{ orders : "places"
+    users ||--o{ favorites : "saves"
+    products ||--o{ favorites : "is saved in"
+    users ||--o{ reviews : "writes"
+    products ||--o{ reviews : "gets"
 
     users {
         uuid id PK "auth.users, Supabase Auth"
@@ -33,17 +33,17 @@ erDiagram
         text type
         int producer_id FK
         text country
-        text region "valfri"
-        text grape "valfri"
-        int vintage "valfri, tom = Utan årgång"
-        int price "hela kronor"
+        text region "optional"
+        text grape "optional"
+        int vintage "optional, empty = Utan årgång"
+        int price "whole kronor"
         int volume_ml
-        numeric alcohol "valfri"
-        int body "valfri, 1-5"
-        int sweetness "valfri, 1-5"
-        int tannin "valfri, 1-5"
-        int acidity "valfri, 1-5"
-        text food_pairing "valfri"
+        numeric alcohol "optional"
+        int body "optional, 1-5"
+        int sweetness "optional, 1-5"
+        int tannin "optional, 1-5"
+        int acidity "optional, 1-5"
+        text food_pairing "optional"
         text description
         text image_url
         timestamptz created_at
@@ -51,7 +51,7 @@ erDiagram
     orders {
         uuid id PK
         int order_number
-        uuid user_id FK "valfri, tom = gästorder"
+        uuid user_id FK "optional, empty = guest order"
         text name
         text email
         text street
@@ -68,7 +68,7 @@ erDiagram
         uuid order_id FK
         int product_id FK
         int quantity
-        int unit_price "kr, priset vid köpet"
+        int unit_price "kr, the price at purchase"
     }
     favorites {
         uuid user_id PK, FK
@@ -80,30 +80,30 @@ erDiagram
         uuid user_id FK
         int product_id FK
         int rating
-        text text "valfri"
+        text text "optional"
         timestamptz created_at
     }
 ```
 
-- Row level security är påslaget utan policies på alla tabeller; all åtkomst går via servern
-- `users` är Supabases egen `auth.users` och skapas inte i `db/setup.sql`
-- `producers.name` är unik
-- `products.slug` är unik
-- `products.type` är en av `rott`, `vitt`, `rose`, `mousserande`, `dessert`, `orange`, `alkoholfritt` (check)
-- `products.price` och `products.volume_ml` är större än 0 (check)
-- `products.body`, `sweetness`, `tannin` och `acidity` är mellan 1 och 5 när de är ifyllda (check)
-- `products.created_at` har `now()` som standardvärde; startsidan visar de fyra senaste
-- Att radera en producent som har viner är spärrat (`products.producer_id` on delete restrict)
-- `orders.id` får `gen_random_uuid()` som standardvärde; `orders.order_number` är unik och räknas upp automatiskt (identity)
-- `orders.payment_method` är en av `kort`, `faktura`, `swish` (check)
-- `orders.postal_code` är fem siffror (check)
-- `orders.shipping` är 59 och `orders.status` är `mottagen` som standardvärden
-- Att radera en användare sätter `orders.user_id` till tom; ordern finns kvar (on delete set null)
-- Att radera en order raderar dess orderrader (`order_items.order_id` on delete cascade)
-- Att radera ett vin som finns på en orderrad är spärrat (`order_items.product_id` on delete restrict)
-- `order_items.quantity` är mellan 1 och 12 (check)
-- Att radera en användare raderar dess profil, favoriter och recensioner (on delete cascade)
-- Att radera ett vin raderar dess favoriter och recensioner (on delete cascade)
-- `favorites` har primärnyckeln `user_id` + `product_id`, så ett vin kan bara vara favorit en gång per kund
-- `reviews` är unik på `user_id` + `product_id`, så en kund kan bara recensera ett vin en gång
-- `reviews.rating` är mellan 1 och 5 (check), och `reviews.text` är högst 1 000 tecken (check)
+- Row level security is on with no policies on every table; all access goes through the server
+- `users` is Supabase's own `auth.users` and is not created in `db/setup.sql`
+- `producers.name` is unique
+- `products.slug` is unique
+- `products.type` is one of `rott`, `vitt`, `rose`, `mousserande`, `dessert`, `orange`, `alkoholfritt` (check)
+- `products.price` and `products.volume_ml` are greater than 0 (check)
+- `products.body`, `sweetness`, `tannin` and `acidity` are between 1 and 5 when filled in (check)
+- `products.created_at` defaults to `now()`; the home page shows the four newest
+- Deleting a producer that has wines is blocked (`products.producer_id` on delete restrict)
+- `orders.id` defaults to `gen_random_uuid()`; `orders.order_number` is unique and counts up automatically (identity)
+- `orders.payment_method` is one of `kort`, `faktura`, `swish` (check)
+- `orders.postal_code` is five digits (check)
+- `orders.shipping` defaults to 59 and `orders.status` to `mottagen`
+- Deleting a user sets `orders.user_id` to empty; the order stays (on delete set null)
+- Deleting an order deletes its order rows (`order_items.order_id` on delete cascade)
+- Deleting a wine that is on an order row is blocked (`order_items.product_id` on delete restrict)
+- `order_items.quantity` is between 1 and 12 (check)
+- Deleting a user deletes their profile, favourites and reviews (on delete cascade)
+- Deleting a wine deletes its favourites and reviews (on delete cascade)
+- `favorites` has the primary key `user_id` + `product_id`, so a wine can only be a favourite once per customer
+- `reviews` is unique on `user_id` + `product_id`, so a customer can only review a wine once
+- `reviews.rating` is between 1 and 5 (check), and `reviews.text` is at most 1,000 characters (check)

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-// Tillfällig startsida. P bygger den riktiga startsidan i ticket 08.
+// Temporary home page. P builds the real home page in ticket 08.
 export default function Home() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">

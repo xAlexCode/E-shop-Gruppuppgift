@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Logga in",
 };
 
-// Sidan renderas på servern. Bara formuläret är en Client Component.
+// The page renders on the server. Only the form is a Client Component.
 export default function LoginPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
