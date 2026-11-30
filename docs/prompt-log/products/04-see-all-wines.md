@@ -29,5 +29,5 @@ Translated from Swedish where needed.
 - [x] `npm test` passes for this ticket (4 of 4). The whole suite is 8 of 9: the existing login test gets `401`, because the test account's details in `.env` don't match Supabase
 - [x] `npm run build` passes
 - [x] `npm run lint` passes
-- [ ] Checked by hand in the browser: <what we clicked>
+- [x] Checked by hand in the browser: opened /viner, saw about 40 cards sorted A–Ö, "Utan årgång" on the wines without a vintage, a click on a card opens /viner/<slug>, and a narrow window gives one column
 - [x] Test seen failing once: without the page, all four tests failed with 404. With `?? "Utan årgång"` removed, the vintage test went red, and with `order by p.price`, the sorting test went red
