@@ -41,15 +41,15 @@ A visitor can narrow the list on `/viner` by wine type, country, grape and price
 A visitor opens a wine on `/viner/[slug]` and sees everything about it, in the mockup's style: country and region, name, producer and vintage, description, grape, volume and alcohol, price, taste bars and food pairing. Fields without a value are hidden. The page shows the average rating and the number of reviews, and has a title in the tab for search engines. O adds "Lägg i varukorg" in 11, A adds the heart in 17 and the reviews come in 09.
 
 ### Acceptance criteria
-- [ ] `/viner/[slug]` shows country and region, name, producer, vintage, description, grape, volume, alcohol, price and food pairing
-- [ ] Body, sweetness, tannin and acidity are shown as bars with five steps, one per filled-in value
-- [ ] Fields without a value are not shown
-- [ ] The page title in the tab is "<wine name> <vintage> | Korka Upp"
-- [ ] The page shows the average rating with one decimal and the number of reviews, or no rating if the wine has no reviews
-- [ ] Error case: `/viner/finns-inte` responds `404`
+- [x] `/viner/[slug]` shows country and region, name, producer, vintage, description, grape, volume, alcohol, price and food pairing
+- [x] Body, sweetness, tannin and acidity are shown as bars with five steps, one per filled-in value
+- [x] Fields without a value are not shown
+- [x] The page title in the tab is "<wine name> <vintage> | Korka Upp"
+- [x] The page shows the average rating with one decimal and the number of reviews, or no rating if the wine has no reviews
+- [x] Error case: `/viner/finns-inte` responds `404`
 
 ### Done when
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 08: The home page
 **Owner:** Products   **User stories:** P4   **Blocked by:** 04
