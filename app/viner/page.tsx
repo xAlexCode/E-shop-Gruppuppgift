@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import sql from "@/lib/db";
 import ProductCard, { type ProductCardWine } from "@/components/ProductCard";
+import { getFavoriteIds } from "@/lib/favorites";
 
 export const metadata: Metadata = {
   title: "Alla viner",
@@ -41,11 +42,13 @@ async function WineList() {
     join producers pr on pr.id = p.producer_id
     order by p.name
   `;
+  // The logged-in customer's favorites, so their hearts are filled in
+  const favoriteIds = await getFavoriteIds();
 
   return (
     <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {wines.map((wine) => (
-        <ProductCard key={wine.id} wine={wine} />
+        <ProductCard key={wine.id} wine={wine} isFavorite={favoriteIds.includes(wine.id)} />
       ))}
     </div>
   );
