@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { cookies } from "next/headers";
+import { Suspense, type ReactNode } from "react";
+import AgeQuestion from "@/components/AgeQuestion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
@@ -30,11 +33,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="sv"
       className={`${dmSans.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col font-sans">
+      <body className="min-h-full font-sans">
+        <Suspense fallback={null}>
+          <ShopLayout>{children}</ShopLayout>
+        </Suspense>
+      </body>
+    </html>
+  );
+}
+
+async function ShopLayout({ children }: { children: ReactNode }) {
+  const ageConfirmed = (await cookies()).get("age_ok")?.value === "1";
+
+  return (
+    <>
+      <div className="flex min-h-screen flex-col" inert={!ageConfirmed}>
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
-      </body>
-    </html>
+      </div>
+      {!ageConfirmed && <AgeQuestion />}
+    </>
   );
 }
