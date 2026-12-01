@@ -1,10 +1,11 @@
 import postgres from "postgres";
 
-// One connection to the Supabase database, shared by the whole server.
+// One database client, shared by the whole server.
 // The address comes from DATABASE_URL in .env and is only used on the server.
-// max: 1 gives every program (dev server, each test file, each build worker)
-// only one connection. Supabase allows 15 at a time, and postgres.js would
-// otherwise open up to 10 per program.
-const sql = postgres(process.env.DATABASE_URL!, { max: 1 });
+// DATABASE_URL uses Supabase's Transaction pooler (port 6543), where many
+// programs share a few connections and each query may get a different one.
+// prepare: false sends the whole query every time, instead of saving it on one
+// connection, which the Transaction pooler doesn't support.
+const sql = postgres(process.env.DATABASE_URL!, { prepare: false });
 
 export default sql;
