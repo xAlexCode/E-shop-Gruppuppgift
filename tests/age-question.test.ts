@@ -5,13 +5,12 @@ const BASE_URL = "http://localhost:3000";
 const QUESTION = "Du måste ha fyllt 20 år för att handla vin. Har du fyllt 20?";
 
 describe("O5: the age question", () => {
-  it("shows a blocking dialog with Ja and Nej without a cookie", async () => {
+  it("renders a native dialog with Ja and Nej without a cookie", async () => {
     const response = await fetch(`${BASE_URL}/`);
     const html = await response.text();
 
     expect(response.status).toBe(200);
-    expect(html).toContain('role="dialog"');
-    expect(html).toMatch(/<div[^>]*\sinert=""/);
+    expect(html).toMatch(/<dialog\b[^>]*aria-labelledby="age-question"/);
     expect(html).toContain(QUESTION);
     expect(html).toContain(">Ja</button>");
     expect(html).toContain(">Nej</button>");
@@ -43,6 +42,6 @@ describe("O5: the age question", () => {
 
     expect(response.status).toBe(200);
     expect(html).not.toContain(QUESTION);
-    expect(html).not.toContain('role="dialog"');
+    expect(html).not.toMatch(/<dialog\b/);
   });
 });
