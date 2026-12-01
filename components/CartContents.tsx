@@ -132,6 +132,9 @@ function CartRows({ ids }: { ids: string }) {
             <dt>Totalt</dt><dd>{subtotal + shipping} kr</dd>
           </div>
         </dl>
+        <Link href="/kassa" className="mt-5 block bg-wine px-4 py-3 text-center text-sm font-semibold text-cream">
+          Till kassan
+        </Link>
         <Link href="/viner" className="mt-5 inline-block text-sm underline">Fortsätt handla</Link>
       </aside>
     </div>

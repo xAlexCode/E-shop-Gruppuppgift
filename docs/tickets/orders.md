@@ -69,17 +69,17 @@ A visitor orders the cart on `/kassa`, as a guest or logged in. The form has thr
 
 ### Acceptance criteria
 
-- [ ] `/kassa` shows Dina uppgifter (name, email, street address, postal code, city), Leverans ("Hemleverans, 59 kr") and Betalning (Kort, Faktura, Swish), plus the 20-year checkbox and "Lägg beställning"
-- [ ] A guest sees "Fortsätt som gäst" and "Logga in"; a logged-in customer doesn't see them, and name and email are filled in
-- [ ] `POST /api/orders` with a valid cart and valid fields responds `201` with the order's id, and the total is the sum of the items plus 59 kr
-- [ ] A logged-in customer's order is linked to the account
-- [ ] After the purchase the cart is emptied and the customer is sent to `/order/[uuid]`
-- [ ] With an empty cart `/kassa` shows "Din varukorg är tom" and a link to `/viner`
-- [ ] Error case: `POST /api/orders` without the 20-year checkbox ticked responds `400`, and the form shows the error
+- [x] `/kassa` shows Dina uppgifter (name, email, street address, postal code, city), Leverans ("Hemleverans, 59 kr") and Betalning (Kort, Faktura, Swish), plus the 20-year checkbox and "Lägg beställning"
+- [x] A guest sees "Fortsätt som gäst" and "Logga in"; a logged-in customer doesn't see them, and name and email are filled in
+- [x] `POST /api/orders` with a valid cart and valid fields responds `201` with the order's id, and the total is the sum of the items plus 59 kr
+- [x] A logged-in customer's order is linked to the account
+- [x] After the purchase the cart is emptied and the customer is sent to `/order/[uuid]`
+- [x] With an empty cart `/kassa` shows "Din varukorg är tom" and a link to `/viner`
+- [x] Error case: `POST /api/orders` without the 20-year checkbox ticked responds `400`, and the form shows the error
 
 ### Done when
 
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 14: The order confirmation
 
