@@ -90,6 +90,10 @@ Translated from Swedish.
 - A team member investigated the issue by comparing commits before and after ticket 12. The investigation identified the Suspense boundary around the page content in app/layout.tsx as the cause.
 - We decided to address the 404 issue separately as a correction to ticket 12.
 - The final production build completed successfully after the latest merge, with 57 of 57 pages generated.
+- The 404 regression was resolved on the separate branch `12-fix-age-gate` by moving the age confirmation cookie check into a separate AgeGate component with its own Suspense boundary.
+- After the correction, I ran the full test suite locally. All 46 tests across 12 test files passed, including all five cart tests.
+- The production build completed successfully with 57 of 57 pages generated.
+- The missing product page was also verified to return HTTP 404 in production mode.
 
 ## Our own decisions
 
@@ -114,4 +118,4 @@ Translated from Swedish.
 - [x] ProductPurchase integrated and manually tested on the product page
 - [x] Lint passes after ProductPurchase integration
 - [x] Final production build passes after the latest merge
-- [ ] Full project test suite passes
+- [x] Full project test suite passes (46 of 46)

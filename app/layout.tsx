@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Instrument_Serif } from "next/font/google";
-import { cookies } from "next/headers";
-import { Suspense, type ReactNode } from "react";
-import AgeQuestion from "@/components/AgeQuestion";
+import { Suspense } from "react";
+import AgeGate from "@/components/AgeGate";
 import CartProvider from "@/components/CartProvider";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -35,27 +34,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${dmSans.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full font-sans">
+        <div className="flex min-h-screen flex-col">
+          <CartProvider>
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </CartProvider>
+        </div>
         <Suspense fallback={null}>
-          <ShopLayout>{children}</ShopLayout>
+          <AgeGate />
         </Suspense>
       </body>
     </html>
-  );
-}
-
-async function ShopLayout({ children }: { children: ReactNode }) {
-  const ageConfirmed = (await cookies()).get("age_ok")?.value === "1";
-
-  return (
-    <>
-      <div className="flex min-h-screen flex-col" inert={!ageConfirmed}>
-        <CartProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </CartProvider>
-      </div>
-      {!ageConfirmed && <AgeQuestion />}
-    </>
   );
 }
