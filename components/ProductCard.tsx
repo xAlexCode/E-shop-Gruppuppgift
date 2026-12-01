@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import FavoriteButton from "@/components/FavoriteButton";
 import { WINE_TYPES } from "@/lib/wine-types";
 
 // The fields the card needs. A page that shows cards selects these columns.
@@ -19,7 +20,14 @@ export type ProductCardWine = {
 // Only the image and the name are links. The price row stays outside the links,
 // so that O can put "Lägg i varukorg" next to the price (ticket 11) and A can put
 // the heart in the image's corner (ticket 17) without a button inside a link.
-export default function ProductCard({ wine }: { wine: ProductCardWine }) {
+// isFavorite: whether the logged-in customer already has the wine as a favorite.
+export default function ProductCard({
+  wine,
+  isFavorite,
+}: {
+  wine: ProductCardWine;
+  isFavorite: boolean;
+}) {
   const href = `/viner/${wine.slug}`;
   // The database stores "rott", the customer sees "Rött"
   const typeLabel = WINE_TYPES.find((type) => type.value === wine.type)?.label ?? wine.type;
@@ -36,6 +44,9 @@ export default function ProductCard({ wine }: { wine: ProductCardWine }) {
             className="object-contain p-6"
           />
         </Link>
+        <div className="absolute top-2 right-2">
+          <FavoriteButton productId={wine.id} isFavorite={isFavorite} />
+        </div>
       </div>
 
       <Link href={href} className="mt-4 block">

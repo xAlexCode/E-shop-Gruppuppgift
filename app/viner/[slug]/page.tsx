@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import sql from "@/lib/db";
+import FavoriteButton from "@/components/FavoriteButton";
+import { getFavoriteIds } from "@/lib/favorites";
 
 type Wine = {
   id: number;
@@ -117,8 +119,13 @@ export default async function WinePage({ params }: PageProps<"/viner/[slug]">) {
 
           <p className="mt-8 text-4xl">{`${wine.price} kr`}</p>
 
-          {/* O puts the quantity field and AddToCartButton here (ticket 11),
-              and A puts FavoriteButton next to them (ticket 17) */}
+          {/* O puts the quantity field and AddToCartButton before the heart (ticket 11) */}
+          <div className="mt-8 flex gap-4">
+            {/* The heart depends on who is logged in, so it is read on every request */}
+            <Suspense fallback={null}>
+              <Favorite productId={wine.id} />
+            </Suspense>
+          </div>
 
           <div className="mt-8 space-y-4 border-t border-line pt-6">
             <TasteBar label="Fyllighet" value={wine.body} />
@@ -131,6 +138,17 @@ export default async function WinePage({ params }: PageProps<"/viner/[slug]">) {
         </div>
       </div>
     </section>
+  );
+}
+
+// The heart in a square box, filled in if the logged-in customer has the wine as a favorite
+async function Favorite({ productId }: { productId: number }) {
+  const favoriteIds = await getFavoriteIds();
+
+  return (
+    <div className="grid size-14 place-items-center border border-line">
+      <FavoriteButton productId={productId} isFavorite={favoriteIds.includes(productId)} />
+    </div>
   );
 }
 

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import sql from "@/lib/db";
 import ProductCard, { type ProductCardWine } from "@/components/ProductCard";
 import WineFilters from "@/components/WineFilters";
+import { getFavoriteIds } from "@/lib/favorites";
 import { WINE_TYPES } from "@/lib/wine-types";
 import {
   PRICE_RANGES,
@@ -74,6 +75,9 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
     }
   `;
 
+  // The logged-in customer's favorites, so their hearts are filled in
+  const favoriteIds = await getFavoriteIds();
+
   // The choices in the drop-downs for country and grape
   const countryRows = await sql<{ country: string }[]>`
     select distinct country from products order by country
@@ -130,7 +134,11 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
           ) : (
             <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
               {wines.map((wine) => (
-                <ProductCard key={wine.id} wine={wine} />
+                <ProductCard
+                  key={wine.id}
+                  wine={wine}
+                  isFavorite={favoriteIds.includes(wine.id)}
+                />
               ))}
             </div>
           )}

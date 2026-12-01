@@ -53,15 +53,15 @@ A visitor can create an account on `/registrera` with name, email and password, 
 A logged-in customer can click the heart on a wine card or on the product page to save the wine as a favorite, and click again to remove it. The heart is filled in for wines that already are favorites. A logged-out visitor who clicks is sent to `/logga-in`. A adds the heart to `ProductCard` (agreed in the touchpoints) and gives P a `FavoriteButton` to put on the product page.
 
 ### Acceptance criteria
-- [ ] The heart is on the cards and on the product page
-- [ ] `POST /api/favorites` responds `201`, and the heart is filled in; after a reload it is still filled in
-- [ ] Saving the same wine twice still gives only one favorite
-- [ ] `DELETE /api/favorites/[productId]` responds `200`, and the heart is empty
-- [ ] A logged-out visitor who clicks the heart is sent to `/logga-in`
-- [ ] Error case: `POST /api/favorites` without a login responds `401`
+- [x] The heart is on the cards and on the product page
+- [x] `POST /api/favorites` responds `201`, and the heart is filled in; after a reload it is still filled in
+- [x] Saving the same wine twice still gives only one favorite
+- [x] `DELETE /api/favorites/[productId]` responds `200`, and the heart is empty
+- [x] A logged-out visitor who clicks the heart is sent to `/logga-in`
+- [x] Error case: `POST /api/favorites` without a login responds `401`
 
 ### Done when
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 18: My favorites
 **Owner:** Users   **User stories:** A5   **Blocked by:** 17
