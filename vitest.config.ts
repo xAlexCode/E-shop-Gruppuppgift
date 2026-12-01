@@ -6,5 +6,8 @@ import { loadEnv } from "vite";
 export default defineConfig(({ mode }) => ({
   test: {
     env: loadEnv(mode, process.cwd(), ""),
+    // The tests share one dev server, which renders one page at a time.
+    // Running the files one by one keeps each request from waiting behind the others.
+    fileParallelism: false,
   },
 }));
