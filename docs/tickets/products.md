@@ -1,7 +1,7 @@
 # Products (P)
 
 ## 04: See all wines
-**Owner:** Products   **User stories:** P1   **Blocked by:** 01
+**Lottie:** Products   **User stories:** P1   **Blocked by:** 01
 
 ### What to build
 A visitor sees all wines as cards on `/viner`, sorted by name, and can click through to a wine. The ticket builds the touchpoint `ProductCard`: image, country, type, vintage (or "Utan årgång"), name, producer and price, in the mockup's style. A and O later add their buttons to the card (agreed in the touchpoints). On mobile the grid has one column, on desktop three to four.
@@ -16,26 +16,26 @@ A visitor sees all wines as cards on `/viner`, sorted by name, and can click thr
 - [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 06: Filter, sort and search
-**Owner:** Products   **User stories:** P2   **Blocked by:** 04
+**Lottie:** Products   **Branch:** `06-filter-sort and-search`   **Date:** 2026-11-30
 
 ### What to build
 A visitor can narrow the list on `/viner` by wine type, country, grape and price, sort it and search. Everything is in the URL, so a filtered list can be shared as a link and works without JavaScript. The page shows the number of hits, chips for active filters and "Rensa". On mobile the filter panel folds up under the heading "Filter".
 
 ### Acceptance criteria
-- [ ] `/viner?typ=rott` shows only red wines, and the heading becomes "Rött"
-- [ ] `/viner?land=frankrike&pris=150-250` shows only French wines for 150–250 kr
-- [ ] The price ranges are under 100, 100–150, 150–250, 250–500 and 500+
-- [ ] `/viner?druva=…` shows only wines with that grape
-- [ ] `/viner?sort=pris-asc` and `sort=pris-desc` sort by price; without `sort` the list is sorted by name A–Ö
-- [ ] `/viner?q=rioja` shows wines whose name, producer, grape or food pairing contains "rioja"
-- [ ] The page shows the number of hits, one chip per active filter (a click removes just that filter) and the link "Rensa" to `/viner`
-- [ ] Error case: filters with no hits show "Inga viner matchar dina filter" and a link that clears the filters
+- [x] `/viner?typ=rott` shows only red wines, and the heading becomes "Rött"
+- [x] `/viner?land=frankrike&pris=150-250` shows only French wines for 150–250 kr
+- [x] The price ranges are under 100, 100–150, 150–250, 250–500 and 500+
+- [x] `/viner?druva=…` shows only wines with that grape
+- [x] `/viner?sort=pris-asc` and `sort=pris-desc` sort by price; without `sort` the list is sorted by name A–Ö
+- [x] `/viner?q=rioja` shows wines whose name, producer, grape or food pairing contains "rioja"
+- [x] The page shows the number of hits, one chip per active filter (a click removes just that filter) and the link "Rensa" to `/viner`
+- [x] Error case: filters with no hits show "Inga viner matchar dina filter" and a link that clears the filters
 
 ### Done when
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 07: The product page
-**Owner:** Products   **User stories:** P3   **Blocked by:** 01
+**Lottie:** Products   **Branch:** `07-product-page`   **Date:** 2026-12-01
 
 ### What to build
 A visitor opens a wine on `/viner/[slug]` and sees everything about it, in the mockup's style: country and region, name, producer and vintage, description, grape, volume and alcohol, price, taste bars and food pairing. Fields without a value are hidden. The page shows the average rating and the number of reviews, and has a title in the tab for search engines. O adds "Lägg i varukorg" in 11, A adds the heart in 17 and the reviews come in 09.
@@ -52,21 +52,21 @@ A visitor opens a wine on `/viner/[slug]` and sees everything about it, in the m
 - [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 08: The home page
-**Owner:** Products   **User stories:** P4   **Blocked by:** 04
+**Lottie:** Products   **Branch:** `08-home-page`   **Date:** 2026-12-01
 
 ### What to build
 A visitor is met by the home page from the mockup: a hero with a search field and "Utforska alla viner", the seven types as circles, the four most recently added wines as cards, the two collection cards and the section "En god historia i varje flaska". The texts about free shipping are removed.
 
 ### Acceptance criteria
-- [ ] `/` shows a hero with a search field; a search for "rioja" leads to `/viner?q=rioja`
-- [ ] The seven types are shown as circles that link to `/viner?typ=…`
-- [ ] The four most recently added wines are shown as cards, and "Se alla viner" leads to `/viner`
-- [ ] The card "Stora röda. Små priser." leads to `/viner?typ=rott&pris=100-150`
-- [ ] The card "Goda viner. Glödande kvällar." leads to `/viner?q=grill`
-- [ ] Error case: a collection link with no hits shows "Inga viner matchar dina filter" on `/viner`
+- [x] `/` shows a hero with a search field; a search for "rioja" leads to `/viner?q=rioja`
+- [x] The seven types are shown as circles that link to `/viner?typ=…`
+- [x] The four most recently added wines are shown as cards, and "Se alla viner" leads to `/viner`
+- [x] The card "Stora röda. Små priser." leads to `/viner?typ=rott&pris=100-150`
+- [x] The card "Goda viner. Glödande kvällar." leads to `/viner?q=grill`
+- [x] Error case: a collection link with no hits shows "Inga viner matchar dina filter" on `/viner`
 
 ### Done when
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 09: Review a wine
 **Owner:** Products   **User stories:** P5   **Blocked by:** 02, 03, 07

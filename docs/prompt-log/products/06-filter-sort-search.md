@@ -12,7 +12,7 @@ Translated from Swedish.
 3. "I merged origin/main into my 06 branch and got a conflict in app/viner/page.tsx. Alexandra added getFavoriteIds() to WineList in ticket 17 and passes isFavorite to ProductCard. Keep my filter, sort and search logic from 06 and add her favorites part to it. Also check that every place that uses ProductCard passes isFavorite. Show me how you solved the conflict before you continue."
    - Answer/result: Kept both sides' imports, kept the 06 query and layout, added `getFavoriteIds()` after the query and `isFavorite` on the card, and removed the old grid without filters. `app/viner/page.tsx` is the only place that uses `ProductCard`. A type error in A's favorites route went away after `npx next typegen`, since Next's generated route types didn't know the new route yet.
 4. "Looks right, finish the merge and run npm test, npm run build and npm run lint."
-   - Answer/result: TODO (the result)
+   - Answer/result: Finished the merge. `npm test`: 35 of 37 passed. Both failures were outside ticket 06: the 404 test on `/viner/finns-inte` (caused by the layout in ticket 12) and a timeout in the sort test when all test files ran at once. Build and lint passed.
 5. "Only the chip test too, as you suggested: let urlWithout() keep every filter, see the test go red, and restore it. The others aren't needed."
    - Answer/result: Changed `if (name !== key && value !== "")` to `if (value !== "")` in `urlWithout()`, so the chips kept every filter. "the chip for land links to the same URL without land" went red: the link was `/viner?typ=rott&land=frankrike` instead of `/viner?typ=rott`. The test catches it because it looks for `href="/viner?typ=rott"` with the closing quote. The file was restored, and `git diff` showed no change.
 
@@ -28,6 +28,8 @@ Translated from Swedish.
 - A closed `<details>` can't always be forced open with CSS on desktop → a hidden checkbox with a `<label>` instead, which works in every browser without JavaScript. Checked in Chrome at desktop and mobile width, and by hand in Safari.
 - Ticket 17 (A) changed WineList in app/viner/page.tsx at the same time → merge conflict when merging main into 06. Kept the 06 filter logic and added A's `getFavoriteIds()` and `isFavorite` to it.
 - Supabase ran out of connections, so tests, builds and the dev server failed with `EMAXCONNSESSION` → We used Supabase's Session pooler, which allows at most 15 connections at a time for the whole project. postgres.js opens up to 10 connections per program, and every program counts: each person's `npm run dev`, every test file in `npm test` and every worker in `npm run build`. With three of us working at the same time, we went over 15 and nothing worked for anyone. A first tried `max: 1` in `lib/db.ts`, but that made the dev server hang. The fix (A, PR #19) was to switch to the Transaction pooler (port 6543), where many programs share a few connections, with `prepare: false` in `lib/db.ts`, which that pooler needs. What we learned: the database is shared, so one person's tests can block everyone else.
+- After merging main, `/viner/finns-inte` answered 200 instead of 404. We tested the commits before and after ticket 12 and found that the layout put the whole page inside `<Suspense>` to read the age cookie, so the response started before `notFound()` → reported to O, who moved only the age question into `<Suspense>` (PR #24), and the 404 came back.
+- The sort test timed out after 5 seconds when all ten test files ran against the same dev server at once → `fileParallelism: false` in `vitest.config.ts` runs the files one at a time. It's a shared file, so it was a separate PR (#22) after telling the group.
 
 ## Our own decisions
 - A "Visa viner" button instead of filtering at once when a list changes, so the filters work without JavaScript and no client component is needed.
@@ -39,8 +41,8 @@ Translated from Swedish.
 - We asked for an extra test for the chips, since the hardest criterion had no test of its own.
 
 ## Check
-- [x] `npm test` passes (TODO number of tests)
+- [x] `npm test` passes (56 tests after the fixes in PR #22 and #24; 8 of them in tests/wine-filters.test.ts)
 - [x] `npm run build` passes
 - [x] `npm run lint` passes
-- [x] Checked by hand in the browser: TODO (only what you actually did, e.g. "Rött" in the header, country + price + "Visa viner", search for "rioja", removing one chip, a combination with no hits, mobile view, JavaScript turned off, logged in: filters and hearts together)
-- [x] Test seen failing once: TODO (how the code was broken and which test went red)
+- [x] Checked by hand in the browser: "Rött" in the header, country + price + "Visa viner", search for "rioja", a combination with no hits, mobile view, logged in: filters and hearts together.
+- [x] Test seen failing twice: removed the typ condition from the query, and "?typ=rott shows red wines, no white wines, and the heading Rött" failed because "Sancerre Les Baronnes" was shown. Then let `urlWithout()` keep every filter, and the chip test failed because the land chip linked to the same page.
