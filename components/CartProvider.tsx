@@ -9,6 +9,7 @@ type Cart = {
   add: (productId: number, quantity: number) => void;
   changeQuantity: (productId: number, change: number) => void;
   remove: (productId: number) => void;
+  clear: () => void;
 };
 
 const CartContext = createContext<Cart | null>(null);
@@ -65,8 +66,12 @@ export default function CartProvider({ children }: { children: ReactNode }) {
     setItems((current) => current?.filter((item) => item.productId !== productId) ?? null);
   }
 
+  function clear() {
+    setItems([]);
+  }
+
   return (
-    <CartContext.Provider value={{ items, add, changeQuantity, remove }}>
+    <CartContext.Provider value={{ items, add, changeQuantity, remove, clear }}>
       {children}
     </CartContext.Provider>
   );
