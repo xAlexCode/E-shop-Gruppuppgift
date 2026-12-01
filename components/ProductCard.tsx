@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FavoriteButton from "@/components/FavoriteButton";
 import { WINE_TYPES } from "@/lib/wine-types";
+import AddToCartButton from "./AddToCartButton";
 
 // The fields the card needs. A page that shows cards selects these columns.
 export type ProductCardWine = {
@@ -59,6 +60,7 @@ export default function ProductCard({
 
       <div className="mt-4 flex items-center justify-between gap-4">
         <p className="text-lg">{wine.price} kr</p>
+        <AddToCartButton wine={{ id: wine.id }} />
       </div>
     </article>
   );

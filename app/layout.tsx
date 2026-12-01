@@ -3,6 +3,7 @@ import { DM_Sans, Instrument_Serif } from "next/font/google";
 import { cookies } from "next/headers";
 import { Suspense, type ReactNode } from "react";
 import AgeQuestion from "@/components/AgeQuestion";
+import CartProvider from "@/components/CartProvider";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
@@ -48,9 +49,11 @@ async function ShopLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <div className="flex min-h-screen flex-col" inert={!ageConfirmed}>
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <CartProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </CartProvider>
       </div>
       {!ageConfirmed && <AgeQuestion />}
     </>

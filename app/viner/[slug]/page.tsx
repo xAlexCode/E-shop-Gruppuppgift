@@ -6,6 +6,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import sql from "@/lib/db";
 import FavoriteButton from "@/components/FavoriteButton";
+import { ProductPurchase } from "@/components/AddToCartButton";
 import { getFavoriteIds } from "@/lib/favorites";
 
 type Wine = {
@@ -119,8 +120,8 @@ export default async function WinePage({ params }: PageProps<"/viner/[slug]">) {
 
           <p className="mt-8 text-4xl">{`${wine.price} kr`}</p>
 
-          {/* O puts the quantity field and AddToCartButton before the heart (ticket 11) */}
-          <div className="mt-8 flex gap-4">
+          <div className="mt-4 flex flex-wrap items-end gap-4">
+            <ProductPurchase wine={{ id: wine.id }} />
             {/* The heart depends on who is logged in, so it is read on every request */}
             <Suspense fallback={null}>
               <Favorite productId={wine.id} />

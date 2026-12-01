@@ -2,10 +2,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { WINE_TYPES } from "@/lib/wine-types";
 import { getUser } from "@/lib/auth";
+import CartCount from "./CartCount";
 
-// The header shown on every page. Everything here is plain links and a
-// GET form, so it needs no JavaScript.
-// O adds the number of bottles in ticket 11.
 export default function Header() {
   return (
     <header className="border-b border-line">
@@ -47,9 +45,7 @@ export default function Header() {
           </Suspense>
           <Link href="/varukorg" className="flex items-center gap-1" aria-label="Varukorg">
             <BagIcon />
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-wine px-1 text-xs text-white">
-              0
-            </span>
+            <CartCount />
           </Link>
         </nav>
       </div>

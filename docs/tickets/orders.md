@@ -21,13 +21,13 @@ The touchpoint `hasPurchased(userId, productId)`, which P needs in 09 to let onl
 A visitor can add wines to the cart from the cards (one bottle) and from the product page (a chosen quantity 1–12), see the number of bottles in the header, and change or remove rows on `/varukorg`. The cart is saved in the browser and stays after a reload. `/varukorg` fetches current names and prices from the server. O adds the button to `ProductCard` (agreed in the touchpoints) and gives P an `AddToCartButton` to put on the product page. The cart page follows the mockup, but the summary shows the shipping 59 kr instead of the text about free shipping.
 
 ### Acceptance criteria
-- [ ] The product page has a quantity field (1–12) and "Lägg i varukorg"; the cards have "Lägg i varukorg" for one bottle
-- [ ] If the wine is already in the cart, the quantity increases, never above 12
-- [ ] The header shows the number of bottles in the cart, even after the page has been reloaded
-- [ ] `/varukorg` shows image, name, vintage, unit price, quantity with +/−, Ta bort, row total, shipping 59 kr and total
-- [ ] `GET /api/products?ids=…` with known ids responds `200` with name, price, vintage and image
-- [ ] An empty cart shows "Din varukorg är tom" and a link to `/viner`
-- [ ] Error case: `GET /api/products?ids=…` with an unknown id responds `400`
+- [x] The product page has a quantity field (1–12) and "Lägg i varukorg"; the cards have "Lägg i varukorg" for one bottle
+- [x] If the wine is already in the cart, the quantity increases, never above 12
+- [x] The header shows the number of bottles in the cart, even after the page has been reloaded
+- [x] `/varukorg` shows image, name, vintage, unit price, quantity with +/−, Ta bort, row total, shipping 59 kr and total
+- [x] `GET /api/products?ids=…` with known ids responds `200` with name, price, vintage and image
+- [x] An empty cart shows "Din varukorg är tom" and a link to `/viner`
+- [x] Error case: `GET /api/products?ids=…` with an unknown id responds `400`
 
 ### Done when
 - [ ] Every criterion passes, checked by hand, and the tests and the build pass
