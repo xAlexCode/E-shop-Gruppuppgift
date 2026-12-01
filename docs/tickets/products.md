@@ -7,13 +7,13 @@
 A visitor sees all wines as cards on `/viner`, sorted by name, and can click through to a wine. The ticket builds the touchpoint `ProductCard`: image, country, type, vintage (or "Utan årgång"), name, producer and price, in the mockup's style. A and O later add their buttons to the card (agreed in the touchpoints). On mobile the grid has one column, on desktop three to four.
 
 ### Acceptance criteria
-- [ ] `/viner` shows all wines as cards with image, country, type, vintage, name, producer and price
-- [ ] A click on a card opens `/viner/[slug]` for that wine
-- [ ] The list is sorted by name A–Ö
-- [ ] Error case: a wine without a vintage shows "Utan årgång" on the card
+- [x] `/viner` shows all wines as cards with image, country, type, vintage, name, producer and price
+- [x] A click on a card opens `/viner/[slug]` for that wine
+- [x] The list is sorted by name A–Ö
+- [x] Error case: a wine without a vintage shows "Utan årgång" on the card
 
 ### Done when
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 06: Filter, sort and search
 **Owner:** Products   **User stories:** P2   **Blocked by:** 04
