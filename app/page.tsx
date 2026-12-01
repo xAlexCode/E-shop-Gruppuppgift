@@ -1,17 +1,201 @@
+import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
+import sql from "@/lib/db";
+import ProductCard, { type ProductCardWine } from "@/components/ProductCard";
+import { getFavoriteIds } from "@/lib/favorites";
+import { WINE_TYPES } from "@/lib/wine-types";
 
-// Temporary home page. P builds the real home page in ticket 08.
+// The colour of the wine in each type's glass, keyed by the type's value
+const GLASS_COLORS: Record<string, string> = {
+  rott: "#6a1f35",
+  vitt: "#e6d79a",
+  rose: "#e7a3a0",
+  mousserande: "#e9d58c",
+  dessert: "#c9953f",
+  orange: "#d98a3a",
+  alkoholfritt: "#b7c7a5",
+};
+
+// The two collection cards. The links use the filters on /viner (ticket 06).
+// The images are two wines' image_url from the shop.
+const COLLECTIONS = [
+  {
+    eyebrow: "Fynd att upptäcka",
+    title: "Stora röda. Små priser.",
+    text: "Våra bästa röda för 100–150 kr",
+    href: "/viner?typ=rott&pris=100-150",
+    image: "https://www.vinsider.se/wp-content/uploads/2025/09/cecchi.jpg",
+    background: "bg-[#ece1da]",
+  },
+  {
+    eyebrow: "Smakfulla möten",
+    title: "Goda viner. Glödande kvällar.",
+    text: "Hitta vinet till grillmiddagen",
+    href: "/viner?q=grill",
+    image:
+      "https://d3p3oepuk3k14u.cloudfront.net/img/article/w35592-flor-de-sara-rioja-reserva-2020-20260319112958_og.jpg",
+    background: "bg-[#e1e5dc]",
+  },
+];
+
+// Everything except the newest wines is static and shown right away.
+// The wines read the database and the login cookie, so they sit in <Suspense>
+// and stream in when they are ready, like WineList on /viner.
 export default function Home() {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-      <h1 className="font-serif text-5xl sm:text-6xl">
-        Gott vin.
-        <br />
-        Fina ögonblick.
-      </h1>
-      <Link href="/viner" className="mt-8 inline-block underline">
-        Utforska alla viner
-      </Link>
+    <>
+      <Hero />
+
+      {/* The selling points. The text about free shipping is removed. */}
+      <ul className="flex flex-col items-center justify-center gap-3 border-b border-line px-4 py-5 text-sm sm:flex-row sm:gap-16">
+        <li>Handplockat av vinälskare</li>
+        <li>✓ Små producenter, stora smaker</li>
+      </ul>
+
+      <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-serif text-4xl">Vad är du sugen på?</h2>
+          <p className="text-sm text-muted">En värld av smaker att upptäcka</p>
+        </div>
+
+        <ul className="mt-10 grid grid-cols-4 gap-y-8 sm:grid-cols-7">
+          {WINE_TYPES.map((type) => (
+            <li key={type.value}>
+              <Link href={`/viner?typ=${type.value}`} className="flex flex-col items-center gap-3 text-sm">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-sand sm:h-20 sm:w-20">
+                  <WineGlass color={GLASS_COLORS[type.value]} />
+                </span>
+                {type.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="text-xs uppercase tracking-widest text-wine">Utvalt med omsorg</p>
+            <h2 className="mt-3 font-serif text-4xl">Nytt i sortimentet</h2>
+          </div>
+          <Link href="/viner" className="border-b border-ink pb-1 text-sm">
+            Se alla viner →
+          </Link>
+        </div>
+
+        <Suspense fallback={<p className="mt-10 text-muted">Hämtar viner…</p>}>
+          <NewestWines />
+        </Suspense>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl gap-6 px-4 py-20 sm:px-6 md:grid-cols-2">
+        {COLLECTIONS.map((collection) => (
+          <Link
+            key={collection.href}
+            href={collection.href}
+            className={`relative flex min-h-56 overflow-hidden p-8 sm:p-10 ${collection.background}`}
+          >
+            <div className="relative z-10 max-w-[65%]">
+              <p className="text-xs uppercase tracking-widest">{collection.eyebrow}</p>
+              <h3 className="mt-4 font-serif text-3xl">{collection.title}</h3>
+              <p className="mt-4 text-sm">{collection.text} →</p>
+            </div>
+            <div className="absolute top-6 -right-4 bottom-0 w-40 rotate-12">
+              <Image src={collection.image} alt="" fill sizes="160px" className="object-contain" />
+            </div>
+          </Link>
+        ))}
+      </section>
+
+      <section className="bg-sand px-4 py-20 text-center">
+        <p className="text-xs uppercase tracking-widest">Mer än bara vin</p>
+        <h2 className="mt-4 font-serif text-4xl">En god historia i varje flaska.</h2>
+        <p className="mx-auto mt-6 max-w-xl text-muted">
+          Vi tror på vin med personlighet. På nyfikna vinmakare, långa middagar och upptäckten
+          av en ny favorit. Välkommen till Korka Upp.
+        </p>
+      </section>
+    </>
+  );
+}
+
+// The hero: a sand-coloured background, no photo.
+// The search field is a plain GET form, so "rioja" leads to /viner?q=rioja,
+// even without JavaScript.
+function Hero() {
+  return (
+    <section className="bg-sand">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+        <p className="text-xs uppercase tracking-widest text-muted">
+          Smakfullt utvalt. Personligt upptäckt.
+        </p>
+        <h1 className="mt-6 font-serif text-5xl sm:text-7xl">
+          Gott vin.
+          <br />
+          Fina ögonblick.
+        </h1>
+        <p className="mt-6 max-w-sm text-muted">
+          Från vardagsmiddagen till det stora firandet. Upptäck viner att längta efter.
+        </p>
+
+        <form action="/viner" method="get" className="mt-8 flex max-w-md bg-white p-1.5 shadow-sm">
+          <input
+            type="search"
+            name="q"
+            placeholder="Hitta ditt nästa favoritvin"
+            aria-label="Hitta ditt nästa favoritvin"
+            className="w-full bg-transparent px-4 text-sm outline-none placeholder:text-muted"
+          />
+          <button type="submit" aria-label="Sök" className="bg-wine px-6 py-3 text-cream">
+            →
+          </button>
+        </form>
+
+        <Link href="/viner" className="mt-8 inline-block text-sm underline">
+          Utforska alla viner ↗
+        </Link>
+      </div>
     </section>
+  );
+}
+
+// The four most recently added wines as cards
+async function NewestWines() {
+  const wines = await sql<ProductCardWine[]>`
+    select p.id, p.slug, p.name, p.type, p.country, p.vintage, p.price, p.image_url,
+           pr.name as producer
+    from products p
+    join producers pr on pr.id = p.producer_id
+    order by p.created_at desc
+    limit 4
+  `;
+
+  // The logged-in customer's favorites, so their hearts are filled in
+  const favoriteIds = await getFavoriteIds();
+
+  return (
+    <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+      {wines.map((wine) => (
+        <ProductCard key={wine.id} wine={wine} isFavorite={favoriteIds.includes(wine.id)} />
+      ))}
+    </div>
+  );
+}
+
+// A wine glass drawn with SVG. Only the colour of the wine changes per type.
+function WineGlass({ color }: { color: string }) {
+  return (
+    <svg width="28" height="36" viewBox="0 0 28 36" fill="none" aria-hidden="true">
+      {/* The wine in the lower half of the bowl */}
+      <path d="M5 10h18c0 6-4 10-9 10s-9-4-9-10Z" fill={color} />
+      {/* The bowl, the stem and the foot */}
+      <path
+        d="M5 2h18v8c0 6-4 10-9 10S5 16 5 10V2Zm9 18v12m-6 0h12"
+        stroke="#2a2926"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }

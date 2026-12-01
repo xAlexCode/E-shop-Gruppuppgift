@@ -1,0 +1,65 @@
+import { afterAll, describe, expect, it } from "vitest";
+import sql from "../lib/db";
+import { WINE_TYPES } from "../lib/wine-types";
+
+// Requires `npm run dev` to be running.
+// Only reads the shop's own wines, so no rows are created or removed.
+const BASE_URL = "http://localhost:3000";
+
+async function getHomePage() {
+  const response = await fetch(`${BASE_URL}/`);
+  const html = await response.text();
+  return { response, html };
+}
+
+afterAll(async () => {
+  await sql.end();
+});
+
+describe("P4: the home page", () => {
+  it("responds 200 and has a search field that sends ?q= to /viner", async () => {
+    const { response, html } = await getHomePage();
+
+    expect(response.status).toBe(200);
+    expect(html).toContain('action="/viner"');
+    expect(html).toContain('placeholder="Hitta ditt nästa favoritvin"');
+    expect(html).toContain('name="q"');
+  });
+
+  it("shows the seven types as links after the heading Vad är du sugen på?", async () => {
+    const { html } = await getHomePage();
+
+    // The header and the footer link to some types too, so only the HTML
+    // after the heading counts
+    const start = html.indexOf("Vad är du sugen på?");
+    expect(start).toBeGreaterThan(-1);
+    const afterHeading = html.slice(start);
+
+    for (const type of WINE_TYPES) {
+      expect(afterHeading).toContain(`href="/viner?typ=${type.value}"`);
+    }
+  });
+
+  it("shows the four most recently added wines and Se alla viner", async () => {
+    const newest = await sql<{ name: string }[]>`
+      select name from products order by created_at desc limit 4
+    `;
+    const { html } = await getHomePage();
+
+    expect(newest).toHaveLength(4);
+    for (const wine of newest) {
+      expect(html).toContain(wine.name);
+    }
+    expect(html).toContain("Se alla viner");
+  });
+
+  it("the two collection cards link to their filters on /viner", async () => {
+    const { html } = await getHomePage();
+
+    // React writes & as &amp; inside an attribute
+    expect(html).toContain('href="/viner?typ=rott&amp;pris=100-150"');
+    expect(html).toContain("Stora röda. Små priser.");
+    expect(html).toContain('href="/viner?q=grill"');
+    expect(html).toContain("Goda viner. Glödande kvällar.");
+  });
+});
