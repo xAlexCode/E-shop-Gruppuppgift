@@ -41,8 +41,8 @@ Translated from Swedish.
 - We asked for an extra test for the chips, since the hardest criterion had no test of its own.
 
 ## Check
-- [ ] `npm test`: 35 of 37 pass. Two failures are outside ticket 06: the 404 test on /viner/finns-inte (caused by the layout from ticket 12, reported to O) and a timeout in the sort test when all test files run at once (fix: `fileParallelism: false`, a separate PR after asking the group).
+- [x] `npm test` passes (56 tests after the fixes in PR #22 and #24; 8 of them in tests/wine-filters.test.ts)
 - [x] `npm run build` passes
 - [x] `npm run lint` passes
-- [x] Checked by hand in the browser: TODO (only what you actually did, e.g. "Rött" in the header, country + price + "Visa viner", search for "rioja", removing one chip, a combination with no hits, mobile view, JavaScript turned off, logged in: filters and hearts together)
-- [x] Test seen failing once: TODO (how the code was broken and which test went red)
+- [x] Checked by hand in the browser: "Rött" in the header, country + price + "Visa viner", search for "rioja", a combination with no hits, mobile view, logged in: filters and hearts together.
+- [x] Test seen failing twice: removed the typ condition from the query, and "?typ=rott shows red wines, no white wines, and the heading Rött" failed because "Sancerre Les Baronnes" was shown. Then let `urlWithout()` keep every filter, and the chip test failed because the land chip linked to the same page.

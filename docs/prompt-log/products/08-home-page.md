@@ -19,7 +19,7 @@ Translated from Swedish.
 
 ## Problems and how we solved them
 - The header and the footer already link to some types (the footer to Rött and Vitt), so a test counting links could pass without the circles → the test only looks at the HTML after the heading "Vad är du sugen på?".
-- TODO (anything that went wrong while building, or remove this line)
+- Answer/result: Built the home page and four tests.
 
 ## Our own decisions
 - The heading is "Nytt i sortimentet" instead of the mockup's "Våra favoriter just nu", since the section shows the newest wines, not favorites.
@@ -32,8 +32,8 @@ Translated from Swedish.
 - No test for the error case: the "Inga viner matchar dina filter" message was built and tested in ticket 06, and a test here couldn't fail because of this ticket's code. Checked by hand instead.
 
 ## Check
-- [x] `npm test` passes (TODO number of tests)
+- [x] `npm test` passes (56 tests in 14 files, 4 of them in tests/home-page.test.ts)
 - [x] `npm run build` passes
 - [x] `npm run lint` passes
 - [x] Checked by hand in the browser: search for "rioja", a click on a type circle, the four cards and "Se alla viner", both collection cards, and `/viner?q=finnsinte` for the error case
-- [x] Test seen failing once: TODO (how the code was broken and which test went red)
+- [x] Test seen failing - [x] Test seen failing twice: first, all four tests went red against the old temporary home page, before the new page was built. Then, with the page done, `WINE_TYPES.slice(0, 6)` (the seventh circle, Alkoholfritt, gone) and `order by p.created_at asc` (the oldest wines instead of the newest) made "shows the seven types as links after the heading Vad är du sugen på?" and "shows the four most recently added wines and Se alla viner" fail. The type test caught the missing circle because it only looks at the HTML after the heading, where the header's link to Alkoholfritt doesn't count.: <what the agent broke>, and "<the test's name>" failed.
