@@ -1,56 +1,58 @@
 # 03: Has purchased
 
-**Ansvarig:** Orders/Amanda
+**Owner:** Orders/Amanda
 **Branch:** `03-has-purchased`
-**Datum:** 2026-11-30
+**Date:** 2026-11-30
 
 ## Prompts
 
-1. "Jag ansvarar för Orders (O) och ska börja med ticket 03.
+Translated from Swedish.
 
-   Läs AGENTS.md, PRD, ER-diagrammet och ticket 03. Undersök den befintliga kodstrukturen, databasstrukturen och testupplägget.
+1. "I am responsible for Orders (O) and will start with ticket 03.
 
-   Föreslå en enkel plan för hur vi ska implementera hasPurchased(userId, productId) och tillhörande tester enligt ticketens acceptance criteria.
+   Read AGENTS.md, the PRD, the ER diagram and ticket 03. Examine the existing code structure, database structure and test setup.
 
-   Förklara vilka filer som behöver skapas eller ändras och varför.
+   Suggest a simple plan for implementing hasPurchased(userId, productId) and the associated tests according to the ticket's acceptance criteria.
 
-   Följ projektets befintliga kodstruktur och instruktionerna i AGENTS.md. Läs inte .env, kör inte setup.sql och ändra inte databasschemat eller butikens befintliga data.
+   Explain which files need to be created or modified and why.
 
-   Skriv ingen kod ännu. Vänta på mitt godkännande av planen."
-   - Svar/resultat: AI föreslog att skapa `lib/orders.ts` och `tests/orders.test.ts` med en parametriserad SQL-fråga och tre integrationstester med separat testdata.
+   Follow the existing project structure and the instructions in AGENTS.md. Do not read .env, run setup.sql or modify the database schema or existing shop data.
 
-2. "Jag godkänner planen. Implementera ticket 03 enligt planen och följ instruktionerna i AGENTS.md. Ändra inga andra filer än de som behövs för denna ticket.
+   Do not write any code yet. Wait for my approval of the plan."
+   - Answer/result: The AI proposed creating `lib/orders.ts` and `tests/orders.test.ts` with a parameterized SQL query and three integration tests using separate test data.
 
-   Förklara sedan koden och redovisa resultatet av testerna, build och lint."
-   - Svar/resultat: AI implementerade funktionen och de tre integrationstesterna i de två överenskomna filerna. Samtliga tre tester för ticket 03 gick igenom.
+2. "I approve the plan. Implement ticket 03 according to the plan and follow the instructions in AGENTS.md. Do not modify any files other than those required for this ticket.
 
-## Vad vi byggde
+   Then explain the code and report the results of the tests, build and lint."
+   - Answer/result: The AI implemented the function and the three integration tests in the two agreed files. All three tests for ticket 03 passed.
 
-- Funktionen `hasPurchased(userId, productId)` i `lib/orders.ts`, som returnerar `true` eller `false` beroende på om kunden har köpt vinet.
-- Funktionen använder `SELECT EXISTS` och kopplar samman tabellerna `orders` och `order_items`.
-- Gästordrar med samma mejladress räknas inte.
-- Tre integrationstester i `tests/orders.test.ts` som täcker samtliga acceptance criteria.
-- Funktionen kan användas av Products i ticket 09.
+## What we built
 
-## Problem och hur vi löste dem
+- The function `hasPurchased(userId, productId)` in `lib/orders.ts`, which returns `true` or `false` depending on whether the customer has purchased the wine.
+- The function uses `SELECT EXISTS` and joins the `orders` and `order_items` tables.
+- Guest orders with the same email address are excluded.
+- Three integration tests in `tests/orders.test.ts` cover all acceptance criteria.
+- The function is available for Products to use in ticket 09.
 
-- När hela testsviten kördes fick fem tester fel eftersom `/viner` och `/logga-in` returnerade 404. Problemet berodde troligtvis på Next.js cache efter översättningen och ändringen av routes. Jag stoppade dev-servern, körde `rm -rf .next` och startade om med `npm run dev`. Därefter fungerade båda sidorna och samtliga tester gick igenom.
-- Codex kunde inte slutföra build på grund av begränsningar i sin körmiljö kopplade till Google Fonts och Turbopack. Jag körde istället `npm run build` lokalt, vilket fungerade.
-- Inga ytterligare kodändringar behövdes för att lösa problemen.
+## Problems and how we solved them
 
-## Egna beslut
+- When running the full test suite, five tests failed because `/viner` and `/logga-in` returned 404. This was likely caused by the Next.js cache after the translation and route changes. I stopped the dev server, ran `rm -rf .next` and restarted it with `npm run dev`. Both pages then worked, and all tests passed.
+- Codex could not complete the build due to restrictions in its execution environment related to Google Fonts and Turbopack. I ran `npm run build` locally instead, which succeeded.
+- No additional code changes were needed to resolve these problems.
 
-- Godkände användningen av `SELECT EXISTS` eftersom funktionen endast behöver returnera ett boolean-värde.
-- Höll implementationen till två nya filer för att inte påverka befintlig funktionalitet.
-- Godkände direkta integrationstester mot databasen istället för att skapa en onödig API-route.
-- Godkände att testdatan får unika namn och att endast den data som testerna själva skapar raderas efteråt.
+## Our own decisions
 
-## Kontroll
+- Approved using `SELECT EXISTS` because the function only needs to return a boolean.
+- Limited the implementation to two new files to avoid affecting existing functionality.
+- Approved direct database integration tests instead of creating an unnecessary API route.
+- Approved using uniquely named test data and deleting only the records created by the tests.
 
-- [x] Samtliga tester för ticket 03 går igenom (3 av 3).
-- [x] Hela testsviten går igenom (12 av 12).
-- [x] `npm run build` går igenom.
-- [x] `npm run lint` går igenom.
-- [x] TypeScript-kontrollen går igenom.
-- [x] Samtliga tre egna tester har verifierats kunna misslyckas genom avsiktliga fel i implementationen. Koden återställdes och testerna gick därefter igenom.
-- [x] Funktionen verifierades genom integrationstesterna. Ticket 03 har inget eget användargränssnitt, så kontroll i webbläsaren av möjligheten att lämna recensioner återstår till ticket 09.
+## Check
+
+- [x] All tests for ticket 03 pass (3 of 3).
+- [x] The full test suite passes (12 of 12).
+- [x] `npm run build` passes.
+- [x] `npm run lint` passes.
+- [x] TypeScript check passes.
+- [x] All three purchase tests were verified to fail with intentional errors in the implementation. The correct implementation was restored and the tests passed again.
+- [x] The function was verified through integration tests. Ticket 03 has no user interface, so browser verification of purchase eligibility remains for ticket 09.
