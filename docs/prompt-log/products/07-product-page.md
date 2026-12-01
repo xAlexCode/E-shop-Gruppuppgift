@@ -22,6 +22,8 @@ What we wrote to the AI, in order. Copy or summarize briefly.
 - With Cache Components, a page that reads the database inside `<Suspense>` starts the response with 200, so `notFound()` can't give a 404 → `getWine()` uses `"use cache"` and is called before any `<Suspense>`, and `generateStaticParams` lists every slug.
 - The rating must show a new review at once (ticket 09), so it can't be cached → it is read in its own component inside `<Suspense>`, after `await connection()`.
 - In production (`npm run build && npm start`), the **first** visit to an unknown slug still answers 200, and every later visit answers 404. `partialPrefetching: true` sends the page's shell before the page is done. The visitor still sees "Vinet hittades inte", and Next.js adds `noindex`. `npm run dev`, which the tests use, always answers 404. We tried `ensureStatic = "navigation"`, but the build stops on the login check in the header (A's `getUser()`). **Decision: we accept it and note it here.** Turning off `partialPrefetching` would affect every page, so that is for the group to decide.
+- After ticket 12, the layout put the whole page inside `<Suspense>`, so `/viner/finns-inte` answered 200 again, also in `npm run dev` → found by our 404 test, fixed by O in PR #24.
+- Next warns in dev that `params` is read outside `<Suspense>` (instant navigation). That is on purpose, since the wine is looked up before `<Suspense>` to get a 404 → the planned fix is `export const instant = false` on the page, which lets the page wait for the server. Not done yet.
 
 ## Our own decisions
 - Sötma is shown as a fourth bar even though the mockup has only three, because the PRD wins.
@@ -35,5 +37,5 @@ What we wrote to the AI, in order. Copy or summarize briefly.
 - [x] `npm test` passes (22 tests)
 - [x] `npm run build` passes
 - [x] `npm run lint` passes
-- [ ] Checked by hand in the browser: `/viner/chianti-classico-2022`, `/viner/santa-cristina-rosso` (no region, vintage or bars), `/viner/sancerre-les-baronnes-2023` (no Strävhet), `/viner/finns-inte` (404 in DevTools → Network), and a click on a card on `/viner`
+- [x] Checked by hand in the browser: `/viner/chianti-classico-2022`, `/viner/santa-cristina-rosso` (no region, vintage or bars), `/viner/sancerre-les-baronnes-2023` (no Strävhet), `/viner/finns-inte` (404 in DevTools → Network), and a click on a card on `/viner`
 - [x] Test seen failing once: replaced `notFound()` with plain text, and "/viner/finns-inte responds 404" failed with "expected 200 to be 404"
