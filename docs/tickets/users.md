@@ -70,10 +70,10 @@ A logged-in customer can click the heart on a wine card or on the product page t
 A logged-in customer sees their favorite wines as cards on `/favoriter`, where the header's "Favoriter" leads, and can remove them with the heart. Without favorites the page shows the mockup's empty state. The page checks the login itself.
 
 ### Acceptance criteria
-- [ ] `/favoriter` shows the customer's favorite wines as cards; the header's "Favoriter" leads here
-- [ ] A click on the heart removes the wine from the page
-- [ ] A logged-out visitor is sent to `/logga-in`
-- [ ] Error case: without favorites the page shows "Dina framtida favoriter väntar. Tryck på hjärtat vid ett vin för att spara det här." and the button "Hitta en favorit" to `/viner`
+- [x] `/favoriter` shows the customer's favorite wines as cards; the header's "Favoriter" leads here
+- [x] A click on the heart removes the wine from the page
+- [x] A logged-out visitor is sent to `/logga-in`
+- [x] Error case: without favorites the page shows "Dina framtida favoriter väntar. Tryck på hjärtat vid ett vin för att spara det här." and the button "Hitta en favorit" to `/viner`
 
 ### Done when
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass

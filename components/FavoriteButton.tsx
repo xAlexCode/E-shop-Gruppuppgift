@@ -33,6 +33,8 @@ export default function FavoriteButton({
 
     if (response.ok) {
       setFavorite(!favorite);
+      // The server reads the page again, so a removed wine disappears from /favoriter
+      router.refresh();
     }
   }
 
