@@ -223,6 +223,7 @@ async function Reviews({ productId }: { productId: number }) {
                   year: "numeric",
                   month: "long",
                   day: "numeric",
+                  timeZone: "Europe/Stockholm",
                 })}
               </span>
             </p>
