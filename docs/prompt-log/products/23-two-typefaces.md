@@ -34,5 +34,5 @@ Translated from Swedish.
 - [x] `npm test` passes (74 tests in 18 files)
 - [x] `npm run build` passes (the same warning as in ticket 19 about Atkinson's fallback font)
 - [x] `npm run lint` passes
-- [ ] Checked by hand in the browser: `/`, `/viner`, a wine, `/varukorg`, `/kassa`, an order confirmation, `/logga-in`; DevTools → Network → Font shows no Instrument Serif; 360 px without horizontal scroll
+- [x] Checked by hand in the browser: `/`, `/viner`, a wine, `/varukorg`, `/kassa`, an order confirmation, `/logga-in`; DevTools → Network → Font shows no Instrument Serif; 360 px without horizontal scroll
 - [x] Test seen failing once: the new test was written before the change and failed with "expected … not to contain 'font-serif'". After the change it passed.
