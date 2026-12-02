@@ -91,14 +91,14 @@ After the purchase the customer sees their order on `/order/[uuid]`. A guest ord
 
 ### Acceptance criteria
 
-- [ ] `/order/[uuid]` shows the order number (e.g. #1042), date, wines, quantity, unit price, shipping, total, payment method and delivery address
-- [ ] A guest order is shown to anyone with the link, and shows "Skapa ett konto nästa gång, så sparas dina ordrar och favoriter." with a link to `/registrera`
-- [ ] An account order is shown to the logged-in owner
-- [ ] Error case: an account order opened without being logged in as the owner responds `404`
+- [x] `/order/[uuid]` shows the order number (e.g. #1042), date, wines, quantity, unit price, shipping, total, payment method and delivery address
+- [x] A guest order is shown to anyone with the link, and shows "Skapa ett konto nästa gång, så sparas dina ordrar och favoriter." with a link to `/registrera`
+- [x] An account order is shown to the logged-in owner
+- [x] Error case: an account order opened without being logged in as the owner responds `404`
 
 ### Done when
 
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 15: Order history
 
