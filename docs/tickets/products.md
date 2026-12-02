@@ -92,9 +92,9 @@ A logged-in customer who has bought a wine can give it a rating 1–5 and an opt
 A logged-in customer sees all their reviews on `/konto/recensioner`, with the account menu from 05. The page checks the login itself.
 
 ### Acceptance criteria
-- [ ] `/konto/recensioner` shows the customer's reviews with the wine's name (a link to the wine), rating, text and date, newest first
-- [ ] Without reviews the page shows "Du har inte recenserat något vin än"
-- [ ] Error case: a logged-out visitor is sent to `/logga-in`
+- [x] `/konto/recensioner` shows the customer's reviews with the wine's name (a link to the wine), rating, text and date, newest first
+- [x] Without reviews the page shows "Du har inte recenserat något vin än"
+- [x] Error case: a logged-out visitor is sent to `/logga-in`
 
 ### Done when
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
