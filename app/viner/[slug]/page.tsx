@@ -8,6 +8,7 @@ import sql from "@/lib/db";
 import FavoriteButton from "@/components/FavoriteButton";
 import { ProductPurchase } from "@/components/AddToCartButton";
 import ReviewForm from "@/components/ReviewForm";
+import Stars from "@/components/Stars";
 import { getUser } from "@/lib/auth";
 import { getFavoriteIds } from "@/lib/favorites";
 import { hasPurchased } from "@/lib/orders";
@@ -193,8 +194,6 @@ async function Reviews({ productId }: { productId: number }) {
     order by r.created_at desc
   `;
 
-  const stars = [1, 2, 3, 4, 5];
-
   return (
     <>
       {!user ? (
@@ -224,15 +223,12 @@ async function Reviews({ productId }: { productId: number }) {
                   year: "numeric",
                   month: "long",
                   day: "numeric",
+                  timeZone: "Europe/Stockholm",
                 })}
               </span>
             </p>
-            <p aria-label={`${review.rating} av 5`} className="mt-1">
-              {stars.map((star) => (
-                <span key={star} className={star <= review.rating ? "text-wine" : "text-line"}>
-                  ★
-                </span>
-              ))}
+            <p className="mt-1">
+              <Stars rating={review.rating} />
             </p>
             {review.text && <p className="mt-2 leading-relaxed">{review.text}</p>}
           </li>
@@ -283,16 +279,12 @@ async function Rating({ productId }: { productId: number }) {
   const text = `${average.toLocaleString("sv-SE", { minimumFractionDigits: 1 })}/5 · ${rating.count} ${
     rating.count === 1 ? "omdöme" : "omdömen"
   }`;
-  const stars = [1, 2, 3, 4, 5];
 
   return (
     <p className="mt-3 flex items-center gap-3 text-sm">
+      {/* Hidden from screen readers, because the text next to it already says the rating */}
       <span aria-hidden="true" className="text-base">
-        {stars.map((star) => (
-          <span key={star} className={star <= Math.round(average) ? "text-wine" : "text-line"}>
-            ★
-          </span>
-        ))}
+        <Stars rating={Math.round(average)} />
       </span>
       <span>{text}</span>
     </p>
