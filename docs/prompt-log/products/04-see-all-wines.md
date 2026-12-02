@@ -19,6 +19,8 @@ Translated from Swedish where needed.
 
 ## Problems and how we solved them
 - The local branch `04-see-all-wines` was based on the old English version with `/wines` → It was deleted and created again from the new `main`.
+- Next warned in dev that the image with `fill` had a parent with `position: static`, since the `<Link>` sat between the positioned div and the image → gave the link `absolute inset-0` (branch fix-dev-warnings), so it fills the image area. A's heart stays outside the link and can still be clicked.
+- Next suggested `loading="eager"` for the first card's image, since it is the largest thing on screen (LCP) → an optional prop `eager` on ProductCard (default false, so no one else's code changes), set on the first three cards on /viner. The product page's main image had `priority`, which is deprecated in this Next version, so it was swapped for `loading="eager"`. Not on the home page, since the cards there are below the fold.
 
 ## Our own decisions
 - The wine list sits in `<Suspense>` without `"use cache"`, since the project has Cache Components on. The list is always fresh, and ticket 06 can read the filters in the URL in the same place.

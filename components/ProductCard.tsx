@@ -22,12 +22,16 @@ export type ProductCardWine = {
 // so that O can put "Lägg i varukorg" next to the price (ticket 11) and A can put
 // the heart in the image's corner (ticket 17) without a button inside a link.
 // isFavorite: whether the logged-in customer already has the wine as a favorite.
+// eager: load the image at once. Set it on cards that are visible when the page
+// opens, because one of their images can be the largest thing painted (LCP).
 export default function ProductCard({
   wine,
   isFavorite,
+  eager = false,
 }: {
   wine: ProductCardWine;
   isFavorite: boolean;
+  eager?: boolean;
 }) {
   const href = `/viner/${wine.slug}`;
   // The database stores "rott", the customer sees "Rött"
@@ -36,11 +40,12 @@ export default function ProductCard({
   return (
     <article className="flex flex-col">
       <div className="relative aspect-[4/5] bg-sand">
-        <Link href={href}>
+        <Link href={href} className="absolute inset-0">
           <Image
             src={wine.image_url}
             alt={wine.name}
             fill
+            loading={eager ? "eager" : "lazy"}
             sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-contain p-6"
           />

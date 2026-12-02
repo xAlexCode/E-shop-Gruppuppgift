@@ -133,11 +133,13 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
             </div>
           ) : (
             <div className="mt-6 grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 xl:grid-cols-3">
-              {wines.map((wine) => (
+              {/* The first row (at most 3 cards) is visible at once, so its images load eagerly */}
+              {wines.map((wine, index) => (
                 <ProductCard
                   key={wine.id}
                   wine={wine}
                   isFavorite={favoriteIds.includes(wine.id)}
+                  eager={index < 3}
                 />
               ))}
             </div>
