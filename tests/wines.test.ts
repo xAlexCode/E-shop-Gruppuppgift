@@ -43,3 +43,13 @@ describe("P1: see all wines", () => {
     expect(html).toContain("Utan årgång");
   });
 });
+
+describe("20: our own bottle images", () => {
+  it("a red wine's card shows the red bottle, with the name and type as alt text", async () => {
+    const { html } = await getWinesPage();
+
+    // next/image writes the file's path into its own URL, with / as %2F
+    expect(html).toContain("%2Fbottles%2Frott.jpeg");
+    expect(html).toContain('alt="Chianti Classico, Rött"');
+  });
+});

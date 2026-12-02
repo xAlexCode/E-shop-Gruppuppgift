@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import sql from "@/lib/db";
+import BottleImage from "@/components/BottleImage";
 import ProductCard, { type ProductCardWine } from "@/components/ProductCard";
 import { getFavoriteIds } from "@/lib/favorites";
 import { WINE_TYPES } from "@/lib/wine-types";
@@ -18,14 +18,16 @@ const GLASS_COLORS: Record<string, string> = {
 };
 
 // The two collection cards. The links use the filters on /viner (ticket 06).
-// The images are two wines' image_url from the shop.
+// bottle: which of our bottle illustrations the card shows. The grill card has the
+// rosé bottle: most grill wines are red, but De Casta Rosado goes with "grillat"
+// too, and the two cards look different.
 const COLLECTIONS = [
   {
     eyebrow: "Fynd att upptäcka",
     title: "Stora röda. Små priser.",
     text: "Våra bästa röda för 100–150 kr",
     href: "/viner?typ=rott&pris=100-150",
-    image: "https://www.vinsider.se/wp-content/uploads/2025/09/cecchi.jpg",
+    bottle: "rott",
     background: "bg-[#ece1da]",
   },
   {
@@ -33,8 +35,7 @@ const COLLECTIONS = [
     title: "Goda viner. Glödande kvällar.",
     text: "Hitta vinet till grillmiddagen",
     href: "/viner?q=grill",
-    image:
-      "https://d3p3oepuk3k14u.cloudfront.net/img/article/w35592-flor-de-sara-rioja-reserva-2020-20260319112958_og.jpg",
+    bottle: "rose",
     background: "bg-[#e1e5dc]",
   },
 ];
@@ -101,8 +102,9 @@ export default function Home() {
               <h3 className="mt-4 font-serif text-3xl">{collection.title}</h3>
               <p className="mt-4 text-sm">{collection.text} →</p>
             </div>
-            <div className="absolute top-6 -right-4 bottom-0 w-40 rotate-12">
-              <Image src={collection.image} alt="" fill sizes="160px" className="object-contain" />
+            {/* The box must be 4:5 like the image, so the name lands on the label */}
+            <div className="absolute top-6 -right-4 aspect-[4/5] w-40 rotate-12">
+              <BottleImage name="Korka Upp." type={collection.bottle} sizes="160px" decorative />
             </div>
           </Link>
         ))}

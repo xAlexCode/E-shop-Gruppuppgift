@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import sql from "@/lib/db";
+import BottleImage from "@/components/BottleImage";
 import FavoriteButton from "@/components/FavoriteButton";
 import { ProductPurchase } from "@/components/AddToCartButton";
 import ReviewForm from "@/components/ReviewForm";
@@ -17,6 +17,7 @@ type Wine = {
   id: number;
   slug: string;
   name: string;
+  type: string;
   producer: string;
   country: string;
   region: string | null;
@@ -31,7 +32,6 @@ type Wine = {
   acidity: number | null;
   food_pairing: string | null;
   description: string;
-  image_url: string;
 };
 
 // The page reads params and looks up the wine outside <Suspense> on purpose:
@@ -53,9 +53,9 @@ export async function generateStaticParams() {
 async function getWine(slug: string): Promise<Wine | null> {
   "use cache";
   const wines = await sql<Wine[]>`
-    select p.id, p.slug, p.name, pr.name as producer, p.country, p.region, p.grape,
+    select p.id, p.slug, p.name, p.type, pr.name as producer, p.country, p.region, p.grape,
            p.vintage, p.price, p.volume_ml, p.alcohol, p.body, p.sweetness, p.tannin,
-           p.acidity, p.food_pairing, p.description, p.image_url
+           p.acidity, p.food_pairing, p.description
     from products p
     join producers pr on pr.id = p.producer_id
     where p.slug = ${slug}
@@ -101,14 +101,12 @@ export default async function WinePage({ params }: PageProps<"/viner/[slug]">) {
       </nav>
 
       <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-16">
-        <div className="relative aspect-[9/10] bg-sand">
-          <Image
-            src={wine.image_url}
-            alt={wine.name}
-            fill
-            loading="eager"
+        <div className="relative aspect-[4/5] bg-sand">
+          <BottleImage
+            name={wine.name}
+            type={wine.type}
+            eager
             sizes="(min-width: 768px) 50vw, 100vw"
-            className="object-contain p-10"
           />
         </div>
 
