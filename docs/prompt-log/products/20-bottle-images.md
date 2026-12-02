@@ -9,6 +9,8 @@ Translated from Swedish.
    - Answer/result: A plan. A new `BottleImage` picks the illustration from the wine's type, with a table of the label's area per type. It writes the name on the label in Unica One, at a size where the longest word fits. `ProductCard` and the product page use it. One new test in `tests/wines.test.ts`.
 2. "OK, go. One addition: also replace the images on the two collection cards on the home page (app/page.tsx, my file) with BottleImage, with a red bottle for 'Stora röda' and a suitable one for grill evenings. Leave the cart, the order confirmation and FavoriteRow as they are. Use the same dev server, and commit but don't push."
    - Answer/result: Built the ticket and the addition. The grill card got the rosé bottle.
+3. "I have replaced the bottle images in public/bottles/ with transparent WebP files with the same names and dimensions: rott.webp, vitt.webp and so on. Change the extension from .jpeg to .webp in BottleImage and in the test. Check that the cards' image area still has a sand-coloured background, so the bottle stands on the same colour as before, and that the collection cards on the home page now show their own colour behind the bottle. Run npm test, npm run build and npm run lint. Take screenshots of the home page and /viner. Commit but don't push."
+   - Answer/result: `BottleImage` uses `/bottles/<type>.webp` and the test looks for `%2Fbottles%2Frott.webp`. No other change was needed: the card and the product page already have `bg-sand` behind the image, and the collection cards' bottle box has no background, so the card's own colour shows through.
 
 ## What we built
 - Every wine card (on `/`, `/viner` and `/favoriter`) shows our own illustration for the wine's type, with the wine's name on the label in Unica One, centered.
@@ -31,11 +33,12 @@ Translated from Swedish.
 - `ProductCardWine` keeps `image_url`, so `/`, `/viner` and `/favoriter` (whose queries select it) don't have to change.
 - The fallback to the red bottle isn't tested through a page, because the database only allows the seven types. The AI checked it once by temporarily passing `"okand"` on every card: every card showed `/bottles/rott.jpeg`. Then it was changed back.
 - To check that the names fit, the AI took screenshots with headless Chrome, with the cookie `age_ok=1`: `/viner?q=riesling` and the mousserande wines on desktop, "Gewurztraminer Macération" and "Riesling Grand Cru Schlossberg" at 360 px, `/viner/gewurztraminer-maceration-2022` and the collection cards on `/`. No horizontal scroll on any of them.
-- To check by hand: on the collection cards the illustration's beige background shows as a tilted card, most clearly on the green grill card. The name on the cards' labels is small (about 9–11 px on a card).
+- Lottie's decision: transparent WebP illustrations instead of the JPEGs. With the JPEGs, the illustration's beige background showed as a tilted card on the collection cards, most clearly on the green grill card. Now the bottle stands on the card's own colour, and on the sand background on the wine cards. The files are also much smaller (about 40–50 kB instead of 540–760 kB).
+- To check by hand: the name on the cards' labels is small (about 9–11 px on a card).
 
 ## Check
-- [x] `npm test` passes (73 tests in 18 files)
+- [x] `npm test` passes (73 tests in 18 files, also after the change to WebP)
 - [x] `npm run build` passes (the same warning about the fallback font as in ticket 19)
 - [x] `npm run lint` passes
 - [ ] Checked by hand in the browser: <what we clicked>
-- [x] Test seen failing once: the AI changed the image path in `BottleImage` from `.jpeg` to `.jpg`, and "20: our own bottle images > a red wine's card shows the red bottle, with the name and type as alt text" failed. With `.jpeg` back, it passed.
+- [x] Test seen failing once: the AI changed the image path in `BottleImage` from `.jpeg` to `.jpg`, and "20: our own bottle images > a red wine's card shows the red bottle, with the name and type as alt text" failed. With `.jpeg` back, it passed. (This was before the change to WebP.)

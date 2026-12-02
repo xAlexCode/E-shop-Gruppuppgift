@@ -62,7 +62,7 @@ export default function BottleImage({
     // @container: the text size below (cqw) follows this box's width
     <div className="@container absolute inset-0">
       <Image
-        src={`/bottles/${bottle}.jpeg`}
+        src={`/bottles/${bottle}.webp`}
         alt={decorative ? "" : `${name}, ${typeLabel}`}
         fill
         loading={eager ? "eager" : "lazy"}
