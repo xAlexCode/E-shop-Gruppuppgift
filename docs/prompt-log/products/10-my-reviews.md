@@ -1,6 +1,6 @@
 # 10: My reviews
 
-**Owner:** Products   **Branch:** `10-my-reviews`   **Date:** <YYYY-MM-DD>
+**Lottie:** Products   **Branch:** `10-my-reviews`   **Date:** <2026-12-02>
 
 ## Prompts
 What we wrote to the AI, in order. Copy or summarize briefly.
