@@ -30,6 +30,13 @@ type Wine = {
   image_url: string;
 };
 
+// The page reads params and looks up the wine outside <Suspense> on purpose:
+// getWine has to run before anything is sent, so that /viner/finns-inte can
+// answer 404 with notFound(). That makes the navigation wait on the server,
+// which Next.js warns about. instant = false turns the warning off for this
+// page only. Navigations to other pages are still checked.
+export const instant = false;
+
 // Every wine's slug, so that Next.js prerenders the wine pages when it builds
 export async function generateStaticParams() {
   const wines = await sql<{ slug: string }[]>`select slug from products`;
@@ -95,7 +102,7 @@ export default async function WinePage({ params }: PageProps<"/viner/[slug]">) {
             src={wine.image_url}
             alt={wine.name}
             fill
-            priority
+            loading="eager"
             sizes="(min-width: 768px) 50vw, 100vw"
             className="object-contain p-10"
           />
