@@ -87,7 +87,7 @@ function CartRows({ ids }: { ids: string }) {
               <Image src={product.image_url} alt={product.name} fill sizes="64px" className="object-contain p-1" />
             </Link>
             <div className="flex-1">
-              <Link href={`/viner/${product.slug}`} className="font-serif text-xl">{product.name}</Link>
+              <Link href={`/viner/${product.slug}`} className="font-semibold text-xl">{product.name}</Link>
               <p className="text-sm text-muted">{product.vintage ?? "Utan årgång"} · {product.price} kr/st</p>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
                 <button
@@ -124,7 +124,7 @@ function CartRows({ ids }: { ids: string }) {
         ))}
       </ul>
       <aside className="self-start bg-sand p-6">
-        <h2 className="font-serif text-2xl">Sammanfattning</h2>
+        <h2 className="font-display tracking-[0.02em] text-2xl">Sammanfattning</h2>
         <dl className="mt-4 space-y-3 text-sm">
           <div className="flex justify-between"><dt>Delsumma</dt><dd>{subtotal} kr</dd></div>
           <div className="flex justify-between"><dt>Frakt</dt><dd>{shipping} kr</dd></div>

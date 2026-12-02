@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
-/* Colours and fonts from docs/design. Used as bg-wine, text-ink, font-serif etc. */
+/* Colours and fonts from docs/design. Used as bg-wine, text-ink, font-display etc.
+   Two typefaces: Atkinson for the body text, product names and long headings
+   (font-semibold), Unica One for the logo and short headings. */
 @theme inline {
   --color-wine: #6a1f35;
   --color-cream: #fcfbf8;
@@ -9,13 +11,12 @@
   --color-muted: #5b5852;
   --color-line: #e3ded6;
   --font-sans: var(--font-atkinson);
-  --font-serif: var(--font-instrument-serif);
   --font-display: var(--font-unica-one);
 }
 
 /* Short page headings (H1) such as "Alla viner" and "Mitt konto".
    Unica One is unicase, so it is only used for short words; long headings
-   such as a wine's name stay in Instrument Serif. 32 px on mobile, so
+   such as a wine's name are in Atkinson, font-semibold. 32 px on mobile, so
    "Orderbekräftelse" fits on a 360 px screen, and 36 px from sm.
    Always smaller than the logo (40 px, 48 px from sm). */
 @utility page-title {

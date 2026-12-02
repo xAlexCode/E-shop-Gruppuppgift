@@ -132,7 +132,7 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
 
           {wines.length === 0 ? (
             <div className="mt-10">
-              <p className="font-serif text-3xl">Inga viner matchar dina filter</p>
+              <p className="font-semibold text-3xl">Inga viner matchar dina filter</p>
               <Link href="/viner" className="mt-4 inline-block underline">
                 Rensa filtren
               </Link>

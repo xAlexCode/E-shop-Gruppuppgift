@@ -17,7 +17,7 @@ export default function FavoriteRow({ wine }: { wine: ProductCardWine }) {
 
       <div className="flex-1">
         <Link href={href}>
-          <h2 className="font-serif text-2xl">{wine.name}</h2>
+          <h2 className="font-semibold text-2xl">{wine.name}</h2>
         </Link>
         <p className="mt-1 text-muted">{wine.producer}</p>
         <p className="mt-1">

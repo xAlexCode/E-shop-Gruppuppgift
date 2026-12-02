@@ -130,7 +130,7 @@ function CheckoutWithProducts({ ids, name, email }: { ids: string; name: string;
     <div className="grid gap-8 md:grid-cols-[1fr_18rem] lg:grid-cols-[1fr_22rem] lg:gap-12">
       <form noValidate onSubmit={submit} id="kassans-uppgifter" className="space-y-6">
         <fieldset className="space-y-4 border-t border-line pt-4">
-          <legend className="font-serif text-2xl">Dina uppgifter</legend>
+          <legend className="font-display tracking-[0.02em] text-2xl">Dina uppgifter</legend>
           <label className="flex flex-col gap-2 text-sm">
             Namn
             <input name="name" autoComplete="name" defaultValue={name} required className={inputClass} />
@@ -154,12 +154,12 @@ function CheckoutWithProducts({ ids, name, email }: { ids: string; name: string;
         </fieldset>
 
         <section className="border-t border-line pt-4">
-          <h2 className="font-serif text-2xl">Leverans</h2>
+          <h2 className="font-display tracking-[0.02em] text-2xl">Leverans</h2>
           <p className="mt-2 text-sm">Hemleverans, 59 kr</p>
         </section>
 
         <fieldset className="border-t border-line pt-4">
-          <legend className="font-serif text-2xl">Betalning</legend>
+          <legend className="font-display tracking-[0.02em] text-2xl">Betalning</legend>
           <div className="flex flex-wrap gap-4 text-sm">
             {[
               { value: "kort", label: "Kort" },
@@ -189,7 +189,7 @@ function CheckoutWithProducts({ ids, name, email }: { ids: string; name: string;
       </form>
 
       <aside className="self-start bg-sand p-6">
-        <h2 className="font-serif text-2xl">Din beställning</h2>
+        <h2 className="font-display tracking-[0.02em] text-2xl">Din beställning</h2>
         <ul className="mt-4 divide-y divide-line">
           {rows.map(({ product, quantity, total }) => (
             <li key={product.id} className="flex items-start gap-3 py-3">
@@ -197,7 +197,7 @@ function CheckoutWithProducts({ ids, name, email }: { ids: string; name: string;
                 <Image src={product.image_url} alt={product.name} fill sizes="48px" className="object-contain" />
               </div>
               <div className="flex-1">
-                <p className="font-serif text-xl">{product.name}</p>
+                <p className="font-semibold text-xl">{product.name}</p>
                 <p className="text-sm text-muted">{product.vintage ?? "Utan årgång"} · {product.price} kr/st</p>
                 <p className="text-sm">{quantity} st</p>
               </div>

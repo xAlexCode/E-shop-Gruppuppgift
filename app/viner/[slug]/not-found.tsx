@@ -5,7 +5,7 @@ export default function WineNotFound() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-20 text-center sm:px-6">
       <p className="text-xs uppercase tracking-widest text-wine">404</p>
-      <h1 className="mt-3 font-serif text-5xl">Vinet hittades inte</h1>
+      <h1 className="mt-3 font-semibold text-5xl">Vinet hittades inte</h1>
       <p className="mt-4 text-muted">Vi hittar inget vin på den här adressen.</p>
       <Link
         href="/viner"

@@ -61,7 +61,7 @@ async function OrderList() {
   if (orders.length === 0) {
     return (
       <div className="bg-sand px-6 py-12 text-center">
-        <p className="font-serif text-3xl">Du har inga ordrar än</p>
+        <p className="font-semibold text-3xl">Du har inga ordrar än</p>
         <Link href="/viner" className="mt-6 inline-block bg-wine px-7 py-3 text-sm font-semibold text-white">
           Se alla viner
         </Link>

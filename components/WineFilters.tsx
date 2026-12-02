@@ -23,7 +23,7 @@ export default function WineFilters({ filters, countries, grapes }: Props) {
       <input type="checkbox" id="filter-toggle" className="peer sr-only" />
       <label
         htmlFor="filter-toggle"
-        className="flex cursor-pointer items-center justify-between border border-line px-4 py-3 font-serif text-2xl peer-focus-visible:outline-2 lg:hidden"
+        className="flex cursor-pointer items-center justify-between border border-line px-4 py-3 font-display tracking-[0.02em] text-2xl peer-focus-visible:outline-2 lg:hidden"
       >
         Filter
         <span aria-hidden="true" className="font-sans text-base">+</span>
@@ -31,7 +31,7 @@ export default function WineFilters({ filters, countries, grapes }: Props) {
 
       <div className="hidden pt-6 peer-checked:block lg:block lg:pt-0">
         <div className="flex items-baseline justify-between">
-          <h2 className="font-serif text-3xl">Filtrera</h2>
+          <h2 className="font-display tracking-[0.02em] text-3xl">Filtrera</h2>
           <Link href="/viner" className="text-sm underline">
             Rensa
           </Link>
