@@ -1,10 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
+import BottleImage from "@/components/BottleImage";
 import FavoriteButton from "@/components/FavoriteButton";
 import { WINE_TYPES } from "@/lib/wine-types";
 import AddToCartButton from "./AddToCartButton";
 
 // The fields the card needs. A page that shows cards selects these columns.
+// image_url is no longer shown on the card (BottleImage uses type), but it stays
+// so the pages that select it don't have to change.
 export type ProductCardWine = {
   id: number;
   slug: string;
@@ -41,13 +43,11 @@ export default function ProductCard({
     <article className="flex flex-col">
       <div className="relative aspect-[4/5] bg-sand">
         <Link href={href} className="absolute inset-0">
-          <Image
-            src={wine.image_url}
-            alt={wine.name}
-            fill
-            loading={eager ? "eager" : "lazy"}
+          <BottleImage
+            name={wine.name}
+            type={wine.type}
+            eager={eager}
             sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-contain p-6"
           />
         </Link>
         <div className="absolute top-2 right-2">

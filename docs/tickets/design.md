@@ -41,7 +41,7 @@ Add to `tests/home-page.test.ts` (Products, ticket 08; not `tests/home.test.ts`,
 **Owner:** Products   **User stories:** –   **Blocked by:** 19
 
 ### What to build
-The borrowed product photos are replaced by seven illustrations of our own, one per wine type, already in `public/bottles/<type>.jpeg` (rott, vitt, rose, mousserande, dessert, orange, alkoholfritt). A new component, `BottleImage`, picks the image from the wine's `type` and writes the wine's name on the label as real text in Unica One, centered. The label sits in different places in the images, so the component has a small table with the label's area per type, as a percentage of the image:
+The borrowed product photos are replaced by seven illustrations of our own, one per wine type, already in `public/bottles/<type>.webp` (rott, vitt, rose, mousserande, dessert, orange, alkoholfritt). A new component, `BottleImage`, picks the image from the wine's `type` and writes the wine's name on the label as real text in Unica One, centered. The label sits in different places in the images, so the component has a small table with the label's area per type, as a percentage of the image:
 
 | Type | x | y |
 |---|---|---|
@@ -55,16 +55,16 @@ The images are 4:5 and fill the whole image area (`object-cover`), so no edge sh
 Good to know: the text size follows the image's width (a container query, `cqw`), so the name fits the label on both a small card and the big product image.
 
 ### Acceptance criteria
-- [ ] Every card on `/viner` shows the illustration for its type with the wine's name centered on the label, in Unica One
-- [ ] The main image on `/viner/[slug]` is the same illustration with the name on the label
-- [ ] The image fills the 4:5 area with no visible edge, on mobile and desktop
-- [ ] The image's alt text is the wine's name and type, e.g. "Breg, Orange"
-- [ ] The heart is clearly visible (3:1 against the image) and still works; the first cards on `/viner` still load at once
-- [ ] Edge case: a long name like "Riesling Grand Cru Schlossberg" or "Gewurztraminer Macération" breaks into two lines or gets smaller, stays inside the label and is never cut off
-- [ ] Edge case: an unknown wine type shows the red bottle
+- [xx] Every card on `/viner` shows the illustration for its type with the wine's name centered on the label, in Unica One
+- [x] The main image on `/viner/[slug]` is the same illustration with the name on the label
+- [x ] The image fills the 4:5 area with no visible edge, on mobile and desktop
+- [x] The image's alt text is the wine's name and type, e.g. "Breg, Orange"
+- [x] The heart is clearly visible (3:1 against the image) and still works; the first cards on `/viner` still load at once
+- [x] Edge case: a long name like "Riesling Grand Cru Schlossberg" or "Gewurztraminer Macération" breaks into two lines or gets smaller, stays inside the label and is never cut off
+- [x] Edge case: an unknown wine type shows the red bottle
 
 ### Test
-`/viner` contains the image for a known wine's type (`/bottles/rott.jpeg`, as `next/image` writes it in the URL) and the alt text "<name>, <type>". The fallback to the red bottle can't be tested through a page, because the database only allows the seven types; it is checked by hand by passing an unknown type to the component once.
+`/viner` contains the image for a known wine's type (`/bottles/rott.webp`, as `next/image` writes it in the URL) and the alt text "<name>, <type>". The fallback to the red bottle can't be tested through a page, because the database only allows the seven types; it is checked by hand by passing an unknown type to the component once.
 
 ### Done when
 - [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
