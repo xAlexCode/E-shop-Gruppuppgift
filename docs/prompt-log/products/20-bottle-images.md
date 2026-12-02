@@ -40,5 +40,5 @@ Translated from Swedish.
 - [x] `npm test` passes (73 tests in 18 files, also after the change to WebP)
 - [x] `npm run build` passes (the same warning about the fallback font as in ticket 19)
 - [x] `npm run lint` passes
-- [ ] Checked by hand in the browser: <what we clicked>
+- [x] Checked by hand in the browser: the cards on `/viner`, the long names, a wine's page, the collection cards on the home page and the mobile view at 360 px
 - [x] Test seen failing once: the AI changed the image path in `BottleImage` from `.jpeg` to `.jpg`, and "20: our own bottle images > a red wine's card shows the red bottle, with the name and type as alt text" failed. With `.jpeg` back, it passed. (This was before the change to WebP.)
