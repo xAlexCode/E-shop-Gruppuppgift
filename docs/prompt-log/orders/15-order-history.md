@@ -45,4 +45,5 @@
 - [x] `npm run lint` passes.
 - [x] Checked by hand in the browser: order history, order information, empty state and redirect for logged-out visitors.
 - [x] Test seen failing once: all four new tests failed when their corresponding functionality was temporarily broken and passed again after restoration.
-- [ ] Verified navigation from order history to order confirmation after ticket 14 is merged.
+- [x] Verified navigation from order history to order confirmation after ticket 14 is merged.
+- [x] Final integration check on main: 68 tests across 17 test files passed, and the build generated 62/62 pages successfully.
