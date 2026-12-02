@@ -92,6 +92,12 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
   const typeLabel = WINE_TYPES.find((type) => type.value === filters.typ)?.label;
   const chips = activeChips(filters, countries, grapes);
 
+  // The drop-downs use defaultValue, which React only sets when a field is
+  // created. A link in the header (or "Rensa") changes the URL without a new
+  // page, so the old fields would keep the old choice. A new key when the
+  // filters change makes React build the forms again, with the right choices.
+  const formKey = JSON.stringify(filters);
+
   return (
     <>
       <h1 className="mt-3 page-title">{typeLabel ?? "Alla viner"}</h1>
@@ -100,12 +106,12 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
       </p>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[16rem_1fr]">
-        <WineFilters filters={filters} countries={countries} grapes={grapes} />
+        <WineFilters key={formKey} filters={filters} countries={countries} grapes={grapes} />
 
         <div>
           <p>{wines.length === 1 ? "1 vin" : `${wines.length} viner`}</p>
 
-          <SortForm filters={filters} />
+          <SortForm key={formKey} filters={filters} />
 
           {chips.length > 0 && (
             <ul className="mt-6 flex flex-wrap gap-3">
