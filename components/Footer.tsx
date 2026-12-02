@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="mt-auto bg-ink text-cream">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <p className="font-display text-4xl tracking-[0.02em]">Korka Upp.</p>
+          <p className="font-display text-[2.5rem] tracking-[0.02em] sm:text-5xl">Korka Upp.</p>
           <p className="mt-4 text-sm">För vinets skull. För stunderna tillsammans.</p>
           <p className="mt-4 text-xs">Ett skolprojekt. Endast för dig över 20 år.</p>
         </div>

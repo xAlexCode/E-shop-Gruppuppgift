@@ -11,10 +11,14 @@ Translated from Swedish.
    - Answer/result: Built the ticket as planned. The first test run failed for every test because the dev server on port 3000 had stopped. The AI started a new dev server in the background.
 3. "Use the dev server you started. Run npm test, npm run build and npm run lint, see the logo test fail once, fill in the prompt log and tell me when to check by hand. Leave the server running."
    - Answer/result: Fixed the font weights (see Problems), ran the tests, the build and lint, broke the logo link once to see the test fail, and wrote this log.
+4. "One change before you commit: the headings (page-title) are bigger than the logo on desktop, and it looks off. The logo should be the biggest. Make page-title 32 px on mobile and 36 px from sm, and the logo 36 px on mobile and 40 px from sm. The ticket's minimum of 32 px still applies."
+   - Answer/result: Changed `page-title` in `globals.css` and the logo's classes in the header and the footer.
+5. "You can make the logo itself bigger too."
+   - Answer/result: The logo became 40 px on mobile and 48 px from `sm`; `page-title` stays 32/36 px.
 
 ## What we built
 - The body text on the whole site is in Atkinson Hyperlegible Next instead of DM Sans. Only the variable in `globals.css` changed, so no component had to change for it.
-- The logo "Korka Upp." in the header and the footer is in Unica One, 36 px, and the header logo is still a link to `/`.
+- The logo "Korka Upp." in the header and the footer is in Unica One, 40 px on mobile and 48 px from `sm`, and the header logo is still a link to `/`.
 - The short page headings are in Unica One: "Alla viner" and the type headings on `/viner`, "Mitt konto", "Mina ordrar", "Mina recensioner", "Dina favoriter", "Din varukorg", "Kassan" and "Orderbekräftelse".
 - Product names, H2 and H3, and the long H1s (the wine's name, the hero, "Logga in på Korka Upp", "Bli en del av Korka Upp", "Vinet hittades inte") stay in Instrument Serif.
 
@@ -22,11 +26,13 @@ Translated from Swedish.
 - `weight: "400 600"` (a range, as the Next.js docs show for variable fonts) gave a 500: "Unknown weight 400 600 for font Atkinson Hyperlegible Next" → a list of the weights the site uses instead: `["400", "500", "600"]`.
 - Next.js warns "Failed to find font override values for font Atkinson Hyperlegible Next" in dev and in the build. It has no measurements for this new font, so it can't make a fallback font with the same size, and the text can shift a little while the font loads. Only a warning; the build passes.
 - The first `npm test` failed with "connection refused" for every test, because the dev server on port 3000 had stopped → started `npm run dev` again and ran the tests against it.
-- "Orderbekräftelse" at 48 px is too wide for a 360 px screen → `page-title` is 36 px on mobile and 48 px from `sm`.
+- "Orderbekräftelse" at 48 px is too wide for a 360 px screen → `page-title` got a smaller size on mobile (now 32 px, see Our own decisions).
+
+- After the size change the page still showed the old sizes: the dev server kept sending a CSS file built before the change, even after a restart. Turbopack's cache in `.next/dev` hadn't noticed the change to `globals.css` → stopped the server, deleted `.next/dev` (only generated files) and started it again. Then the CSS had the new sizes.
 
 ## Our own decisions
 - One class, `page-title`, made with `@utility` in `globals.css`, instead of four classes on each H1. Each page only swaps `font-serif text-5xl` for `page-title`, and the size and spacing are in one place.
-- The logo is 36 px (`text-4xl`), just over the ticket's minimum of 32 px.
+- Lottie's decision after looking at the page: the logo is always the biggest text in the header. At first `page-title` was 36 px on mobile and 48 px from `sm`, bigger than the 36 px logo on desktop, which looked off. Now `page-title` is 32 px on mobile and 36 px from `sm`, and the logo 36 px on mobile and 40 px from `sm`. Both are still at least 32 px. After that Lottie made the logo bigger still: 40 px on mobile and 48 px from `sm`.
 - Atkinson loads 400, 500 and 600, because the site uses `font-medium` and `font-semibold` but nothing heavier.
 - The test is in `tests/home-page.test.ts` (ours, from ticket 08), not in `tests/home.test.ts`, which Alexandra owns.
 - The fonts themselves are not tested: the HTML only shows generated class names, so a test would prove nothing. They are checked by hand.

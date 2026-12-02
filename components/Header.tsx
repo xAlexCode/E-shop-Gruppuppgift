@@ -14,7 +14,7 @@ export default function Header() {
       </p>
 
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-5 sm:px-6">
-        <Link href="/" className="font-display text-4xl tracking-[0.02em]">
+        <Link href="/" className="font-display text-[2.5rem] tracking-[0.02em] sm:text-5xl">
           Korka Upp<span className="text-wine">.</span>
         </Link>
 
