@@ -110,11 +110,11 @@ A logged-in customer sees their orders on `/konto/ordrar`, with the account menu
 
 ### Acceptance criteria
 
-- [ ] `/konto/ordrar` shows the customer's orders with date, order number, number of bottles and total, newest first
+- [x] `/konto/ordrar` shows the customer's orders with date, order number, number of bottles and total, newest first
 - [ ] A click on an order opens `/order/[uuid]`
-- [ ] Guest orders with the same email are not shown
-- [ ] Without orders the page shows "Du har inga ordrar än" and a link to `/viner`
-- [ ] Error case: a logged-out visitor is sent to `/logga-in`
+- [x] Guest orders with the same email are not shown
+- [x] Without orders the page shows "Du har inga ordrar än" and a link to `/viner`
+- [x] Error case: a logged-out visitor is sent to `/logga-in`
 
 ### Done when
 
