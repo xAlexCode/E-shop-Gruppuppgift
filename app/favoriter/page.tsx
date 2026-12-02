@@ -22,7 +22,7 @@ export default function FavoritesPage() {
         <span>Favoriter</span>
       </nav>
 
-      <h1 className="mt-10 font-serif text-5xl">Dina favoriter</h1>
+      <h1 className="mt-10 page-title">Dina favoriter</h1>
 
       <Suspense fallback={<p className="mt-10 text-muted">Hämtar dina favoriter…</p>}>
         <FavoriteList />

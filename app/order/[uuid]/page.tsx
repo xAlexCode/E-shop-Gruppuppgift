@@ -47,7 +47,7 @@ export default async function OrderConfirmation({ params }: PageProps<"/order/[u
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-      <h1 className="mb-2 font-serif text-5xl">Orderbekräftelse</h1>
+      <h1 className="mb-2 page-title">Orderbekräftelse</h1>
       <p className="mb-6">Order #{order.order_number} · <time>{date}</time></p>
 
       <section className="bg-sand p-6">
