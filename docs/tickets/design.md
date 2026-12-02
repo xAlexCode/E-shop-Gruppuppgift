@@ -1,0 +1,114 @@
+# Design (Products)
+
+A small visual polish that makes Korka Upp feel like a personal, warm wine shop instead of a generic catalogue. Not a redesign.
+
+Applies to every ticket in this file:
+- Structure, links, product data, filter behaviour and business logic don't change. No new npm packages.
+- What the customer sees is in Swedish; code, comments and docs are in English.
+- WCAG AA: 4.5:1 for text, 3:1 for large text and for the borders of controls.
+- Checked on mobile (360 px) and desktop: nothing overlaps, no text is cut off, no horizontal scroll.
+- Several tickets change files other roles own. The owner is named in each ticket: ask them before the change and tell them what changed.
+
+## 19: New typography
+**Owner:** Products   **User stories:** –   **Blocked by:** nothing
+
+### What to build
+The shop gets three typefaces, each with one job. **Unica One** is used for the text logo "Korka Upp." in the header and the footer, and for short page headings (H1): "Alla viner" and the type headings such as "Rött" on `/viner`, "Mitt konto", "Mina ordrar", "Mina recensioner", "Dina favoriter", "Din varukorg", "Kassan" and "Orderbekräftelse". These are at least 32 px with a letter-spacing of 0.02em. The logo stays text and a link to `/`. **Atkinson Hyperlegible Next** replaces DM Sans as the body text on the whole site. **Instrument Serif** stays for product names, quotes and the other headings (H2, H3 and long H1s such as the wine's name, the hero's "Gott vin. Fina ögonblick.", "Logga in på Korka Upp" and "Bli en del av Korka Upp"), because unicase is hard to read in longer text.
+
+The fonts are loaded with `next/font/google` in the root layout as today, with only the weights in use (Atkinson: 400, 500, 600; Unica One and Instrument Serif: 400). They are connected to the font variables in `globals.css` (`--font-sans`, `--font-serif` and a new `--font-display`), so the body text changes everywhere without touching the components. The short H1s get the new class in place of `font-serif`.
+
+### Files owned by others
+- `app/layout.tsx`, `app/globals.css`, `Header.tsx`, `Footer.tsx`: Everyone (ticket 01)
+- H1 on `/konto` (05) and `/favoriter` (18): Users
+- H1 on `/varukorg` (11), `/kassa` (13), `/order/[uuid]` (14) and `/konto/ordrar` (15): Orders
+
+### Acceptance criteria
+- [ ] The logo "Korka Upp." in the header and the footer is in Unica One, at least 32 px, and a click on the header logo leads to `/`
+- [ ] `/viner`, `/viner?typ=rott`, `/konto`, `/konto/ordrar`, `/konto/recensioner`, `/favoriter`, `/varukorg`, `/kassa` and `/order/[uuid]` have their H1 in Unica One, at least 32 px, letter-spacing 0.02em
+- [ ] Body text, buttons and form fields on every page are in Atkinson Hyperlegible Next; DM Sans is no longer loaded
+- [ ] Product names (cards and `/viner/[slug]`) and the other headings are still in Instrument Serif
+- [ ] Edge case: the long H1 on `/viner/[slug]` (e.g. "Riesling Grand Cru Schlossberg") is in Instrument Serif, not Unica One
+- [ ] Edge case: å, ä and ö show correctly in all three fonts ("Rött", "Orderbekräftelse", "Gewurztraminer Macération", "Lägg i varukorg"), with no fallback font
+- [ ] Edge case: "Orderbekräftelse" fits on one 360 px wide screen without horizontal scroll
+
+### Test
+Add to `tests/home-page.test.ts` (Products, ticket 08; not `tests/home.test.ts`, which Alexandra owns): `/` contains a link to `/` with the text "Korka Upp", so the logo is still a link after the change. The fonts themselves can only be checked by hand (DevTools → Computed → font-family).
+
+### Done when
+- [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
+
+## 20: Our own bottle images
+**Owner:** Products   **User stories:** –   **Blocked by:** 19
+
+### What to build
+The borrowed product photos are replaced by seven illustrations of our own, one per wine type, already in `public/bottles/<type>.jpeg` (rott, vitt, rose, mousserande, dessert, orange, alkoholfritt). A new component, `BottleImage`, picks the image from the wine's `type` and writes the wine's name on the label as real text in Unica One, centered. The label sits in different places in the images, so the component has a small table with the label's area per type, as a percentage of the image:
+
+| Type | x | y |
+|---|---|---|
+| rott, vitt, rose | 36–64 % | 48–80 % |
+| orange, alkoholfritt | 36–64 % | 59–84 % |
+| mousserande | 35–64 % | 64–86 % |
+| dessert (oval label, so a narrower area) | 40–60 % | 55–85 % |
+
+The images are 4:5 and fill the whole image area (`object-cover`), so no edge shows. `BottleImage` is used in `ProductCard` (so also on `/`, `/viner` and `/favoriter`) and for the main image on `/viner/[slug]`; ticket 22 also uses it for Veckans flaska. The database and `image_url` don't change. The image has an alt text with the wine's name and type; the name on the label is hidden from screen readers, so it isn't read twice. The heart stays clearly visible on the image, and `eager` on the first cards stays.
+
+Good to know: the text size follows the image's width (a container query, `cqw`), so the name fits the label on both a small card and the big product image.
+
+### Acceptance criteria
+- [ ] Every card on `/viner` shows the illustration for its type with the wine's name centered on the label, in Unica One
+- [ ] The main image on `/viner/[slug]` is the same illustration with the name on the label
+- [ ] The image fills the 4:5 area with no visible edge, on mobile and desktop
+- [ ] The image's alt text is the wine's name and type, e.g. "Breg, Orange"
+- [ ] The heart is clearly visible (3:1 against the image) and still works; the first cards on `/viner` still load at once
+- [ ] Edge case: a long name like "Riesling Grand Cru Schlossberg" or "Gewurztraminer Macération" breaks into two lines or gets smaller, stays inside the label and is never cut off
+- [ ] Edge case: an unknown wine type shows the red bottle
+
+### Test
+`/viner` contains the image for a known wine's type (`/bottles/rott.jpeg`, as `next/image` writes it in the URL) and the alt text "<name>, <type>". The fallback to the red bottle can't be tested through a page, because the database only allows the seven types; it is checked by hand by passing an unknown type to the component once.
+
+### Done when
+- [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
+
+## 21: Consistent buttons and forms
+**Owner:** Products   **User stories:** –   **Blocked by:** nothing
+
+### What to build
+All buttons and form fields look like one family: the buy buttons, the filters, the sorting, the search fields (header and hero) and the forms (review, checkout, log in, create account) get the same border and the same corner radius (4–6 px). Wine red is the primary accent ("Lägg i varukorg" on the product page, "Visa viner", "Skicka omdöme", "Lägg beställning", "Logga in", "Skapa konto"); secondary controls (the card's "Lägg i varukorg", "Sortera", the drop-downs) are neutral with a border. Every control has clear states for hover, focus-visible and disabled. Preferably done as shared classes or tokens in `globals.css` (for example a primary button, a secondary button and a field), so each component only swaps its class list. No function or placement changes.
+
+### Files owned by others
+- `AddToCartButton.tsx` (11), `CheckoutForm.tsx` (13): Orders
+- `LoginForm.tsx` (02), `RegisterForm.tsx` (16), `FavoriteButton.tsx` (17, focus state only): Users
+- `globals.css`, the search field in `Header.tsx`: Everyone (01)
+
+### Acceptance criteria
+- [ ] The buttons and fields above have the same border colour and a corner radius of 4–6 px
+- [ ] Primary buttons are wine red with light text (at least 4.5:1); secondary controls are neutral, and their border has at least 3:1 against the background
+- [ ] Hover changes the colour visibly; Tab shows a clear focus ring on every button, field, drop-down and the heart
+- [ ] "Lägg i varukorg" before the cart has loaded looks disabled and shows a not-allowed cursor
+- [ ] Every button and form does the same thing as before: filtering, sorting, searching, buying, reviewing, ordering, logging in and creating an account
+- [ ] Edge case: on a 360 px screen the sort row, the filter panel and the checkout form have no overlap and no horizontal scroll
+
+### Test
+No new test: this is a style-only change, and a test of class names would prove nothing. The existing tests for filters, the cart, checkout, login and reviews must still pass; that shows the behaviour is unchanged.
+
+### Done when
+- [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
+
+## 22: A home page that feels less like a catalogue (optional)
+**Owner:** Products   **User stories:** P4   **Blocked by:** 20
+
+### What to build
+The home page gets three changes, all in the home page only. The hero gets "Veckans flaska": a wine from the database, chosen by its slug in the code, shown with `BottleImage`, its name, price and a link to the wine. The hero's search field and "Utforska alla viner" stay. Under the hero come four ways in by occasion that link to existing filters: "Till fredagsmyset" (`/viner?q=tapas`), "Till grillen" (`/viner?q=grill`), "Något att fira med" (`/viner?typ=mousserande`) and "Under 100 kr" (`/viner?pris=0-100`). The two collection cards get a clearer wine-red section around them. Everything else on the page stays as in ticket 08.
+
+### Acceptance criteria
+- [ ] `/` shows "Veckans flaska" in the hero with the bottle image, name and price, and a click leads to `/viner/[slug]`
+- [ ] The four occasions link to `/viner?q=tapas`, `/viner?q=grill`, `/viner?typ=mousserande` and `/viner?pris=0-100`, and each gives at least one wine
+- [ ] The collections sit in a wine-red section with light text (at least 4.5:1), and the cards still link to `/viner?typ=rott&pris=100-150` and `/viner?q=grill`
+- [ ] The criteria from P4 still pass (search for "rioja", the seven type circles, the four newest wines)
+- [ ] Edge case: if the wine of the week's slug isn't in the database, the hero is shown without Veckans flaska and the page still responds `200`
+
+### Test
+Add to `tests/home-page.test.ts`: `/` contains "Veckans flaska" and the four occasion links. The existing P4 test stays.
+
+### Done when
+- [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
