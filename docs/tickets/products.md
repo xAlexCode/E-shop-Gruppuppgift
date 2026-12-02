@@ -75,15 +75,15 @@ A visitor is met by the home page from the mockup: a hero with a search field an
 A logged-in customer who has bought a wine can give it a rating 1–5 and an optional text on the product page, and the review shows up right away under "Omdömen". Others see an explanation instead of the form: logged-out visitors are asked to log in, and logged-in customers who haven't bought the wine are told they need to buy it first. The server checks the purchase with `hasPurchased()` and that the customer hasn't already reviewed the wine.
 
 ### Acceptance criteria
-- [ ] A customer who has bought the wine sees a form with a rating 1–5 and an optional text (max 1,000 characters)
-- [ ] `POST /api/reviews` with a valid rating responds `201`, and the review shows up right away on the product page with first name and date, newest first
-- [ ] A logged-out visitor sees "Logga in för att skriva ett omdöme" and a button to `/logga-in`
-- [ ] A logged-in customer who hasn't bought the wine sees "Köp vinet för att kunna recensera det."
-- [ ] Error case: `POST /api/reviews` for a wine the customer hasn't bought responds `403`
-- [ ] Error case: a second review of the same wine responds `409`
+- [x] A customer who has bought the wine sees a form with a rating 1–5 and an optional text (max 1,000 characters)
+- [x] `POST /api/reviews` with a valid rating responds `201`, and the review shows up right away on the product page with first name and date, newest first
+- [x] A logged-out visitor sees "Logga in för att skriva ett omdöme" and a button to `/logga-in`
+- [x] A logged-in customer who hasn't bought the wine sees "Köp vinet för att kunna recensera det."
+- [x] Error case: `POST /api/reviews` for a wine the customer hasn't bought responds `403`
+- [x] Error case: a second review of the same wine responds `409`
 
 ### Done when
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 10: My reviews
 **Owner:** Products   **User stories:** P6   **Blocked by:** 02, 05

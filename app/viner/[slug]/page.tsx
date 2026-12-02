@@ -7,7 +7,10 @@ import { Suspense } from "react";
 import sql from "@/lib/db";
 import FavoriteButton from "@/components/FavoriteButton";
 import { ProductPurchase } from "@/components/AddToCartButton";
+import ReviewForm from "@/components/ReviewForm";
+import { getUser } from "@/lib/auth";
 import { getFavoriteIds } from "@/lib/favorites";
+import { hasPurchased } from "@/lib/orders";
 
 type Wine = {
   id: number;
@@ -145,6 +148,14 @@ export default async function WinePage({ params }: PageProps<"/viner/[slug]">) {
           {wine.food_pairing && <p className="mt-6">Passar till: {wine.food_pairing}</p>}
         </div>
       </div>
+
+      <div className="mt-16 border-t border-line pt-10">
+        <h2 className="font-serif text-4xl">Omdömen</h2>
+        {/* Depends on who is logged in and on new reviews, so it is read on every request */}
+        <Suspense fallback={<p className="mt-4 text-sm text-muted">Hämtar omdömen…</p>}>
+          <Reviews productId={wine.id} />
+        </Suspense>
+      </div>
     </section>
   );
 }
@@ -157,6 +168,77 @@ async function Favorite({ productId }: { productId: number }) {
     <div className="grid size-14 place-items-center border border-line">
       <FavoriteButton productId={productId} isFavorite={favoriteIds.includes(productId)} />
     </div>
+  );
+}
+
+// The review form, or why it isn't shown, and the wine's reviews, newest first
+async function Reviews({ productId }: { productId: number }) {
+  const user = await getUser();
+
+  // The customer's own review of the wine, to know if they have already reviewed it
+  const ownReviews = user
+    ? await sql`select id from reviews where user_id = ${user.id} and product_id = ${productId}`
+    : [];
+
+  // Only checked for a logged-in customer
+  const purchased = user ? await hasPurchased(user.id, productId) : false;
+
+  const reviews = await sql<
+    { id: number; rating: number; text: string | null; created_at: Date; name: string | null }[]
+  >`
+    select r.id, r.rating, r.text, r.created_at, p.name
+    from reviews r
+    left join profiles p on p.id = r.user_id
+    where r.product_id = ${productId}
+    order by r.created_at desc
+  `;
+
+  const stars = [1, 2, 3, 4, 5];
+
+  return (
+    <>
+      {!user ? (
+        <>
+          <p className="mt-4">Har du smakat? Logga in för att skriva ett omdöme.</p>
+          <Link href="/logga-in" className="mt-4 inline-block border border-line px-7 py-3">
+            Logga in
+          </Link>
+        </>
+      ) : ownReviews.length > 0 ? (
+        <p className="mt-4">Du har redan recenserat det här vinet.</p>
+      ) : !purchased ? (
+        <p className="mt-4">Köp vinet för att kunna recensera det.</p>
+      ) : (
+        <ReviewForm productId={productId} />
+      )}
+
+      <ul className="mt-10 space-y-8">
+        {reviews.map((review) => (
+          <li key={review.id} className="max-w-2xl">
+            <p className="flex items-center gap-3 text-sm">
+              {/* Only the first name, e.g. "Anna" for "Anna Svensson".
+                  An account without a profile has no name, and is shown as "Kund". */}
+              <span className="font-medium">{review.name?.split(" ")[0] || "Kund"}</span>
+              <span className="text-muted">
+                {review.created_at.toLocaleDateString("sv-SE", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </span>
+            </p>
+            <p aria-label={`${review.rating} av 5`} className="mt-1">
+              {stars.map((star) => (
+                <span key={star} className={star <= review.rating ? "text-wine" : "text-line"}>
+                  ★
+                </span>
+              ))}
+            </p>
+            {review.text && <p className="mt-2 leading-relaxed">{review.text}</p>}
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
