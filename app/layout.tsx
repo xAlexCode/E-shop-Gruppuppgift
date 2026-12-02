@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Instrument_Serif, Unica_One } from "next/font/google";
 import { Suspense } from "react";
 import AgeGate from "@/components/AgeGate";
 import CartProvider from "@/components/CartProvider";
@@ -7,11 +7,21 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+// Body text, with only the weights the site uses (font-normal, font-medium, font-semibold)
+const atkinson = Atkinson_Hyperlegible_Next({
+  variable: "--font-atkinson",
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
 });
 
+// The logo and the short page headings (H1)
+const unicaOne = Unica_One({
+  variable: "--font-unica-one",
+  weight: "400",
+  subsets: ["latin"],
+});
+
+// Product names, quotes and the other headings
 const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
   weight: "400",
@@ -31,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="sv"
-      className={`${dmSans.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${atkinson.variable} ${unicaOne.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full font-sans">
         <div className="flex min-h-screen flex-col">

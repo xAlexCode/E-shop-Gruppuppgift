@@ -29,7 +29,7 @@ export default function OrderHistoryPage() {
         <span>Mina ordrar</span>
       </nav>
 
-      <h1 className="mt-10 font-serif text-5xl">Mina ordrar</h1>
+      <h1 className="mt-10 page-title">Mina ordrar</h1>
 
       <div className="mt-10 grid gap-8 md:grid-cols-[200px_1fr]">
         <AccountMenu />

@@ -94,7 +94,7 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
 
   return (
     <>
-      <h1 className="mt-3 font-serif text-5xl">{typeLabel ?? "Alla viner"}</h1>
+      <h1 className="mt-3 page-title">{typeLabel ?? "Alla viner"}</h1>
       <p className="mt-4 text-muted">
         Handplockade viner från passionerade producenter. Vilket blir ditt?
       </p>

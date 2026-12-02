@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Kassan" };
 export default function CheckoutPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <h1 className="mb-6 font-serif text-5xl">Kassan</h1>
+      <h1 className="mb-6 page-title">Kassan</h1>
       <p className="mb-6 bg-sand p-4 text-sm">
         Det här är en demo. Betalningarna är simulerade.
       </p>

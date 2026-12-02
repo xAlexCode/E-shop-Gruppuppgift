@@ -21,7 +21,7 @@ export default function AccountPage() {
         <span>Mitt konto</span>
       </nav>
 
-      <h1 className="mt-10 font-serif text-5xl">Mitt konto</h1>
+      <h1 className="mt-10 page-title">Mitt konto</h1>
 
       <div className="mt-10 grid gap-8 md:grid-cols-[200px_1fr]">
         <AccountMenu />

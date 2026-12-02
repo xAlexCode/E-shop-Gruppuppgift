@@ -63,3 +63,13 @@ describe("P4: the home page", () => {
     expect(html).toContain("Goda viner. Glödande kvällar.");
   });
 });
+
+describe("19: the typography", () => {
+  it("the logo Korka Upp is still a text link to /", async () => {
+    const { html } = await getHomePage();
+
+    // An <a> with href="/" whose text starts with "Korka Upp".
+    // [^>]* allows other attributes, like class, in any order.
+    expect(html).toMatch(/<a[^>]*href="\/"[^>]*>Korka Upp/);
+  });
+});

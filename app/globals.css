@@ -8,8 +8,25 @@
   --color-ink: #2a2926;
   --color-muted: #5b5852;
   --color-line: #e3ded6;
-  --font-sans: var(--font-dm-sans);
+  --font-sans: var(--font-atkinson);
   --font-serif: var(--font-instrument-serif);
+  --font-display: var(--font-unica-one);
+}
+
+/* Short page headings (H1) such as "Alla viner" and "Mitt konto".
+   Unica One is unicase, so it is only used for short words; long headings
+   such as a wine's name stay in Instrument Serif. 32 px on mobile, so
+   "Orderbekräftelse" fits on a 360 px screen, and 36 px from sm.
+   Always smaller than the logo (40 px, 48 px from sm). */
+@utility page-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+
+  @variant sm {
+    font-size: 2.25rem;
+  }
 }
 
 body {

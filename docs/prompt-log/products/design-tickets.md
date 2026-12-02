@@ -15,7 +15,7 @@ What we wrote to the AI, in order. Copy or summarize briefly.
 - <problem> → <solution>
 
 ## Our own decisions
-- <something we chose ourselves or changed in the AI's suggestion, and why>
+- Kept the heading "Nytt i sortimentet" instead of the suggested "Nyss inkorkat", since it says clearly what the section shows.
 
 ## Check
 - [ ] `npm test` passes
