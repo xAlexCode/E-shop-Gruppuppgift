@@ -43,7 +43,7 @@ async function Profile() {
 
   return (
     <div>
-      <p className="font-serif text-3xl">{user.name}</p>
+      <p className="font-semibold text-3xl">{user.name}</p>
       <p className="mt-2 text-muted">{user.email}</p>
       <p className="mt-2 text-sm text-muted">
         Medlem sedan{" "}

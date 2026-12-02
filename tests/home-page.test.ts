@@ -73,3 +73,17 @@ describe("19: the typography", () => {
     expect(html).toMatch(/<a[^>]*href="\/"[^>]*>Korka Upp/);
   });
 });
+
+describe("23: two typefaces", () => {
+  it("/ and a wine's page no longer use the class font-serif", async () => {
+    const [wine] = await sql<{ slug: string }[]>`select slug from products limit 1`;
+
+    for (const url of ["/", `/viner/${wine.slug}`]) {
+      const response = await fetch(`${BASE_URL}${url}`);
+      const html = await response.text();
+
+      expect(response.status).toBe(200);
+      expect(html).not.toContain("font-serif");
+    }
+  });
+});

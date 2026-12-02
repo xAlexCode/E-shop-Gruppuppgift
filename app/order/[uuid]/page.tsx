@@ -51,11 +51,11 @@ export default async function OrderConfirmation({ params }: PageProps<"/order/[u
       <p className="mb-6">Order #{order.order_number} · <time>{date}</time></p>
 
       <section className="bg-sand p-6">
-        <h2 className="font-serif text-2xl">Din beställning</h2>
+        <h2 className="font-display tracking-[0.02em] text-2xl">Din beställning</h2>
         <ul className="mt-4 divide-y divide-line">
           {items.map((item) => (
             <li key={item.id} className="py-3">
-              <p className="font-serif text-xl">{item.name}</p>
+              <p className="font-semibold text-xl">{item.name}</p>
               <p className="text-sm">{item.quantity} st · {item.unit_price} kr/st</p>
             </li>
           ))}
@@ -68,7 +68,7 @@ export default async function OrderConfirmation({ params }: PageProps<"/order/[u
       </section>
 
       <section className="mt-6">
-        <h2 className="font-serif text-2xl">Leveransadress</h2>
+        <h2 className="font-display tracking-[0.02em] text-2xl">Leveransadress</h2>
         <address className="mt-2 text-sm not-italic">
           {order.name}<br />
           {order.street}<br />

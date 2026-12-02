@@ -59,7 +59,7 @@ export default function ProductCard({
         <p className="text-sm text-muted">
           {wine.country} · {typeLabel} · {wine.vintage ?? "Utan årgång"}
         </p>
-        <h2 className="mt-2 font-serif text-2xl">{wine.name}</h2>
+        <h2 className="mt-2 font-semibold text-2xl">{wine.name}</h2>
         <p className="mt-1 text-muted">{wine.producer}</p>
       </Link>
 

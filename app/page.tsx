@@ -56,7 +56,7 @@ export default function Home() {
 
       <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-serif text-4xl">Vad är du sugen på?</h2>
+          <h2 className="font-display tracking-[0.02em] text-4xl">Vad är du sugen på?</h2>
           <p className="text-sm text-muted">En värld av smaker att upptäcka</p>
         </div>
 
@@ -78,7 +78,7 @@ export default function Home() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs uppercase tracking-widest text-wine">Utvalt med omsorg</p>
-            <h2 className="mt-3 font-serif text-4xl">Nytt i sortimentet</h2>
+            <h2 className="mt-3 font-display tracking-[0.02em] text-4xl">Nytt i sortimentet</h2>
           </div>
           <Link href="/viner" className="border-b border-ink pb-1 text-sm">
             Se alla viner →
@@ -99,7 +99,7 @@ export default function Home() {
           >
             <div className="relative z-10 max-w-[65%]">
               <p className="text-xs uppercase tracking-widest">{collection.eyebrow}</p>
-              <h3 className="mt-4 font-serif text-3xl">{collection.title}</h3>
+              <h3 className="mt-4 font-display tracking-[0.02em] text-3xl">{collection.title}</h3>
               <p className="mt-4 text-sm">{collection.text} →</p>
             </div>
             {/* The box must be 4:5 like the image, so the name lands on the label */}
@@ -112,7 +112,7 @@ export default function Home() {
 
       <section className="bg-sand px-4 py-20 text-center">
         <p className="text-xs uppercase tracking-widest">Mer än bara vin</p>
-        <h2 className="mt-4 font-serif text-4xl">En god historia i varje flaska.</h2>
+        <h2 className="mt-4 font-display tracking-[0.02em] text-4xl">En god historia i varje flaska.</h2>
         <p className="mx-auto mt-6 max-w-xl text-muted">
           Vi tror på vin med personlighet. På nyfikna vinmakare, långa middagar och upptäckten
           av en ny favorit. Välkommen till Korka Upp.
@@ -132,7 +132,7 @@ function Hero() {
         <p className="text-xs uppercase tracking-widest text-muted">
           Smakfullt utvalt. Personligt upptäckt.
         </p>
-        <h1 className="mt-6 font-serif text-5xl sm:text-7xl">
+        <h1 className="mt-6 font-display tracking-[0.02em] text-5xl sm:text-7xl">
           Gott vin.
           <br />
           Fina ögonblick.

@@ -114,7 +114,7 @@ export default async function WinePage({ params }: PageProps<"/viner/[slug]">) {
           <p className="text-sm uppercase tracking-widest text-muted">
             {wine.region ? `${wine.country} · ${wine.region}` : wine.country}
           </p>
-          <h1 className="mt-3 font-serif text-5xl">{wine.name}</h1>
+          <h1 className="mt-3 font-semibold text-5xl">{wine.name}</h1>
           <p className="mt-3 text-lg">
             {wine.producer} · {wine.vintage ?? "Utan årgång"}
           </p>
@@ -149,7 +149,7 @@ export default async function WinePage({ params }: PageProps<"/viner/[slug]">) {
       </div>
 
       <div className="mt-16 border-t border-line pt-10">
-        <h2 className="font-serif text-4xl">Omdömen</h2>
+        <h2 className="font-display tracking-[0.02em] text-4xl">Omdömen</h2>
         {/* Depends on who is logged in and on new reviews, so it is read on every request */}
         <Suspense fallback={<p className="mt-4 text-sm text-muted">Hämtar omdömen…</p>}>
           <Reviews productId={wine.id} />

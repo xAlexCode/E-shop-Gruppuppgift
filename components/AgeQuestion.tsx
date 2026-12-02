@@ -46,12 +46,12 @@ export default function AgeQuestion() {
       className="m-auto w-[calc(100%-2rem)] max-w-md border border-line bg-cream p-8 text-center backdrop:bg-ink/60"
     >
       {declined ? (
-        <h2 id="age-question" role="alert" className="font-serif text-3xl">
+        <h2 id="age-question" role="alert" className="font-semibold text-3xl">
           Du behöver vara 20 år för att besöka sidan.
         </h2>
       ) : (
         <>
-          <h2 id="age-question" className="font-serif text-3xl">
+          <h2 id="age-question" className="font-semibold text-3xl">
             Du måste ha fyllt 20 år för att handla vin. Har du fyllt 20?
           </h2>
           <div className="mt-6 flex justify-center gap-3">

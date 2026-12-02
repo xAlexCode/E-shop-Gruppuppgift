@@ -18,7 +18,7 @@ export default function RegisterPage() {
 
       <div className="mx-auto mt-12 max-w-md text-center">
         <p className="text-xs uppercase tracking-widest text-muted">Välkommen till Korka Upp</p>
-        <h1 className="mt-3 font-serif text-4xl">Bli en del av Korka Upp</h1>
+        <h1 className="mt-3 font-semibold text-4xl">Bli en del av Korka Upp</h1>
       </div>
 
       <div className="mx-auto mt-8 max-w-md">

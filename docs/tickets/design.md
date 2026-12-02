@@ -112,3 +112,28 @@ Add to `tests/home-page.test.ts`: `/` contains "Veckans flaska" and the four occ
 
 ### Done when
 - [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
+
+## 23: Two typefaces
+**Owner:** Products   **User stories:** –   **Blocked by:** 19
+
+### What to build
+Instrument Serif clashes with Unica One and Atkinson Hyperlegible Next, so the shop goes down to two typefaces. **Unica One** (letter-spacing 0.02em) is used for the hero "Gott vin. Fina ögonblick." and the short headings: "Vad är du sugen på?", "Nytt i sortimentet", "En god historia i varje flaska.", the collection cards' headings "Stora röda. Små priser." and "Goda viner. Glödande kvällar.", "Omdömen", "Filtrera", "Sammanfattning", "Dina uppgifter", "Leverans", "Betalning", "Din beställning" and "Leveransadress". **Atkinson Hyperlegible Next in semibold** is used for product names (cards, the H1 on `/viner/[slug]`, the cart, checkout, the order confirmation and favorites) and the longer headings and messages: "Logga in på Korka Upp", "Bli en del av Korka Upp", "Vinet hittades inte", the customer's name on `/konto`, the age question and the empty states. Quotes and italic text are plain Atkinson, not italic. Instrument Serif is removed from the root layout and `--font-serif` from `globals.css`, so the font isn't loaded at all. Sizes and layout don't change. No new headings are added.
+
+### Files owned by others
+- `app/layout.tsx`, `app/globals.css`: Everyone (01)
+- `app/logga-in/page.tsx` (02), `app/konto/page.tsx` (05), `app/registrera/page.tsx` (16), `app/favoriter/page.tsx` and `FavoriteRow.tsx` (18): Users
+- `CartContents.tsx` (11), `AgeQuestion.tsx` (12), `CheckoutForm.tsx` (13), `app/order/[uuid]/page.tsx` (14), `app/konto/ordrar/page.tsx` (15): Orders
+
+### Acceptance criteria
+- [ ] The hero on `/` and the headings "Vad är du sugen på?", "Nytt i sortimentet", "En god historia i varje flaska." and the two collection cards' headings are in Unica One
+- [ ] "Omdömen" on `/viner/[slug]`, "Filtrera" on `/viner`, "Sammanfattning" on `/varukorg`, the section headings on `/kassa` and on `/order/[uuid]` are in Unica One
+- [ ] Product names on `/viner`, `/viner/[slug]`, `/varukorg`, `/kassa`, `/order/[uuid]` and `/favoriter`, and "Logga in på Korka Upp" on `/logga-in`, are in Atkinson Hyperlegible Next, semibold
+- [ ] No text on the site is in Instrument Serif or in italics, and Instrument Serif isn't loaded (DevTools → Network → Font)
+- [ ] Edge case: å, ä and ö show correctly in the Unica One headings ("Vad är du sugen på?", "Nytt i sortimentet"), with no fallback font
+- [ ] Edge case: on a 360 px screen the hero and "En god historia i varje flaska." have no horizontal scroll
+
+### Test
+Add to `tests/home-page.test.ts`: `/` and a wine's page `/viner/[slug]` respond `200` and their HTML no longer contains the class `font-serif`. The fonts themselves can only be checked by hand (DevTools → Computed → font-family).
+
+### Done when
+- [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
