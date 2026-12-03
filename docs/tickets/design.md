@@ -137,3 +137,28 @@ Add to `tests/home-page.test.ts`: `/` and a wine's page `/viner/[slug]` respond 
 
 ### Done when
 - [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
+
+## 24: Warm paper background
+**Owner:** Products   **User stories:** –   **Blocked by:** 20
+
+### What to build
+The page's background gets warmer and a little grainy, like the paper look of the bottle illustrations. The cream colour changes from `#fcfbf8` to `#f5ede1`, and the body gets `public/paper-grain.webp` as a repeated background image (`background-repeat: repeat`) on top of the colour. It is done by changing the colour variables in `globals.css`, so everything that uses them follows: the header (it has no background of its own), the age question and the quantity menu (`bg-cream`) and the light text on wine red and in the footer (`text-cream`). Sand (`#efeae4` → `#ece0cd`) and line (`#e3ded6` → `#e0d4c1`) get warmer, so the boxes (summaries, the login info, the empty states, the type circles, "En god historia i varje flaska.") and the borders match the paper. The image areas behind the bottles lose their background, so the paper shows behind the bottle: the product cards, the main image on `/viner/[slug]`, and the small images in the cart and in favorites. The form fields and search fields stay white, and the collection cards keep their own colours.
+
+### Files owned by others
+- `app/globals.css`: Everyone (01)
+- `components/FavoriteRow.tsx` (18): Users
+- `components/CartContents.tsx` (11): Orders
+
+### Acceptance criteria
+- [ ] Every page has the warm, grainy paper background `#f5ede1`, also behind the header, and the texture repeats with no visible seams
+- [ ] The paper shows behind the bottle on the cards on `/viner`, on `/viner/[slug]`, in `/varukorg` and in `/favoriter`
+- [ ] The sand boxes (the summary on `/varukorg` and `/kassa`, the info on `/logga-in`, the type circles on `/`) and the borders are warm and still visible against the paper
+- [ ] Text has at least 4.5:1 against the background: ink 12.5:1, muted 6.1:1 and wine 9.7:1 on the paper, muted 5.4:1 on sand
+- [ ] The form fields and search fields are still white, and the collection cards keep their colours
+- [ ] Edge case: if the texture doesn't load, the page still has the colour `#f5ede1`
+
+### Test
+Add to `tests/home-page.test.ts`: `/paper-grain.webp` responds `200` with the type `image/webp`. The look itself is checked by hand.
+
+### Done when
+- [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass

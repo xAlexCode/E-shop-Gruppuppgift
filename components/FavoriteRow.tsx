@@ -11,7 +11,7 @@ export default function FavoriteRow({ wine }: { wine: ProductCardWine }) {
 
   return (
     <article className="flex items-center gap-4 border-b border-line py-6">
-      <Link href={href} className="relative h-28 w-24 shrink-0 bg-sand">
+      <Link href={href} className="relative h-28 w-24 shrink-0">
         <Image src={wine.image_url} alt={wine.name} fill sizes="96px" className="object-contain p-3" />
       </Link>
 

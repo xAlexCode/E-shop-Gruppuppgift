@@ -101,7 +101,7 @@ export default async function WinePage({ params }: PageProps<"/viner/[slug]">) {
       </nav>
 
       <div className="mt-8 grid gap-10 md:grid-cols-2 md:gap-16">
-        <div className="relative aspect-[4/5] bg-sand">
+        <div className="relative aspect-[4/5]">
           <BottleImage
             name={wine.name}
             type={wine.type}

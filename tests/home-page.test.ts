@@ -87,3 +87,12 @@ describe("23: two typefaces", () => {
     }
   });
 });
+
+describe("24: warm paper background", () => {
+  it("the paper texture /paper-grain.webp responds 200 as a WebP image", async () => {
+    const response = await fetch(`${BASE_URL}/paper-grain.webp`);
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-type")).toBe("image/webp");
+  });
+});

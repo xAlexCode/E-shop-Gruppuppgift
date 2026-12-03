@@ -41,7 +41,7 @@ export default function ProductCard({
 
   return (
     <article className="flex flex-col">
-      <div className="relative aspect-[4/5] bg-sand">
+      <div className="relative aspect-[4/5]">
         <Link href={href} className="absolute inset-0">
           <BottleImage
             name={wine.name}

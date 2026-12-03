@@ -83,7 +83,7 @@ function CartRows({ ids }: { ids: string }) {
       <ul className="divide-y divide-line border-y border-line">
         {rows.map(({ product, quantity, total }) => (
           <li key={product.id} className="flex items-start gap-4 py-4">
-            <Link href={`/viner/${product.slug}`} className="relative h-24 w-16 shrink-0 bg-sand">
+            <Link href={`/viner/${product.slug}`} className="relative h-24 w-16 shrink-0">
               <Image src={product.image_url} alt={product.name} fill sizes="64px" className="object-contain p-1" />
             </Link>
             <div className="flex-1">
