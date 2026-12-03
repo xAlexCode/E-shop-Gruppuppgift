@@ -3,7 +3,8 @@
 /* Colours and fonts from docs/design. Cream is the warm paper behind the whole
    page, with the same grainy look as the bottle images. Sand is ink at 5 %
    opacity: boxes get a little darker, but the same paper and its specks show
-   through, so they don't turn yellow. Line is warmer to match the paper. Used as bg-wine, text-ink, font-display etc.
+   through, so they don't turn yellow. Line is warmer to match the paper.
+   Card is the product card's own surface, a little lighter than the paper. Used as bg-wine, text-ink, font-display etc.
    Two typefaces: Atkinson for the body text, product names and long headings
    (font-semibold), Unica One for the logo and short headings. */
 @theme inline {
@@ -13,6 +14,7 @@
   --color-ink: #2a2926;
   --color-muted: #5b5852;
   --color-line: #e0d4c1;
+  --color-card: #fbf7f0;
   --font-sans: var(--font-atkinson);
   --font-display: var(--font-unica-one);
 }
