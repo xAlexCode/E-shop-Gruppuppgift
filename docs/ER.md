@@ -37,6 +37,7 @@ erDiagram
         text grape "optional"
         int vintage "optional, empty = Utan årgång"
         int price "whole kronor"
+        int stock "bottles in stock, 0 = Slutsåld"
         int volume_ml
         numeric alcohol "optional"
         int body "optional, 1-5"
@@ -57,10 +58,12 @@ erDiagram
         text street
         text postal_code
         text city
-        text payment_method
         int shipping "kr"
         int total "kr"
-        text status
+        text status "pending, paid or cancelled"
+        text stripe_session_id "optional, Stripe Checkout Session"
+        timestamptz paid_at "optional, set by the webhook"
+        timestamptz email_sent_at "optional, last confirmation email sent"
         timestamptz created_at
     }
     order_items {
@@ -91,15 +94,17 @@ erDiagram
 - `products.slug` is unique
 - `products.type` is one of `rott`, `vitt`, `rose`, `mousserande`, `dessert`, `orange`, `alkoholfritt` (check)
 - `products.price` and `products.volume_ml` are greater than 0 (check)
+- `products.stock` defaults to 0 and is never below 0 (check); the webhook lowers it with `greatest(stock - quantity, 0)`
 - `products.body`, `sweetness`, `tannin` and `acidity` are between 1 and 5 when filled in (check)
 - `products.created_at` defaults to `now()`; the home page shows the four newest
 - Deleting a producer that has wines is blocked (`products.producer_id` on delete restrict)
 - `orders.id` defaults to `gen_random_uuid()`; `orders.order_number` is unique and counts up automatically (identity)
-- `orders.payment_method` is one of `kort`, `faktura`, `swish` (check)
+- `orders.status` is one of `pending`, `paid`, `cancelled` (check) and defaults to `pending`; only the webhook changes it, and only from `pending`
+- `orders.stripe_session_id` is unique; it is empty only between saving the order and Stripe's answer
 - `orders.postal_code` is five digits (check)
-- `orders.shipping` defaults to 59 and `orders.status` to `mottagen`
+- `orders.shipping` defaults to 59
 - Deleting a user sets `orders.user_id` to empty; the order stays (on delete set null)
-- Deleting an order deletes its order rows (`order_items.order_id` on delete cascade)
+- Deleting an order deletes its order rows (`order_items.order_id` on delete cascade); `POST /api/orders` deletes its order when Stripe doesn't answer
 - Deleting a wine that is on an order row is blocked (`order_items.product_id` on delete restrict)
 - `order_items.quantity` is between 1 and 12 (check)
 - Deleting a user deletes their profile, favorites and reviews (on delete cascade)
@@ -107,3 +112,5 @@ erDiagram
 - `favorites` has the primary key `user_id` + `product_id`, so a wine can only be a favorite once per customer
 - `reviews` is unique on `user_id` + `product_id`, so a customer can only review a wine once
 - `reviews.rating` is between 1 and 5 (check), and `reviews.text` is at most 1,000 characters (check)
+
+Stage 2 changes an existing database with `db/stage-2.sql`, run once in Supabase's SQL editor: it adds `products.stock` (24 bottles for most wines, 0 for one and 2 for one), adds `orders.stripe_session_id`, `paid_at` and `email_sent_at`, turns the old status `mottagen` into `paid`, replaces the status check and default, and drops `orders.payment_method` with its check. `db/setup.sql` is updated to the same tables and test data, for a new database.
