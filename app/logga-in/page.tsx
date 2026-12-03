@@ -18,7 +18,7 @@ export default function LoginPage() {
 
       <div className="mx-auto mt-12 max-w-md text-center">
         <p className="text-xs uppercase tracking-widest text-muted">Välkommen tillbaka</p>
-        <h1 className="mt-3 font-semibold text-4xl">Logga in på Korka Upp</h1>
+        <h1 className="mt-3 page-title">Logga in på Korka Upp</h1>
       </div>
 
       <div className="mx-auto mt-8 max-w-md">
