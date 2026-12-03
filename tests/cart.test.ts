@@ -14,6 +14,7 @@ describe("O1: the cart", () => {
     price: number;
     vintage: number | null;
     image_url: string;
+    type: string;
   }[];
 
   beforeAll(async () => {
@@ -29,7 +30,7 @@ describe("O1: the cart", () => {
         values
           (${name + "-red"}, ${name + "-red"}, 'rott', ${producer.id}, 'Sverige', 149, 2022, 750, ${name}, '/globe.svg'),
           (${name + "-white"}, ${name + "-white"}, 'vitt', ${producer.id}, 'Sverige', 129, null, 750, ${name}, '/globe.svg')
-        returning id, name, slug, price, vintage, image_url
+        returning id, name, slug, price, vintage, image_url, type
       `;
       return { producerId: producer.id, wines };
     });

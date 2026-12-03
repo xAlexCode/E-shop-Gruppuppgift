@@ -10,7 +10,7 @@ export async function GET(request: Request) {
   }
 
   const products = await sql`
-    select id, name, price, vintage, image_url, slug
+    select id, name, price, vintage, image_url, slug, type
     from products
     where id in ${sql(ids)}
   `;

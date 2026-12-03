@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import BottleImage from "@/components/BottleImage";
 import FavoriteButton from "@/components/FavoriteButton";
 import type { ProductCardWine } from "@/components/ProductCard";
 
@@ -11,8 +11,9 @@ export default function FavoriteRow({ wine }: { wine: ProductCardWine }) {
 
   return (
     <article className="flex items-center gap-4 border-b border-line py-6">
-      <Link href={href} className="relative h-28 w-24 shrink-0">
-        <Image src={wine.image_url} alt={wine.name} fill sizes="96px" className="object-contain p-3" />
+      {/* 4:5 like the bottle images, so no part of the bottle is cut off */}
+      <Link href={href} className="relative aspect-[4/5] h-28 shrink-0">
+        <BottleImage name={wine.name} type={wine.type} sizes="96px" showName={false} />
       </Link>
 
       <div className="flex-1">

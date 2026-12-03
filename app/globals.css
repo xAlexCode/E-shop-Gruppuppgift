@@ -2,13 +2,14 @@
 
 /* Colours and fonts from docs/design. Cream is the warm paper behind the whole
    page, with the same grainy look as the bottle images; sand and line are
-   warmer so the boxes and borders match it. Used as bg-wine, text-ink, font-display etc.
+   warmer so the boxes and borders match it. Sand gets the same texture as the
+   page (see .bg-sand below). Used as bg-wine, text-ink, font-display etc.
    Two typefaces: Atkinson for the body text, product names and long headings
    (font-semibold), Unica One for the logo and short headings. */
 @theme inline {
   --color-wine: #6a1f35;
   --color-cream: #f5ede1;
-  --color-sand: #ece0cd;
+  --color-sand: #f2e9dc;
   --color-ink: #2a2926;
   --color-muted: #5b5852;
   --color-line: #e0d4c1;
@@ -39,4 +40,14 @@ body {
   background-image: url("/paper-grain.webp");
   background-repeat: repeat;
   color: var(--color-ink);
+}
+
+/* Every sand box (the hero, the type circles, the summaries, the empty states)
+   gets the same paper texture as the page. multiply mixes the texture with the
+   sand colour, so it looks like the same paper in a darker tone: on average
+   #e8d9c3. This only adds the image; the colour still comes from bg-sand. */
+.bg-sand {
+  background-image: url("/paper-grain.webp");
+  background-repeat: repeat;
+  background-blend-mode: multiply;
 }

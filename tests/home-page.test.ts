@@ -95,4 +95,14 @@ describe("24: warm paper background", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toBe("image/webp");
   });
+
+  it("GET /api/products returns each wine's type, so the cart can show its bottle", async () => {
+    const [wine] = await sql<{ id: number; type: string }[]>`select id, type from products limit 1`;
+
+    const response = await fetch(`${BASE_URL}/api/products?ids=${wine.id}`);
+    const products = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(products[0].type).toBe(wine.type);
+  });
 });

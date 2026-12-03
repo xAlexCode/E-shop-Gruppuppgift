@@ -10,28 +10,46 @@ Translated from Swedish.
 2. "OK, with these answers: 1. Yes, transparent in the cart and favorites too, and write it in the ticket as in 23. 2. Yes, the fields stay white. 3. Yes, make --color-line warmer. 4. The collection cards keep their colours. 5. Ticket 23 is already merged, so run git switch main and git pull and create the branch from main. 6. The test of the image file is enough. Commit the change in docs/prompt-log/products/20-bottle-images.md as its own commit ("Ticket 20: update prompt log") before you start on 24."
    - Answer/result: Committed the ticket 20 log on the new branch, wrote ticket 24, wrote the test and saw it fail, changed the colours and the image areas, ran the tests, the build and lint, and wrote this log.
 
+3. "Replace the thumbnails in components/CartContents.tsx (Orders) and components/FavoriteRow.tsx (Users) with BottleImage, so the cart and favorites show our bottle images instead of the borrowed photos. Show no name on the label in the thumbnails, since they're too small and the name is already next to them. If BottleImage doesn't have such a mode, add an optional prop for it. Add it to ticket 24 and the prompt log, with which files at Users and Orders change. One more change to ticket 24: the sand surfaces (the hero, the type circles, "En god historia…", the summary boxes and empty states) don't match the new paper, because they are flat. Change --color-sand to #e8d9c3 and give all bg-sand surfaces the same paper-grain.webp as body, with background-blend-mode: multiply, so they look like the same paper in a darker tone. Do it as a shared class or rule in globals.css. Check that the grey text has at least 4.5:1 against the new sand. Run test, build and lint and commit but don't push."
+   - Answer/result: Two questions before building. #e8d9c3 multiplied with the grain is on average #decaad, where the grey text only gets 4.44:1. And the cart gets its wines from `GET /api/products`, which didn't return the type, so every bottle would have been red.
+4. Lottie chose a lighter sand, `#f2e9dc`, which with the grain is on average exactly `#e8d9c3`. And: "Yes, add type to GET /api/products and update the PRD's API table and the line in ticket 11, but put the test in my own test file, not in Amanda's tests/cart.test.ts. Write in ticket 24 that app/api/products/route.ts (Orders) changes, so I tell Amanda."
+   - Answer/result: Wrote the test for `type` and saw it fail, added `type` to the route, the `showName` prop to `BottleImage`, the thumbnails, the `.bg-sand` rule and the new sand colour, updated the PRD, ticket 11 and ticket 24, and ran the tests, the build and lint.
+5. After the change, Orders' test "O1: the cart > returns current product details for the requested ids" failed, because it compares the answer to exactly the columns it made, and the answer now also has `type`. Lottie chose to add `type` to that test.
+   - Answer/result: Added `type: string` and `type` in `returning` in `tests/cart.test.ts`. Then all 76 tests passed.
+
 ## What we built
 - Every page has a warm, grainy paper background: the colour `#f5ede1` with `paper-grain.webp` repeated on top. The header follows, because it has no background of its own.
-- Sand (`#ece0cd`) and line (`#e0d4c1`) are warmer, so the boxes and borders match the paper.
+- Line (`#e0d4c1`) is warmer, so the borders match the paper.
+- Every sand box has the same grain as the page, mixed with `multiply` over `--color-sand: #f2e9dc`, so it looks like the same paper in a darker tone (on average `#e8d9c3`). One rule for `.bg-sand` in `globals.css` does it.
+- The cart and favorites show our own bottle illustrations, without the name on the label, in 4:5 thumbnails. `BottleImage` has a new optional prop, `showName` (default `true`).
+- `GET /api/products` also returns each wine's `type`.
 - The paper shows behind the bottles on the cards, on a wine's page, in the cart and in favorites.
 - The fields and search fields are still white, and the collection cards keep their colours.
 
 ## Problems and how we solved them
+- Adding `type` to `GET /api/products` broke Orders' O1 test, which compares the answer to exactly the columns it made. → `tests/cart.test.ts` now also makes and expects `type` (Lottie's decision).
 - The ticket 20 log change was made on `23-two-typefaces`, which was already merged. → Switched to `main` with the change uncommitted, pulled, created `24-warm-paper-background` and committed it there first, so it reaches `main` with this PR.
 
 ## Our own decisions
 - Lottie chose transparent thumbnails in the cart and favorites too, white fields, a warmer line colour, and the collection cards' own colours.
 - Changing `--color-cream` also makes the light text on wine-red buttons and in the footer (`text-cream`) a little warmer. It has 9.7:1 on wine and 12.5:1 on ink, so it stays.
 - Contrast was calculated with the WCAG formula: on the paper, ink 12.5:1, muted 6.1:1, wine 9.7:1; on the new sand, muted 5.4:1; on the texture's darkest spots (about `#e6dccb`), muted 5.2:1.
-- The test only checks that the texture is served as a WebP image. The look is checked by hand, as with ticket 21.
+- The tests check that the texture is served as a WebP image and that `GET /api/products` returns `type`. The look is checked by hand, as with ticket 21.
+- The prompt asked for `--color-sand: #e8d9c3`, but multiply with the grain makes it darker: on average `#decaad`, where muted text gets only 4.44:1. Lottie chose `#f2e9dc` instead, which with the grain is on average exactly `#e8d9c3`: ink 10.5:1, muted 5.1:1 on average and 4.8:1 on 99 % of the specks. Only single darkest pixels of the grain reach 4.3:1. Without the image the box is a little lighter (`#f2e9dc`, muted 5.9:1).
+- The sand texture is a plain CSS rule for `.bg-sand` that only adds the image, so no component had to change for it, and every new sand box gets it too.
+- The thumbnails became 4:5 (`aspect-[4/5]`, same height as before), because the bottle images fill their box with `object-cover`, and a narrower or wider box would have cut the bottle.
+- The image in the cart and in favorites keeps its alt text ("<name>, <type>"), because it is the only content of a link to the wine.
+- The test for `type` is in Lottie's `tests/home-page.test.ts`, not in Orders' `tests/cart.test.ts`. The PRD's API table and ticket 11's criterion now say the route also returns `type`.
 - Lottie has the group's mandate for the design decisions and tells the owners. Files owned by others that changed (only class names or colours):
   - Everyone (01): `app/globals.css`
   - Users: `components/FavoriteRow.tsx` (18)
-  - Orders: `components/CartContents.tsx` (11)
+  - Orders: `components/CartContents.tsx` (11), `app/api/products/route.ts` (11, `type` added to the select), `tests/cart.test.ts` (11, the O1 test expects `type` too), the criterion in `docs/tickets/orders.md` (11)
+  - Everyone: the API table in `docs/PRD.md`
 
 ## Check
-- [x] `npm test` passes (75 tests in 18 files)
+- [x] `npm test` passes (76 tests in 18 files)
 - [x] `npm run build` passes (the same warning as in ticket 19 about Atkinson's fallback font)
 - [x] `npm run lint` passes
 - [ ] Checked by hand in the browser: <what we clicked>
 - [x] Test seen failing once: the new test was run with `paper-grain.webp` moved out of `public`, and failed with status 404 instead of 200. With the file back, it passed.
+- [x] Test seen failing once: the test for `type` was written before the change to `/api/products` and failed, because the answer had no `type`. After the change it passed.
