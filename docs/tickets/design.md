@@ -183,3 +183,23 @@ Add to `tests/home-page.test.ts`: `/paper-grain.webp` responds `200` with the ty
 
 ### Done when
 - [x] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
+
+## D7: Hero with an illustration
+**Owner:** Products   **User stories:** P4   **Blocked by:** D6
+
+### What to build
+The hero on `/` gets a drawn still life, `public/hero-still-life.webp` (two wine glasses, a bottle, grapes and olives), to the right of the text, as a guideline from the group's prototype, not an exact copy. Everything already in the hero stays as it is: the label "Smakfullt utvalt. Personligt upptäckt.", the H1 "Gott vin. Fina ögonblick." in Unica One at the same size, the text, the search form (GET to `/viner`) and the link "Utforska alla viner", with the same colours, typefaces and sand tone. From `lg` the text and the image are two columns, centred vertically; the text column is a little wider (`1.1fr` against `1fr`), so "Fina ögonblick." stays on one line at 1024 px. Below `lg` the text comes first and the image sits under it in full width. The image has a transparent background, so the paper and the sand tone show through with no mask, box or edge of its own. It is shown with `next/image`, preloaded because it is above the fold (`preload`, which replaces the deprecated `priority` in Next.js 16), with `sizes` matching its column. It is decorative, so it has `alt=""` and a screen reader skips it.
+
+### Acceptance criteria
+- [x] On `/` at 1024 px and wider, the text is on the left and the still life on the right, centred vertically, and "Fina ögonblick." is on one line
+- [x] On a 360 px screen the text comes first and the image under it in full width, with no horizontal scroll
+- [x] There is no box, border or other edge around the image; the paper and the sand tone show through
+- [x] The label, the H1, the text, the search form and "Utforska alla viner" look as before; a search for "rioja" leads to `/viner?q=rioja`
+- [x] The image has `alt=""`, so a screen reader skips it (DevTools → Elements)
+- [ ] Edge case: if the image doesn't load, the hero's text and search still work
+
+### Test
+Add to `tests/home-page.test.ts`: `/` responds `200`, its HTML contains `hero-still-life.webp`, and the H1 "Gott vin." and the search form (`action="/viner"`, `name="q"`) are still there. The layout is checked by hand.
+
+### Done when
+- [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
