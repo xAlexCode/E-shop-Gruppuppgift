@@ -4,6 +4,7 @@
 
 ## Prompts
 Translated from Swedish.
+Ticket numbers are written as D1–D6; the branch names keep the old numbers 19–24.
 
 1. "Ticket D2 (the bottle images). Create the branch 20-bottle-images from 19-typography. Read ticket D2 and show me the plan. Wait for my OK. After that, build the whole ticket yourself while I'm away: run test, build and lint, see a test fail once, fill in the prompt log, and commit when everything passes. Don't push, I'll check by hand tomorrow."
    - Answer/result: A plan. A new `BottleImage` picks the illustration from the wine's type, with a table of the label's area per type. It writes the name on the label in Unica One, at a size where the longest word fits. `ProductCard` and the product page use it. One new test in `tests/wines.test.ts`.

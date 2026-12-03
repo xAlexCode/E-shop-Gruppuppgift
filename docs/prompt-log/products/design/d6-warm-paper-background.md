@@ -4,6 +4,7 @@
 
 ## Prompts
 Translated from Swedish.
+Ticket numbers are written as D1–D6; the branch names keep the old numbers 19–24.
 
 1. "Next ticket, D6 "Warm paper background". Add it to docs/tickets/design.md in the same format as the others, and build it. The page's background gets warmer and a little grainy, like the background in the bottle images: the colour #f5ede1, with public/paper-grain.webp as a repeated background image (background-repeat: repeat) on body. Do it as a change of the colour variable in app/globals.css, so the rest follows. Surfaces that are light cream or sand today (header, the card's image area, boxes) should match the new background. The image area behind the bottles can be transparent, so the paper shows behind the bottle. Check the contrast: text at least 4.5:1 against the background. Show the plan first. Then run test, build and lint, fill in the prompt log and commit, but don't push."
    - Answer/result: A plan: change `--color-cream`, `--color-sand` and `--color-line` in `globals.css`, add the texture on `body`, and remove `bg-sand` from the image areas. It came with a contrast table (ink 12.5:1, muted 6.1:1, wine 9.7:1 on the paper; muted 5.4:1 on the new sand) and six questions: the thumbnails in the cart and favorites, the white fields, a warmer line colour, the collection cards, which branch to start from, and the test.

@@ -4,6 +4,7 @@
 
 ## Prompts
 Translated from Swedish.
+Ticket numbers are written as D1–D6; the branch names keep the old numbers 19–24.
 
 1. "Instrument Serif clashes with Unica One and Atkinson, so we remove it and keep only two typefaces. Add a ticket D5 "Two typefaces" to docs/tickets/design.md in the same format as the others, and build it. Unica One (font-display, letter-spacing 0.02em): the hero "Gott vin. Fina ögonblick." and short H2s like "Vad är du sugen på?", "Nytt i sortimentet", "Två genvägar…" and "Omdömen". Atkinson Hyperlegible Next in font-semibold: product names (card, the product page's H1, cart, reviews) and longer headings like "Logga in på Korka Upp". Quotes and italic text become plain Atkinson, not italic. Remove Instrument Serif from app/layout.tsx and --font-serif from globals.css, so the font isn't loaded at all. First show a list of every place font-serif is used, with the file, who owns it and what you want to change it to. Write no code before I say OK. Then run test, build and lint, fill in the prompt log and commit, but don't push."
    - Answer/result: A table of the 31 places `font-serif` is used, in 19 files, with each owner and Unica One or Atkinson semibold for each. Short headings of one or two words went to Unica One; sentences, names and empty states went to Atkinson. Three questions: "Två genvägar…" isn't in the code; what to do with "En god historia i varje flaska." and the collection cards' H3s; and whether Users and Orders had been asked.

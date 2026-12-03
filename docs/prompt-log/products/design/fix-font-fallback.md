@@ -6,6 +6,7 @@ Found while checking ticket D6: "the wrong font" on `/logga-in`.
 
 ## Prompts
 Translated from Swedish.
+Ticket numbers are written as D1–D6; the branch names keep the old numbers 19–24.
 
 1. "The right font doesn't load on /logga-in."
    - Answer/result: Checked the dev server: the CSS and every font file the CSS points to respond `200`, and nothing on the page uses a font that isn't loaded. Suggested a hard reload, and asked which text looked wrong.
