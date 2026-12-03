@@ -38,6 +38,7 @@ The stakeholder fixed these requirements. Don't ask about them, and don't change
 - Vitest doesn't read `.env` by itself: `vitest.config.ts` loads it with `loadEnv` from `vite`, so no extra library is needed and no key is written in a test
 - The tests use the same database as the app, so they only touch rows they made themselves: named `test-…`, created in the test, and removed in `afterAll`. A test never changes or deletes the shop's own data, and never empties a table. To test a delete, the test first creates the row it deletes
 - One customer account is made by hand in Supabase (*Authentication → Users → Add user*, with *Auto Confirm User*), with its email and password in `.env` as `TEST_USER_EMAIL` and `TEST_USER_PASSWORD`. Tests that need a login use it. A test that registers a new account names it `test-…@example.com`, and removes it in `afterAll` with `` sql`delete from auth.users where email = ${email}` ``, so no secret key is needed
+- `npm run build` and `npm run dev` share the `.next` folder, so a build while the dev server runs breaks the dev server (the fonts disappear). Run `npm test` with the dev server on, then stop the dev server, run `npm run build`, and start it again with `rm -rf .next && npm run dev`
 
 ## Look
 - The design is in `docs/design/`: a graphic profile, and mockups of the pages where the group made them. Match the look. What the app does comes from the PRD: where the design leaves something out or differs, the PRD wins, and the developer decides the details while building the ticket

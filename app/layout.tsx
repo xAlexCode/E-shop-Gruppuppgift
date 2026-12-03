@@ -12,6 +12,11 @@ const atkinson = Atkinson_Hyperlegible_Next({
   variable: "--font-atkinson",
   weight: ["400", "500", "600"],
   subsets: ["latin"],
+  // Next.js can't make an adjusted fallback for Atkinson (the build warns about
+  // it), so the fallback is given here. Without it, the browser shows its
+  // default serif font while Atkinson loads or if it fails to load.
+  fallback: ["system-ui", "sans-serif"],
+  adjustFontFallback: false,
 });
 
 // The logo and the short headings
