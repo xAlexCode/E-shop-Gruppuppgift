@@ -35,18 +35,22 @@ function fontSize(name: string, textWidth: number) {
 // Our own illustration of a bottle for the wine's type, with the wine's name
 // written on the label. Fills its parent, which sets the size and the 4:5 shape.
 // decorative: the image is only decoration (alt=""), e.g. on a card with its own text.
+// showName: false leaves the label empty, for small thumbnails where the name
+// is already written next to the image.
 export default function BottleImage({
   name,
   type,
   sizes,
   eager = false,
   decorative = false,
+  showName = true,
 }: {
   name: string;
   type: string;
   sizes: string;
   eager?: boolean;
   decorative?: boolean;
+  showName?: boolean;
 }) {
   // An unknown type shows the red bottle
   const bottle = LABELS[type] ? type : "rott";
@@ -70,19 +74,21 @@ export default function BottleImage({
         className="object-cover"
       />
       {/* The name is already in the alt text, so screen readers skip it here */}
-      <div
-        aria-hidden="true"
-        className="absolute flex items-center justify-center text-center font-display leading-tight text-ink [overflow-wrap:anywhere]"
-        style={{
-          left: `${textLeft}%`,
-          top: `${label.top}%`,
-          width: `${textWidth}%`,
-          height: `${label.bottom - label.top}%`,
-          fontSize: `${fontSize(name, textWidth)}cqw`,
-        }}
-      >
-        {name}
-      </div>
+      {showName && (
+        <div
+          aria-hidden="true"
+          className="absolute flex items-center justify-center text-center font-display leading-tight text-ink [overflow-wrap:anywhere]"
+          style={{
+            left: `${textLeft}%`,
+            top: `${label.top}%`,
+            width: `${textWidth}%`,
+            height: `${label.bottom - label.top}%`,
+            fontSize: `${fontSize(name, textWidth)}cqw`,
+          }}
+        >
+          {name}
+        </div>
+      )}
     </div>
   );
 }

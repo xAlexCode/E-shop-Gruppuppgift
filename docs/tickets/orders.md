@@ -32,7 +32,7 @@ A visitor can add wines to the cart from the cards (one bottle) and from the pro
 - [x] If the wine is already in the cart, the quantity increases, never above 12
 - [x] The header shows the number of bottles in the cart, even after the page has been reloaded
 - [x] `/varukorg` shows image, name, vintage, unit price, quantity with +/−, Ta bort, row total, shipping 59 kr and total
-- [x] `GET /api/products?ids=…` with known ids responds `200` with name, price, vintage and image
+- [x] `GET /api/products?ids=…` with known ids responds `200` with name, price, vintage, image and type
 - [x] An empty cart shows "Din varukorg är tom" and a link to `/viner`
 - [x] Error case: `GET /api/products?ids=…` with an unknown id responds `400`
 

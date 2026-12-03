@@ -173,7 +173,7 @@ As a logged-in customer, I want to see all my favorites, so that I can buy them 
 
 | Method | Route | Takes | Who may call it | Status codes |
 |---|---|---|---|---|
-| GET | `/api/products?ids=1,2` | comma-separated product ids | Everyone | `200` name, price, vintage, image, slug per id · `400` unknown or invalid id |
+| GET | `/api/products?ids=1,2` | comma-separated product ids | Everyone | `200` name, price, vintage, image, slug, type per id · `400` unknown or invalid id |
 | POST | `/api/orders` | `{ items: [{ productId, quantity }], name, email, street, postalCode, city, paymentMethod: "kort" \| "faktura" \| "swish", ageConfirmed }` | Everyone (a logged-in customer's order gets `user_id`) | `201` `{ id }` · `400` empty cart, unknown wine, quantity outside 1–12, missing field, postal code that isn't 5 digits, invalid payment method or `ageConfirmed` not `true` |
 | POST | `/api/reviews` | `{ productId, rating, text? }` | Logged-in customer who has bought the wine | `201` · `400` rating outside 1–5 or text over 1,000 characters · `401` not logged in · `403` hasn't bought the wine · `409` has already reviewed the wine |
 | POST | `/api/auth/register` | `{ name, email, password }` | Everyone | `201` logged in · `400` missing field, password under 6 characters or an email that already exists |

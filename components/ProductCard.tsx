@@ -26,6 +26,12 @@ export type ProductCardWine = {
 // isFavorite: whether the logged-in customer already has the wine as a favorite.
 // eager: load the image at once. Set it on cards that are visible when the page
 // opens, because one of their images can be the largest thing painted (LCP).
+// The card has its own light surface and border, because the bottle images have
+// no background. On hover the border turns wine red; only the colour changes,
+// so nothing moves. Both links get a wine-red ring when focused with Tab.
+// A clear focus ring for the card's links, in wine red
+const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine";
+
 export default function ProductCard({
   wine,
   isFavorite,
@@ -40,9 +46,9 @@ export default function ProductCard({
   const typeLabel = WINE_TYPES.find((type) => type.value === wine.type)?.label ?? wine.type;
 
   return (
-    <article className="flex flex-col">
-      <div className="relative aspect-[4/5] bg-sand">
-        <Link href={href} className="absolute inset-0">
+    <article className="flex flex-col rounded-md border border-line bg-card pb-4 transition-colors hover:border-wine">
+      <div className="relative aspect-[4/5]">
+        <Link href={href} className={`absolute inset-0 rounded-t-md ${focusRing}`}>
           <BottleImage
             name={wine.name}
             type={wine.type}
@@ -55,7 +61,7 @@ export default function ProductCard({
         </div>
       </div>
 
-      <Link href={href} className="mt-4 block">
+      <Link href={href} className={`mx-4 mt-4 block ${focusRing}`}>
         <p className="text-sm text-muted">
           {wine.country} · {typeLabel} · {wine.vintage ?? "Utan årgång"}
         </p>
@@ -63,7 +69,7 @@ export default function ProductCard({
         <p className="mt-1 text-muted">{wine.producer}</p>
       </Link>
 
-      <div className="mt-4 flex items-center justify-between gap-4">
+      <div className="mx-4 mt-auto flex items-center justify-between gap-4 pt-4">
         <p className="text-lg">{wine.price} kr</p>
         <AddToCartButton wine={{ id: wine.id }} />
       </div>

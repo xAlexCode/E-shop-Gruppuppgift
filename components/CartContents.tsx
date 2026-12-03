@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import BottleImage from "./BottleImage";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCart } from "./CartProvider";
@@ -10,8 +10,8 @@ type Product = {
   name: string;
   price: number;
   vintage: number | null;
-  image_url: string;
   slug: string;
+  type: string;
 };
 
 const shipping = 59;
@@ -83,8 +83,9 @@ function CartRows({ ids }: { ids: string }) {
       <ul className="divide-y divide-line border-y border-line">
         {rows.map(({ product, quantity, total }) => (
           <li key={product.id} className="flex items-start gap-4 py-4">
-            <Link href={`/viner/${product.slug}`} className="relative h-24 w-16 shrink-0 bg-sand">
-              <Image src={product.image_url} alt={product.name} fill sizes="64px" className="object-contain p-1" />
+            {/* 4:5 like the bottle images, so no part of the bottle is cut off */}
+            <Link href={`/viner/${product.slug}`} className="relative aspect-[4/5] h-24 shrink-0">
+              <BottleImage name={product.name} type={product.type} sizes="80px" showName={false} />
             </Link>
             <div className="flex-1">
               <Link href={`/viner/${product.slug}`} className="font-semibold text-xl">{product.name}</Link>

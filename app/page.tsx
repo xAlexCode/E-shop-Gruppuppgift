@@ -64,7 +64,7 @@ export default function Home() {
           {WINE_TYPES.map((type) => (
             <li key={type.value}>
               <Link href={`/viner?typ=${type.value}`} className="flex flex-col items-center gap-3 text-sm">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-sand sm:h-20 sm:w-20">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full border border-line bg-sand sm:h-20 sm:w-20">
                   <WineGlass color={GLASS_COLORS[type.value]} />
                 </span>
                 {type.label}
