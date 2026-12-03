@@ -36,5 +36,5 @@ Translated from Swedish.
 - [x] `npm test` passes (60 tests in 15 files, 4 of them in tests/reviews.test.ts)
 - [x] `npm run build` passes
 - [x] `npm run lint` passes
-- [ ] Checked by hand in the browser: logged out (text and button to /logga-in), logged in without buying ("Köp vinet…"), bought a wine through the checkout and wrote a review (shown at once with first name and date, the rating updated, the form replaced by "Du har redan recenserat…"), sending without a rating is stopped by the browser, and 400 for rating 6 and for a text over 1,000 characters
+- [x] Checked by hand in the browser: logged out (text and button to /logga-in), logged in without buying ("Köp vinet…"), bought a wine through the checkout and wrote a review (shown at once with first name and date, the rating updated, the form replaced by "Du har redan recenserat…"), sending without a rating is stopped by the browser, and 400 for rating 6 and for a text over 1,000 characters
 - [x] Test seen failing four times, one break at a time: no login check → the 401 test failed; no `hasPurchased` check → the 403 test failed; always 201 → the 409 test failed; the whole name instead of the first name → the 201 test's page check failed. The code was restored each time, and no `test-reviews-…` rows were left afterwards.

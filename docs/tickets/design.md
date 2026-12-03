@@ -1,5 +1,7 @@
 # Design (Products)
 
+Optional extra work beyond the assignment, done by Products after stage 1. The tickets use the prefix D so that stage 2 can continue the numbering at 19. In commits and PRs #34–#40 (except #37) they were called 19–24.
+
 A small visual polish that makes Korka Upp feel like a personal, warm wine shop instead of a generic catalogue. Not a redesign.
 
 Applies to every ticket in this file:
@@ -9,7 +11,7 @@ Applies to every ticket in this file:
 - Checked on mobile (360 px) and desktop: nothing overlaps, no text is cut off, no horizontal scroll.
 - Several tickets change files other roles own. The owner is named in each ticket: ask them before the change and tell them what changed.
 
-## 19: New typography
+## D1: New typography
 **Owner:** Products   **User stories:** –   **Blocked by:** nothing
 
 ### What to build
@@ -23,22 +25,24 @@ The fonts are loaded with `next/font/google` in the root layout as today, with o
 - H1 on `/varukorg` (11), `/kassa` (13), `/order/[uuid]` (14) and `/konto/ordrar` (15): Orders
 
 ### Acceptance criteria
-- [ ] The logo "Korka Upp." in the header and the footer is in Unica One, at least 32 px, and a click on the header logo leads to `/`
-- [ ] `/viner`, `/viner?typ=rott`, `/konto`, `/konto/ordrar`, `/konto/recensioner`, `/favoriter`, `/varukorg`, `/kassa` and `/order/[uuid]` have their H1 in Unica One, at least 32 px, letter-spacing 0.02em
-- [ ] Body text, buttons and form fields on every page are in Atkinson Hyperlegible Next; DM Sans is no longer loaded
-- [ ] Product names (cards and `/viner/[slug]`) and the other headings are still in Instrument Serif
-- [ ] Edge case: the long H1 on `/viner/[slug]` (e.g. "Riesling Grand Cru Schlossberg") is in Instrument Serif, not Unica One
-- [ ] Edge case: å, ä and ö show correctly in all three fonts ("Rött", "Orderbekräftelse", "Gewurztraminer Macération", "Lägg i varukorg"), with no fallback font
-- [ ] Edge case: "Orderbekräftelse" fits on one 360 px wide screen without horizontal scroll
+- [x] The logo "Korka Upp." in the header and the footer is in Unica One, at least 32 px, and a click on the header logo leads to `/`
+- [x] `/viner`, `/viner?typ=rott`, `/konto`, `/konto/ordrar`, `/konto/recensioner`, `/favoriter`, `/varukorg`, `/kassa` and `/order/[uuid]` have their H1 in Unica One, at least 32 px, letter-spacing 0.02em
+- [x] Body text, buttons and form fields on every page are in Atkinson Hyperlegible Next; DM Sans is no longer loaded
+- [x] Product names (cards and `/viner/[slug]`) and the other headings are still in Instrument Serif
+- [x] Edge case: the long H1 on `/viner/[slug]` (e.g. "Riesling Grand Cru Schlossberg") is in Instrument Serif, not Unica One
+- [x] Edge case: å, ä and ö show correctly in all three fonts ("Rött", "Orderbekräftelse", "Gewurztraminer Macération", "Lägg i varukorg"), with no fallback font
+- [x] Edge case: "Orderbekräftelse" fits on one 360 px wide screen without horizontal scroll
 
 ### Test
 Add to `tests/home-page.test.ts` (Products, ticket 08; not `tests/home.test.ts`, which Alexandra owns): `/` contains a link to `/` with the text "Korka Upp", so the logo is still a link after the change. The fonts themselves can only be checked by hand (DevTools → Computed → font-family).
 
 ### Done when
-- [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
+- [x] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
 
-## 20: Our own bottle images
-**Owner:** Products   **User stories:** –   **Blocked by:** 19
+Changed later in D5: Instrument Serif was removed, product names are in Atkinson Hyperlegible Next.
+
+## D2: Our own bottle images
+**Owner:** Products   **User stories:** –   **Blocked by:** D1
 
 ### What to build
 The borrowed product photos are replaced by seven illustrations of our own, one per wine type, already in `public/bottles/<type>.webp` (rott, vitt, rose, mousserande, dessert, orange, alkoholfritt). A new component, `BottleImage`, picks the image from the wine's `type` and writes the wine's name on the label as real text in Unica One, centered. The label sits in different places in the images, so the component has a small table with the label's area per type, as a percentage of the image:
@@ -50,7 +54,7 @@ The borrowed product photos are replaced by seven illustrations of our own, one 
 | mousserande | 35–64 % | 64–86 % |
 | dessert (oval label, so a narrower area) | 40–60 % | 55–85 % |
 
-The images are 4:5 and fill the whole image area (`object-cover`), so no edge shows. `BottleImage` is used in `ProductCard` (so also on `/`, `/viner` and `/favoriter`) and for the main image on `/viner/[slug]`; ticket 22 also uses it for Veckans flaska. The database and `image_url` don't change. The image has an alt text with the wine's name and type; the name on the label is hidden from screen readers, so it isn't read twice. The heart stays clearly visible on the image, and `eager` on the first cards stays.
+The images are 4:5 and fill the whole image area (`object-cover`), so no edge shows. `BottleImage` is used in `ProductCard` (so also on `/`, `/viner` and `/favoriter`) and for the main image on `/viner/[slug]`; D4 also uses it for Veckans flaska. The database and `image_url` don't change. The image has an alt text with the wine's name and type; the name on the label is hidden from screen readers, so it isn't read twice. The heart stays clearly visible on the image, and `eager` on the first cards stays.
 
 Good to know: the text size follows the image's width (a container query, `cqw`), so the name fits the label on both a small card and the big product image.
 
@@ -69,7 +73,7 @@ Good to know: the text size follows the image's width (a container query, `cqw`)
 ### Done when
 - [x] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
 
-## 21: Consistent buttons and forms
+## D3: Consistent buttons and forms
 **Owner:** Products   **User stories:** –   **Blocked by:** nothing
 
 ### What to build
@@ -94,8 +98,10 @@ No new test: this is a style-only change, and a test of class names would prove 
 ### Done when
 - [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
 
-## 22: A home page that feels less like a catalogue (optional)
-**Owner:** Products   **User stories:** P4   **Blocked by:** 20
+Not built.
+
+## D4: A home page that feels less like a catalogue (optional)
+**Owner:** Products   **User stories:** P4   **Blocked by:** D2
 
 ### What to build
 The home page gets three changes, all in the home page only. The hero gets "Veckans flaska": a wine from the database, chosen by its slug in the code, shown with `BottleImage`, its name, price and a link to the wine. The hero's search field and "Utforska alla viner" stay. Under the hero come four ways in by occasion that link to existing filters: "Till fredagsmyset" (`/viner?q=tapas`), "Till grillen" (`/viner?q=grill`), "Något att fira med" (`/viner?typ=mousserande`) and "Under 100 kr" (`/viner?pris=0-100`). The two collection cards get a clearer wine-red section around them. Everything else on the page stays as in ticket 08.
@@ -113,8 +119,10 @@ Add to `tests/home-page.test.ts`: `/` contains "Veckans flaska" and the four occ
 ### Done when
 - [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
 
-## 23: Two typefaces
-**Owner:** Products   **User stories:** –   **Blocked by:** 19
+Not built.
+
+## D5: Two typefaces
+**Owner:** Products   **User stories:** –   **Blocked by:** D1
 
 ### What to build
 Instrument Serif clashes with Unica One and Atkinson Hyperlegible Next, so the shop goes down to two typefaces. **Unica One** (letter-spacing 0.02em) is used for the hero "Gott vin. Fina ögonblick." and the short headings: "Vad är du sugen på?", "Nytt i sortimentet", "En god historia i varje flaska.", the collection cards' headings "Stora röda. Små priser." and "Goda viner. Glödande kvällar.", "Omdömen", "Filtrera", "Sammanfattning", "Dina uppgifter", "Leverans", "Betalning", "Din beställning" and "Leveransadress". **Atkinson Hyperlegible Next in semibold** is used for product names (cards, the H1 on `/viner/[slug]`, the cart, checkout, the order confirmation and favorites) and the longer headings and messages: "Logga in på Korka Upp", "Bli en del av Korka Upp", "Vinet hittades inte", the customer's name on `/konto`, the age question and the empty states. Quotes and italic text are plain Atkinson, not italic. Instrument Serif is removed from the root layout and `--font-serif` from `globals.css`, so the font isn't loaded at all. Sizes and layout don't change. No new headings are added.
@@ -125,23 +133,23 @@ Instrument Serif clashes with Unica One and Atkinson Hyperlegible Next, so the s
 - `CartContents.tsx` (11), `AgeQuestion.tsx` (12), `CheckoutForm.tsx` (13), `app/order/[uuid]/page.tsx` (14), `app/konto/ordrar/page.tsx` (15): Orders
 
 ### Acceptance criteria
-- [ ] The hero on `/` and the headings "Vad är du sugen på?", "Nytt i sortimentet", "En god historia i varje flaska." and the two collection cards' headings are in Unica One
-- [ ] "Omdömen" on `/viner/[slug]`, "Filtrera" on `/viner`, "Sammanfattning" on `/varukorg`, the section headings on `/kassa` and on `/order/[uuid]` are in Unica One
-- [ ] Product names on `/viner`, `/viner/[slug]`, `/varukorg`, `/kassa`, `/order/[uuid]` and `/favoriter`, and "Logga in på Korka Upp" on `/logga-in`, are in Atkinson Hyperlegible Next, semibold
-- [ ] No text on the site is in Instrument Serif or in italics, and Instrument Serif isn't loaded (DevTools → Network → Font)
-- [ ] Edge case: å, ä and ö show correctly in the Unica One headings ("Vad är du sugen på?", "Nytt i sortimentet"), with no fallback font
-- [ ] Edge case: on a 360 px screen the hero and "En god historia i varje flaska." have no horizontal scroll
+- [x] The hero on `/` and the headings "Vad är du sugen på?", "Nytt i sortimentet", "En god historia i varje flaska." and the two collection cards' headings are in Unica One
+- [x] "Omdömen" on `/viner/[slug]`, "Filtrera" on `/viner`, "Sammanfattning" on `/varukorg`, the section headings on `/kassa` and on `/order/[uuid]` are in Unica One
+- [x] Product names on `/viner`, `/viner/[slug]`, `/varukorg`, `/kassa`, `/order/[uuid]` and `/favoriter`, and "Logga in på Korka Upp" on `/logga-in`, are in Atkinson Hyperlegible Next, semibold
+- [x] No text on the site is in Instrument Serif or in italics, and Instrument Serif isn't loaded (DevTools → Network → Font)
+- [x] Edge case: å, ä and ö show correctly in the Unica One headings ("Vad är du sugen på?", "Nytt i sortimentet"), with no fallback font
+- [x] Edge case: on a 360 px screen the hero and "En god historia i varje flaska." have no horizontal scroll
 
 ### Test
 Add to `tests/home-page.test.ts`: `/` and a wine's page `/viner/[slug]` respond `200` and their HTML no longer contains the class `font-serif`. The fonts themselves can only be checked by hand (DevTools → Computed → font-family).
 
 ### Done when
-- [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
+- [x] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
 
 Changed later in fix-font-fallback: the headings on /logga-in and /registrera are in Unica One.
 
-## 24: Warm paper background
-**Owner:** Products   **User stories:** –   **Blocked by:** 20
+## D6: Warm paper background
+**Owner:** Products   **User stories:** –   **Blocked by:** D2
 
 ### What to build
 The page's background gets warmer and a little grainy, like the paper look of the bottle illustrations. The cream colour changes from `#fcfbf8` to `#f5ede1`, and the body gets `public/paper-grain.webp` as a repeated background image (`background-repeat: repeat`) on top of the colour. It is done by changing the colour variables in `globals.css`, so everything that uses them follows: the header (it has no background of its own), the age question and the quantity menu (`bg-cream`) and the light text on wine red and in the footer (`text-cream`). Line (`#e3ded6` → `#e0d4c1`) gets warmer, so the borders match the paper. Sand becomes a see-through dark tone on top of the same paper: `--color-sand: rgb(42 41 38 / 0.05)`, which is ink at 5 % opacity. The paper and its specks show through, so the boxes get a little darker without getting more yellow. Every sand surface gets the tone: the hero, the type circles, "En god historia i varje flaska.", the summaries on `/varukorg`, `/kassa` and `/order/[uuid]`, the demo note on `/kassa`, the info on `/logga-in` and `/registrera`, the empty states on `/favoriter`, `/konto/ordrar` and `/konto/recensioner`, and the filter chips on `/viner`. The tone sets the boxes apart, so they have no border; only the type circles and the filter chips keep a thin border in line. The image areas behind the bottles lose their background, so the paper shows behind the bottle: the product cards, the main image on `/viner/[slug]`, and the small images in the cart and in favorites. The cart and favorites show our own bottle illustrations (`BottleImage`) in place of the borrowed photos, without the name on the label: a new optional prop leaves the label empty, because the thumbnails are too small and the name is already next to them. The thumbnails are 4:5 like the images. For the cart to know each wine's type, `GET /api/products` also returns `type`. The form fields and search fields stay white, and the collection cards keep their own colours.
@@ -156,22 +164,22 @@ The product cards get a frame of their own, because the bottle images no longer 
 - `components/CartContents.tsx` (11) and `app/api/products/route.ts` (11, `type` added to the select), `tests/cart.test.ts` (11, the O1 test expects `type` too): Orders
 
 ### Acceptance criteria
-- [ ] Every page has the warm, grainy paper background `#f5ede1`, also behind the header, and the texture repeats with no visible seams
-- [ ] The paper shows behind the bottle on the cards on `/viner`, on `/viner/[slug]`, in `/varukorg` and in `/favoriter`
-- [ ] `/varukorg` and `/favoriter` show the bottle illustration for each wine's type, with an empty label, and the name next to it
-- [ ] `GET /api/products?ids=…` responds `200` with each wine's `type`
-- [ ] The hero and "En god historia i varje flaska." on `/`, the summary on `/varukorg` and `/kassa`, the info on `/logga-in` and the empty state on `/konto/recensioner` are a little darker than the page, with the paper's specks showing through, not yellower, and with no border
-- [ ] The type circles on `/` and the filter chips on `/viner?typ=rott` have the dark tone and a thin warm border
-- [ ] Text has at least 4.5:1 against the background: ink 12.5:1, muted 6.1:1 and wine 9.7:1 on the paper; on the sand tone ink 11.4:1 and muted 5.6:1 (4.7:1 on the darkest specks)
-- [ ] Every card on `/`, `/viner` and `/favoriter` has a light surface, a thin border and rounded corners (6 px), with the text and price inside the frame
-- [ ] Hovering a card turns its border wine red, and nothing moves
-- [ ] Tab shows a clear wine-red ring on the card's image link and name link; the heart and "Lägg i varukorg" still work
-- [ ] Text on the card has at least 4.5:1: ink 13.6:1, muted 6.6:1, wine 10.6:1
-- [ ] The form fields and search fields are still white, and the collection cards keep their colours
-- [ ] Edge case: if the texture doesn't load, the page still has the colour `#f5ede1`
+- [x] Every page has the warm, grainy paper background `#f5ede1`, also behind the header, and the texture repeats with no visible seams
+- [x] The paper shows behind the bottle on the cards on `/viner`, on `/viner/[slug]`, in `/varukorg` and in `/favoriter`
+- [x] `/varukorg` and `/favoriter` show the bottle illustration for each wine's type, with an empty label, and the name next to it
+- [x] `GET /api/products?ids=…` responds `200` with each wine's `type`
+- [x] The hero and "En god historia i varje flaska." on `/`, the summary on `/varukorg` and `/kassa`, the info on `/logga-in` and the empty state on `/konto/recensioner` are a little darker than the page, with the paper's specks showing through, not yellower, and with no border
+- [x] The type circles on `/` and the filter chips on `/viner?typ=rott` have the dark tone and a thin warm border
+- [x] Text has at least 4.5:1 against the background: ink 12.5:1, muted 6.1:1 and wine 9.7:1 on the paper; on the sand tone ink 11.4:1 and muted 5.6:1 (4.7:1 on the darkest specks)
+- [x] Every card on `/`, `/viner` and `/favoriter` has a light surface, a thin border and rounded corners (6 px), with the text and price inside the frame
+- [x] Hovering a card turns its border wine red, and nothing moves
+- [x] Tab shows a clear wine-red ring on the card's image link and name link; the heart and "Lägg i varukorg" still work
+- [x] Text on the card has at least 4.5:1: ink 13.6:1, muted 6.6:1, wine 10.6:1
+- [x] The form fields and search fields are still white, and the collection cards keep their colours
+- [x] Edge case: if the texture doesn't load, the page still has the colour `#f5ede1`
 
 ### Test
 Add to `tests/home-page.test.ts`: `/paper-grain.webp` responds `200` with the type `image/webp`, and `GET /api/products?ids=<id>` returns the wine's `type`. The look itself is checked by hand.
 
 ### Done when
-- [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
+- [x] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass

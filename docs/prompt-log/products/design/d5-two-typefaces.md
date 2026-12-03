@@ -1,14 +1,15 @@
-# 23: Two typefaces
+# D5: Two typefaces
 
 **Owner:** Products/Lottie   **Branch:** `23-two-typefaces`   **Date:** 2026-12-02
 
 ## Prompts
 Translated from Swedish.
+Ticket numbers are written as D1–D6; the branch names keep the old numbers 19–24.
 
-1. "Instrument Serif clashes with Unica One and Atkinson, so we remove it and keep only two typefaces. Add a ticket 23 "Two typefaces" to docs/tickets/design.md in the same format as the others, and build it. Unica One (font-display, letter-spacing 0.02em): the hero "Gott vin. Fina ögonblick." and short H2s like "Vad är du sugen på?", "Nytt i sortimentet", "Två genvägar…" and "Omdömen". Atkinson Hyperlegible Next in font-semibold: product names (card, the product page's H1, cart, reviews) and longer headings like "Logga in på Korka Upp". Quotes and italic text become plain Atkinson, not italic. Remove Instrument Serif from app/layout.tsx and --font-serif from globals.css, so the font isn't loaded at all. First show a list of every place font-serif is used, with the file, who owns it and what you want to change it to. Write no code before I say OK. Then run test, build and lint, fill in the prompt log and commit, but don't push."
+1. "Instrument Serif clashes with Unica One and Atkinson, so we remove it and keep only two typefaces. Add a ticket D5 "Two typefaces" to docs/tickets/design.md in the same format as the others, and build it. Unica One (font-display, letter-spacing 0.02em): the hero "Gott vin. Fina ögonblick." and short H2s like "Vad är du sugen på?", "Nytt i sortimentet", "Två genvägar…" and "Omdömen". Atkinson Hyperlegible Next in font-semibold: product names (card, the product page's H1, cart, reviews) and longer headings like "Logga in på Korka Upp". Quotes and italic text become plain Atkinson, not italic. Remove Instrument Serif from app/layout.tsx and --font-serif from globals.css, so the font isn't loaded at all. First show a list of every place font-serif is used, with the file, who owns it and what you want to change it to. Write no code before I say OK. Then run test, build and lint, fill in the prompt log and commit, but don't push."
    - Answer/result: A table of the 31 places `font-serif` is used, in 19 files, with each owner and Unica One or Atkinson semibold for each. Short headings of one or two words went to Unica One; sentences, names and empty states went to Atkinson. Three questions: "Två genvägar…" isn't in the code; what to do with "En god historia i varje flaska." and the collection cards' H3s; and whether Users and Orders had been asked.
 2. "OK, go. 1. Don't add a new heading, only the cards' H3s become Unica One. 2. Yes, Unica One for "En god historia i varje flaska." and the cards' H3s. 3. I have the group's mandate for the design decisions and tell them myself. Write in the ticket and the prompt log which of their files change."
-   - Answer/result: Wrote ticket 23, added the test and saw it fail, swapped every `font-serif`, removed Instrument Serif from `app/layout.tsx` and `--font-serif` from `globals.css`, ran the tests, the build and lint, and wrote this log.
+   - Answer/result: Wrote ticket D5, added the test and saw it fail, swapped every `font-serif`, removed Instrument Serif from `app/layout.tsx` and `--font-serif` from `globals.css`, ran the tests, the build and lint, and wrote this log.
 
 ## What we built
 - The site has two typefaces. Instrument Serif isn't loaded anymore.
@@ -32,7 +33,7 @@ Translated from Swedish.
 
 ## Check
 - [x] `npm test` passes (74 tests in 18 files)
-- [x] `npm run build` passes (the same warning as in ticket 19 about Atkinson's fallback font)
+- [x] `npm run build` passes (the same warning as in ticket D1 about Atkinson's fallback font)
 - [x] `npm run lint` passes
 - [x] Checked by hand in the browser: `/`, `/viner`, a wine, `/varukorg`, `/kassa`, an order confirmation, `/logga-in`; DevTools → Network → Font shows no Instrument Serif; 360 px without horizontal scroll
 - [x] Test seen failing once: the new test was written before the change and failed with "expected … not to contain 'font-serif'". After the change it passed.

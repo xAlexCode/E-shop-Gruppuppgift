@@ -44,7 +44,7 @@ describe("P1: see all wines", () => {
   });
 });
 
-describe("20: our own bottle images", () => {
+describe("D2: our own bottle images", () => {
   it("a red wine's card shows the red bottle, with the name and type as alt text", async () => {
     const { html } = await getWinesPage();
 

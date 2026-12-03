@@ -64,7 +64,7 @@ describe("P4: the home page", () => {
   });
 });
 
-describe("19: the typography", () => {
+describe("D1: the typography", () => {
   it("the logo Korka Upp is still a text link to /", async () => {
     const { html } = await getHomePage();
 
@@ -74,7 +74,7 @@ describe("19: the typography", () => {
   });
 });
 
-describe("23: two typefaces", () => {
+describe("D5: two typefaces", () => {
   it("/ and a wine's page no longer use the class font-serif", async () => {
     const [wine] = await sql<{ slug: string }[]>`select slug from products limit 1`;
 
@@ -88,7 +88,7 @@ describe("23: two typefaces", () => {
   });
 });
 
-describe("24: warm paper background", () => {
+describe("D6: warm paper background", () => {
   it("the paper texture /paper-grain.webp responds 200 as a WebP image", async () => {
     const response = await fetch(`${BASE_URL}/paper-grain.webp`);
 
