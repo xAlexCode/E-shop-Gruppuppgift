@@ -98,3 +98,83 @@ A logged-in customer sees all their reviews on `/konto/recensioner`, with the ac
 
 ### Done when
 - [x] Every criterion passes, checked by hand, and the tests and the build pass
+
+## 20: Stock check and decrease
+
+**Owner:** Products **User stories:** P8 **Blocked by:** 19
+
+### What to build
+
+The two touchpoints Orders needs for the stock. `checkStock(items)` takes the cart's `[{ productId, quantity }]` and returns `null` when the database has enough of every wine, otherwise `{ name, stock }` for the first wine that hasn't; `POST /api/orders` uses it for `409` in 24. `decreaseStock(transaction, orderId)` runs inside the webhook's transaction in 26: it lowers each wine on the order by its quantity, never below 0, logs a wine that sold out while the customer paid, and returns the order's product ids. Neither has a route or a page, so the test calls them directly with its own `test-…` wine and order; the shop's wines are never changed.
+
+### Acceptance criteria
+
+- [ ] `checkStock()` returns `null` when every wine has enough bottles
+- [ ] `decreaseStock()` lowers a test wine with stock 5 to 3 for an order with two bottles, and returns the wine's id
+- [ ] A test wine with stock 1 and an order with two bottles ends at 0, never below, and the oversale is logged
+- [ ] Error case: `checkStock()` returns the wine's name and stock when the quantity is higher than the stock
+
+### Done when
+
+- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+
+## 23: Algolia sync and admin route
+
+**Owner:** Products **User stories:** P9 **Blocked by:** 19
+
+### What to build
+
+Every wine is in Algolia, and there is a safe way to send them again. Only the Algolia adapter talks to Algolia, with time limits (2 s to connect, 3 s to search, 5 s to write). The index has each wine's id, name, producer, grape, food pairing, type, country, price and stock; name, producer, grape and food pairing are searchable. `syncAllProducts()` reads every wine from the database and sends it to Algolia, and running it again overwrites instead of adding duplicates. It runs from `npm run sync:search` (Node 24 runs the TypeScript file directly, no new package) and from `POST /api/admin/sync-search`, which only the logged-in account with the email `ADMIN_EMAIL` may call. The ticket also builds `search(q, page)` (6 per page, returns `{ productIds, page, totalPages }`), which 29 uses, and the touchpoint `syncStock(productIds)`, which the webhook uses in 26: it sends the database's stock for those wines, and only updates wines that already are in Algolia, so a test wine never ends up there.
+
+### Acceptance criteria
+
+- [ ] `npm run sync:search` sends every wine to Algolia, and the Algolia dashboard shows them with their stock
+- [ ] Running it a second time gives the same number of records, no duplicates
+- [ ] `POST /api/admin/sync-search` logged in as `ADMIN_EMAIL` responds `200` with the number of wines
+- [ ] When Algolia doesn't answer, the route responds `503`
+- [ ] Error case: without a login the route responds `401`, and logged in as the test customer `403`
+
+### Done when
+
+- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+
+## 28: Sold out on cards and the product page
+
+**Owner:** Products **User stories:** P8 **Blocked by:** 19
+
+### What to build
+
+A visitor sees right away when a wine is sold out, and can't put it in the cart. A wine with stock 0 shows "Slutsåld" on its card (on `/`, `/viner` and `/favoriter`) and on `/viner/[slug]`, and its "Lägg i varukorg" is disabled. On the product page the quantity field allows at most the stock, and at most 12. `AddToCartButton` is Orders' (11): Products adds the `stock` prop and the disabled state, as agreed in the touchpoints. Design ticket D3 changes the same button: merge D3 first and rebase before starting.
+
+### Acceptance criteria
+
+- [ ] The wine with stock 0 shows "Slutsåld" on its card on `/viner` and on `/viner/[slug]`, and "Lägg i varukorg" is disabled
+- [ ] A wine with stock shows "Lägg i varukorg" as before
+- [ ] The quantity field on the product page of the wine with stock 2 goes no higher than 2
+- [ ] Error case: clicking the disabled button on a sold-out wine doesn't change the cart
+
+### Done when
+
+- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+
+## 29: Search page with pages
+
+**Owner:** Products **User stories:** P7, P4 **Blocked by:** 23
+
+### What to build
+
+A visitor searches the range on `/sok` and pages through the hits. The page reads `q` and `page` from the URL with Zod, asks `search()` for the wines' ids, and shows the wines from the database as cards in Algolia's order, 6 per page, so the price and stock are always right. Under the hits are Föregående, Nästa and "Sida X av Y", as plain links that keep `q`; the search field is filled in with `q`, and a new search starts on page 1. Without a search term the page shows every wine. The search field in the header and the hero, and the collection card "Goda viner. Glödande kvällar.", lead to `/sok`; `/viner` loses `?q=` and keeps its filters and sorting. The header is everyone's (01): tell the group when it changes.
+
+### Acceptance criteria
+
+- [ ] The search field in the header and in the hero leads to `/sok?q=…`, and "Goda viner. Glödande kvällar." to `/sok?q=grill`
+- [ ] `/sok?q=grill` shows 6 wines, "Sida 1 av 2" and Nästa; Nästa leads to `/sok?q=grill&page=2`, which shows Föregående and keeps "grill" in the search field
+- [ ] Föregående isn't shown on the first page, and Nästa isn't shown on the last
+- [ ] `/sok` without a search term shows every wine, 6 per page
+- [ ] A search with no hits shows "Inga viner matchar "…"" and a link to `/viner`; a search term over 100 characters shows "Sökordet är för långt"
+- [ ] When Algolia doesn't answer, `/sok` responds `200` and shows "Sökningen fungerar inte just nu." and a link to `/viner`
+- [ ] Error case: `/sok?q=grill&page=99` or `page=abc` shows "Sidan finns inte" and the link "Till första sidan"
+
+### Done when
+
+- [ ] Every criterion passes, checked by hand, and the tests and the build pass

@@ -119,3 +119,87 @@ A logged-in customer sees their orders on `/konto/ordrar`, with the account menu
 ### Done when
 
 - [x] Every criterion passes, checked by hand, and the tests and the build pass
+
+## 24: Pay with Stripe
+
+**Owner:** Orders **User stories:** O6, O2, P8 **Blocked by:** 19, 20, 22
+
+### What to build
+
+A visitor pays for the cart by card at Stripe's hosted checkout. `/kassa` loses the Betalning section, and the button becomes "Gå till betalning". `POST /api/orders` checks the body with Zod, checks the stock with `checkStock()` (`409`), saves the order as `pending` with the database's prices in one transaction, creates a Stripe Checkout Session through the Stripe adapter, saves the session's id on the order, sets the guest cookie with `setGuestOrderCookie()` for a guest, and responds `201 { url }`. A logged-in customer's order gets the account's name and email, whatever the form sends. The session has the wines and the shipping as rows in öre, currency `sek`, the order's email, the order's id, expires after 30 minutes, and goes back to `/order/[uuid]` or, when cancelled, to `/varukorg`. Only the Stripe adapter talks to Stripe, with a 10-second time limit. If Stripe fails, the order is deleted and the route responds `503`. The form sends the browser to the `url`, shows `400`, `409` and `503` messages, and no longer empties the cart. Design ticket D3 changes the same form: merge D3 first and rebase before starting.
+
+### Acceptance criteria
+
+- [ ] `/kassa` has Dina uppgifter, Leverans, the 20-year checkbox and "Gå till betalning", and no Betalning section
+- [ ] `POST /api/orders` with a valid cart responds `201` with a `url` that starts with `https://checkout.stripe.com`, and the order is `pending` with the total of the database's prices plus 59 kr
+- [ ] "Gå till betalning" opens Stripe with the wines, quantities, prices and shipping; paying with 4242 4242 4242 4242 leads to `/order/[uuid]`
+- [ ] Cancelling at Stripe leads to `/varukorg`, and the cart is unchanged
+- [ ] A logged-in customer's order is linked to the account and gets the account's name and email
+- [ ] A guest's response sets the cookie `guest_order`
+- [ ] `POST /api/orders` with more bottles than in stock responds `409`, and the form shows "Det finns bara {stock} kvar av {name}."
+- [ ] Without the 20-year checkbox ticked it responds `400`, and the form shows the error
+- [ ] Error case: with a wrong `STRIPE_SECRET_KEY`, `POST /api/orders` responds `503`, no order is saved, and the form shows "Betalningen är inte tillgänglig just nu. Försök igen om en stund."
+
+### Done when
+
+- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+
+## 25: Order status on the confirmation page
+
+**Owner:** Orders **User stories:** O7, O3 **Blocked by:** 19, 22
+
+### What to build
+
+The confirmation page `/order/[uuid]` shows the order's status and never changes it. A paid order shows "Tack för din beställning!" and "Betald". A `pending` order shows "Väntar på betalning. Ladda om sidan om en liten stund." and the link "Uppdatera" to the same page, because Stripe's message can arrive a moment after the customer. A `cancelled` order shows "Betalningen avbröts" and a link to `/varukorg`. The order details stay as before. A small client component empties the cart when the page shows a `pending` or `paid` order, so the cart is kept after a cancelled payment. Who may see the order comes from `visibleOrder()` (22). The tests create orders with each status directly in the database.
+
+### Acceptance criteria
+
+- [ ] A paid order shows "Tack för din beställning!" and "Betald", with the order number, date, wines, quantity, unit price, shipping, total and delivery address
+- [ ] A `pending` order shows "Väntar på betalning. Ladda om sidan om en liten stund." and the link "Uppdatera"
+- [ ] A `cancelled` order shows "Betalningen avbröts" and a link to `/varukorg`
+- [ ] The cart is empty after the page has shown a `pending` or `paid` order, and unchanged after a `cancelled` one
+- [ ] Opening the page doesn't change the order's status
+- [ ] Error case: an account order opened without being logged in as the owner responds `404`
+
+### Done when
+
+- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+
+## 26: The Stripe webhook
+
+**Owner:** Orders **User stories:** O8, A6, P8 **Blocked by:** 20, 21, 23, 24
+
+### What to build
+
+Stripe tells the shop when a payment is done or has expired, and the shop updates the order exactly once. `POST /api/webhooks/stripe` reads the raw body and checks Stripe's signature with `STRIPE_WEBHOOK_SECRET` through the Stripe adapter (`400` when it is wrong); the signature is the check, so no Zod here. For `checkout.session.completed`, `markOrderPaid()` changes the order with the session's id from `pending` to `paid` and sets `paid_at`, and in the same transaction `decreaseStock()` lowers the stock; a database error responds `500`, so Stripe tries again. Only when the order changed: `sendOrderConfirmation()` with the key `order-confirmation/<orderId>`, then `syncStock()`, each in its own try so that a failure is logged and the next step still runs. For `checkout.session.expired`, `markOrderCancelled()` changes a `pending` order to `cancelled` and nothing else happens. Every other event, and a repeated one, gets `200`. The test builds its own events and signs them with `STRIPE_WEBHOOK_SECRET`, on a `test-…` wine and order with the email `delivered@resend.dev`. The hand check is a purchase with the test card while `stripe listen` forwards the events.
+
+### Acceptance criteria
+
+- [ ] A signed `checkout.session.completed` responds `200`, the order becomes `paid`, and its wine's stock is lower in the database
+- [ ] After a purchase with the test card the confirmation page shows "Betald", the demo customer gets one email, and Algolia shows the same stock as the database
+- [ ] The same event sent again responds `200`, and gives no second stock decrease and no new `email_sent_at`
+- [ ] A signed `checkout.session.expired` responds `200`, and a `pending` order becomes `cancelled` with its stock unchanged
+- [ ] With a wrong `RESEND_API_KEY` or Algolia key the order still becomes `paid`, and the webhook responds `200`
+- [ ] Error case: an event with a wrong signature responds `400`, and nothing changes
+
+### Done when
+
+- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+
+## 27: Only paid orders count for reviews
+
+**Owner:** Orders **User stories:** O8 **Blocked by:** 19
+
+### What to build
+
+`hasPurchased()` (03) counts only `paid` orders, so a customer can't review a wine from an order that was never paid. Reviews (09) use it for the form and for `403`, so nothing else changes. The test calls it directly with test orders of each status.
+
+### Acceptance criteria
+
+- [ ] `hasPurchased()` returns `true` for a customer with a `paid` order that contains the wine
+- [ ] A guest order with the same email still doesn't count
+- [ ] Error case: `hasPurchased()` returns `false` for a `pending` or `cancelled` order with the wine
+
+### Done when
+
+- [ ] Every criterion passes, checked by hand, and the tests and the build pass
