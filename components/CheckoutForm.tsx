@@ -188,7 +188,7 @@ function CheckoutWithProducts({ ids, name, email }: { ids: string; name: string;
         </button>
       </form>
 
-      <aside className="self-start border border-line p-6">
+      <aside className="self-start bg-sand p-6">
         <h2 className="font-display tracking-[0.02em] text-2xl">Din beställning</h2>
         <ul className="mt-4 divide-y divide-line">
           {rows.map(({ product, quantity, total }) => (

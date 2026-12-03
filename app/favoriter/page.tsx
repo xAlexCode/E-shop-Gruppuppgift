@@ -53,7 +53,7 @@ async function FavoriteList() {
   // No favorites yet: the empty state from the mockup
   if (wines.length === 0) {
     return (
-      <div className="mt-10 border border-line px-6 py-12 text-center">
+      <div className="mt-10 bg-sand px-6 py-12 text-center">
         <p className="font-semibold text-3xl">Dina framtida favoriter väntar.</p>
         <p className="mt-4">Tryck på hjärtat vid ett vin för att spara det här.</p>
         <Link

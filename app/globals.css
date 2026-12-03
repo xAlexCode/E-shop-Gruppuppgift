@@ -1,14 +1,15 @@
 @import "tailwindcss";
 
 /* Colours and fonts from docs/design. Cream is the warm paper behind the whole
-   page, with the same grainy look as the bottle images. Boxes have no colour of
-   their own, so the same paper shows through; where a box needs an edge, it
-   gets a thin border in line, which is warmer to match the paper. Used as bg-wine, text-ink, font-display etc.
+   page, with the same grainy look as the bottle images. Sand is ink at 5 %
+   opacity: boxes get a little darker, but the same paper and its specks show
+   through, so they don't turn yellow. Line is warmer to match the paper. Used as bg-wine, text-ink, font-display etc.
    Two typefaces: Atkinson for the body text, product names and long headings
    (font-semibold), Unica One for the logo and short headings. */
 @theme inline {
   --color-wine: #6a1f35;
   --color-cream: #f5ede1;
+  --color-sand: rgb(42 41 38 / 0.05);
   --color-ink: #2a2926;
   --color-muted: #5b5852;
   --color-line: #e0d4c1;

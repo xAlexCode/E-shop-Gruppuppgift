@@ -124,7 +124,7 @@ function CartRows({ ids }: { ids: string }) {
           </li>
         ))}
       </ul>
-      <aside className="self-start border border-line p-6">
+      <aside className="self-start bg-sand p-6">
         <h2 className="font-display tracking-[0.02em] text-2xl">Sammanfattning</h2>
         <dl className="mt-4 space-y-3 text-sm">
           <div className="flex justify-between"><dt>Delsumma</dt><dd>{subtotal} kr</dd></div>

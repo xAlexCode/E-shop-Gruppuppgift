@@ -22,7 +22,7 @@ export default function LoginPage() {
       </div>
 
       <div className="mx-auto mt-8 max-w-md">
-        <p className="border border-line px-5 py-4 text-sm text-muted">
+        <p className="bg-sand px-5 py-4 text-sm text-muted">
           Det här är ett skolprojekt. Använd inte ett lösenord du har på andra sidor.
         </p>
 
