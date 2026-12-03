@@ -64,7 +64,7 @@ export default function Home() {
           {WINE_TYPES.map((type) => (
             <li key={type.value}>
               <Link href={`/viner?typ=${type.value}`} className="flex flex-col items-center gap-3 text-sm">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full bg-sand sm:h-20 sm:w-20">
+                <span className="flex h-16 w-16 items-center justify-center rounded-full border border-line sm:h-20 sm:w-20">
                   <WineGlass color={GLASS_COLORS[type.value]} />
                 </span>
                 {type.label}
@@ -110,7 +110,7 @@ export default function Home() {
         ))}
       </section>
 
-      <section className="bg-sand px-4 py-20 text-center">
+      <section className="px-4 py-20 text-center">
         <p className="text-xs uppercase tracking-widest">Mer än bara vin</p>
         <h2 className="mt-4 font-display tracking-[0.02em] text-4xl">En god historia i varje flaska.</h2>
         <p className="mx-auto mt-6 max-w-xl text-muted">
@@ -127,7 +127,7 @@ export default function Home() {
 // even without JavaScript.
 function Hero() {
   return (
-    <section className="bg-sand">
+    <section>
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
         <p className="text-xs uppercase tracking-widest text-muted">
           Smakfullt utvalt. Personligt upptäckt.

@@ -16,11 +16,13 @@ Translated from Swedish.
    - Answer/result: Wrote the test for `type` and saw it fail, added `type` to the route, the `showName` prop to `BottleImage`, the thumbnails, the `.bg-sand` rule and the new sand colour, updated the PRD, ticket 11 and ticket 24, and ran the tests, the build and lint.
 5. After the change, Orders' test "O1: the cart > returns current product details for the requested ids" failed, because it compares the answer to exactly the columns it made, and the answer now also has `type`. Lottie chose to add `type` to that test.
    - Answer/result: Added `type: string` and `type` in `returning` in `tests/cart.test.ts`. Then all 76 tests passed.
+6. "Change in ticket 24: the sand surfaces are too dark and yellow. I want them to have the same colour and paper as the background. Remove the multiply rule for .bg-sand and let the bg-sand surfaces be transparent, so the same paper shows. Where a surface needs to be set apart (the summary in the cart and checkout, the box on /logga-in, empty states and the type circles), it gets a thin border in --color-line instead. The hero and "En god historia…" need no border. Update ticket 24 and the prompt log with my decision and why, run test, build and lint and commit but don't push."
+   - Answer/result: Removed the `.bg-sand` rule and `--color-sand`, replaced `bg-sand` with `border border-line` on every box that needs an edge, and removed it without a border from the hero and "En god historia i varje flaska.".
 
 ## What we built
 - Every page has a warm, grainy paper background: the colour `#f5ede1` with `paper-grain.webp` repeated on top. The header follows, because it has no background of its own.
 - Line (`#e0d4c1`) is warmer, so the borders match the paper.
-- Every sand box has the same grain as the page, mixed with `multiply` over `--color-sand: #f2e9dc`, so it looks like the same paper in a darker tone (on average `#e8d9c3`). One rule for `.bg-sand` in `globals.css` does it.
+- The boxes have no colour of their own, so the same paper shows everywhere. The hero and "En god historia i varje flaska." blend into the page. The other boxes have a thin border in line: the summaries on `/varukorg`, `/kassa` and `/order/[uuid]`, the demo note on `/kassa`, the info on `/logga-in` and `/registrera`, the empty states on `/favoriter`, `/konto/ordrar` and `/konto/recensioner`, the filter chips on `/viner` and the type circles on `/`.
 - The cart and favorites show our own bottle illustrations, without the name on the label, in 4:5 thumbnails. `BottleImage` has a new optional prop, `showName` (default `true`).
 - `GET /api/products` also returns each wine's `type`.
 - The paper shows behind the bottles on the cards, on a wine's page, in the cart and in favorites.
@@ -33,17 +35,20 @@ Translated from Swedish.
 ## Our own decisions
 - Lottie chose transparent thumbnails in the cart and favorites too, white fields, a warmer line colour, and the collection cards' own colours.
 - Changing `--color-cream` also makes the light text on wine-red buttons and in the footer (`text-cream`) a little warmer. It has 9.7:1 on wine and 12.5:1 on ink, so it stays.
-- Contrast was calculated with the WCAG formula: on the paper, ink 12.5:1, muted 6.1:1, wine 9.7:1; on the new sand, muted 5.4:1; on the texture's darkest spots (about `#e6dccb`), muted 5.2:1.
+- Contrast was calculated with the WCAG formula: on the paper, ink 12.5:1, muted 6.1:1, wine 9.7:1; on the texture's darkest spots (about `#e6dccb`), muted 5.2:1.
+- The boxes the prompt didn't name (the summary on `/order/[uuid]`, the demo note on `/kassa`, the info on `/registrera`, the empty states on `/favoriter` and `/konto/ordrar`, and the filter chips on `/viner`) also got the border, because they are the same kind of box.
+- The line border is faint against the paper (1.3:1). That is fine for a box's edge, which only groups content. The filter chips are links, and they had about the same low contrast with the sand before; they are recognised by their ✕.
+- `--color-sand` is removed from `globals.css`, because nothing uses it anymore. A `bg-sand` added on another branch would now give no colour.
 - The tests check that the texture is served as a WebP image and that `GET /api/products` returns `type`. The look is checked by hand, as with ticket 21.
-- The prompt asked for `--color-sand: #e8d9c3`, but multiply with the grain makes it darker: on average `#decaad`, where muted text gets only 4.44:1. Lottie chose `#f2e9dc` instead, which with the grain is on average exactly `#e8d9c3`: ink 10.5:1, muted 5.1:1 on average and 4.8:1 on 99 % of the specks. Only single darkest pixels of the grain reach 4.3:1. Without the image the box is a little lighter (`#f2e9dc`, muted 5.9:1).
-- The sand texture is a plain CSS rule for `.bg-sand` that only adds the image, so no component had to change for it, and every new sand box gets it too.
+- Lottie's final decision on the sand boxes: no colour of their own, the same paper as the page, and a thin line border where a box needs an edge. Why: the grainy sand (below) looked too dark and yellow next to the paper in the browser, and one paper everywhere is calmer. It also makes the contrast simple: text is on the same paper everywhere (muted 6.1:1).
+- Earlier tried and replaced: the prompt asked for `--color-sand: #e8d9c3`, but multiply with the grain makes it darker: on average `#decaad`, where muted text gets only 4.44:1. Lottie chose `#f2e9dc` instead, which with the grain is on average exactly `#e8d9c3`: ink 10.5:1, muted 5.1:1 on average and 4.8:1 on 99 % of the specks. Only single darkest pixels of the grain reach 4.3:1. Without the image the box is a little lighter (`#f2e9dc`, muted 5.9:1).
 - The thumbnails became 4:5 (`aspect-[4/5]`, same height as before), because the bottle images fill their box with `object-cover`, and a narrower or wider box would have cut the bottle.
 - The image in the cart and in favorites keeps its alt text ("<name>, <type>"), because it is the only content of a link to the wine.
 - The test for `type` is in Lottie's `tests/home-page.test.ts`, not in Orders' `tests/cart.test.ts`. The PRD's API table and ticket 11's criterion now say the route also returns `type`.
 - Lottie has the group's mandate for the design decisions and tells the owners. Files owned by others that changed (only class names or colours):
   - Everyone (01): `app/globals.css`
-  - Users: `components/FavoriteRow.tsx` (18)
-  - Orders: `components/CartContents.tsx` (11), `app/api/products/route.ts` (11, `type` added to the select), `tests/cart.test.ts` (11, the O1 test expects `type` too), the criterion in `docs/tickets/orders.md` (11)
+  - Users: `components/FavoriteRow.tsx` and `app/favoriter/page.tsx` (18), `app/logga-in/page.tsx` (02), `app/registrera/page.tsx` (16)
+  - Orders: `app/kassa/page.tsx` and `components/CheckoutForm.tsx` (13), `app/order/[uuid]/page.tsx` (14), `app/konto/ordrar/page.tsx` (15), `components/CartContents.tsx` (11), `app/api/products/route.ts` (11, `type` added to the select), `tests/cart.test.ts` (11, the O1 test expects `type` too), the criterion in `docs/tickets/orders.md` (11)
   - Everyone: the API table in `docs/PRD.md`
 
 ## Check

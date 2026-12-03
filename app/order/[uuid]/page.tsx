@@ -50,7 +50,7 @@ export default async function OrderConfirmation({ params }: PageProps<"/order/[u
       <h1 className="mb-2 page-title">Orderbekräftelse</h1>
       <p className="mb-6">Order #{order.order_number} · <time>{date}</time></p>
 
-      <section className="bg-sand p-6">
+      <section className="border border-line p-6">
         <h2 className="font-display tracking-[0.02em] text-2xl">Din beställning</h2>
         <ul className="mt-4 divide-y divide-line">
           {items.map((item) => (
