@@ -1,11 +1,11 @@
-# 20: Our own bottle images
+# D2: Our own bottle images
 
 **Owner:** Products/Lottie   **Branch:** `20-bottle-images`   **Date:** 2026-12-02
 
 ## Prompts
 Translated from Swedish.
 
-1. "Ticket 20 (the bottle images). Create the branch 20-bottle-images from 19-typography. Read ticket 20 and show me the plan. Wait for my OK. After that, build the whole ticket yourself while I'm away: run test, build and lint, see a test fail once, fill in the prompt log, and commit when everything passes. Don't push, I'll check by hand tomorrow."
+1. "Ticket D2 (the bottle images). Create the branch 20-bottle-images from 19-typography. Read ticket D2 and show me the plan. Wait for my OK. After that, build the whole ticket yourself while I'm away: run test, build and lint, see a test fail once, fill in the prompt log, and commit when everything passes. Don't push, I'll check by hand tomorrow."
    - Answer/result: A plan. A new `BottleImage` picks the illustration from the wine's type, with a table of the label's area per type. It writes the name on the label in Unica One, at a size where the longest word fits. `ProductCard` and the product page use it. One new test in `tests/wines.test.ts`.
 2. "OK, go. One addition: also replace the images on the two collection cards on the home page (app/page.tsx, my file) with BottleImage, with a red bottle for 'Stora röda' and a suitable one for grill evenings. Leave the cart, the order confirmation and FavoriteRow as they are. Use the same dev server, and commit but don't push."
    - Answer/result: Built the ticket and the addition. The grill card got the rosé bottle.
@@ -38,7 +38,7 @@ Translated from Swedish.
 
 ## Check
 - [x] `npm test` passes (73 tests in 18 files, also after the change to WebP)
-- [x] `npm run build` passes (the same warning about the fallback font as in ticket 19)
+- [x] `npm run build` passes (the same warning about the fallback font as in ticket D1)
 - [x] `npm run lint` passes
 - [x] Checked by hand in the browser: <starterpage, /viner, the longer names on the bottles, a sertain wines site and the mobileview., 
-- [x] Test seen failing once: the AI changed the image path in `BottleImage` from `.jpeg` to `.jpg`, and "20: our own bottle images > a red wine's card shows the red bottle, with the name and type as alt text" failed. With `.jpeg` back, it passed. (This was before the change to WebP.)
+- [x] Test seen failing once: the AI changed the image path in `BottleImage` from `.jpeg` to `.jpg`, and "D2: our own bottle images > a red wine's card shows the red bottle, with the name and type as alt text" failed. With `.jpeg` back, it passed. (This was before the change to WebP.)

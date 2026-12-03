@@ -1,11 +1,11 @@
-# 19: New typography
+# D1: New typography
 
 **Owner:** Products/Lottie   **Branch:** `19-typography`   **Date:** 2026-12-02
 
 ## Prompts
 Translated from Swedish.
 
-1. "Ticket 19 (the typography). Create the branch 19-typography from design-tickets. Read ticket 19 and show me the plan. Wait for my OK before you write code. Then build the ticket, run npm test, npm run build and npm run lint, see a test fail once, and fill in the prompt log. Tell me when to check by hand, and wait."
+1. "Ticket D1 (the typography). Create the branch 19-typography from design-tickets. Read ticket D1 and show me the plan. Wait for my OK before you write code. Then build the ticket, run npm test, npm run build and npm run lint, see a test fail once, and fill in the prompt log. Tell me when to check by hand, and wait."
    - Answer/result: A plan. Atkinson Hyperlegible Next replaces DM Sans and Unica One is added, both with `next/font/google` in `app/layout.tsx`. `globals.css` gets `--font-display` and one class, `page-title`, for the short H1s: Unica One, 36 px on mobile, 48 px from `sm`, letter-spacing 0.02em. The logo in the header and the footer gets `font-display` at 36 px. The eight short H1s swap `font-serif text-5xl` for `page-title`. The other headings and product names keep Instrument Serif. One new test in `tests/home-page.test.ts`.
 2. "ok kör"
    - Answer/result: Built the ticket as planned. The first test run failed for every test because the dev server on port 3000 had stopped. The AI started a new dev server in the background.
@@ -43,4 +43,4 @@ Translated from Swedish.
 - [x] `npm run build` passes (one warning about the fallback font, see above)
 - [x] `npm run lint` passes
 - [x] Checked by hand in the browser: the logo, and a click on it; `/viner` and `/viner?typ=rott`; a wine, where the name is still in Instrument Serif; "Rött" and "Lägg i varukorg" for å, ä and ö; the mobile view at 360 px
-- [x] Test seen failing once: the AI changed the header logo's `href="/"` to `href="/viner"`, and "19: the typography > the logo Korka Upp is still a text link to /" failed. With `/` back, it passed.
+- [x] Test seen failing once: the AI changed the header logo's `href="/"` to `href="/viner"`, and "D1: the typography > the logo Korka Upp is still a text link to /" failed. With `/` back, it passed.

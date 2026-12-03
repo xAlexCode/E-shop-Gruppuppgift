@@ -35,6 +35,7 @@ The AI used a small script outside the project (in its scratchpad, not committed
 
 ## Check
 - [x] `npm test` passes (73 tests in 18 files)
-- [x] `npm run build` passes (the font warning from ticket 19)
+- [x] `npm run build` passes (the font warning from ticket D1)
 - [x] `npm run lint` passes
-- [x] Checked by hand in the browser: Orange → "Alkoholfritt" in the header, Orange → "Rensa", and sorting by price → "Alla viner"; the fields showed the right choice every time- [x] The bug seen before the fix, and gone after: see the table above. No Vitest test can fail on this bug (see above).
+- [x] Checked by hand in the browser: Orange → "Alkoholfritt" in the header, Orange → "Rensa", and sorting by price → "Alla viner"; the fields showed the right choice every time
+- [x] The bug seen before the fix, and gone after: see the table above. No Vitest test can fail on this bug (see above).
