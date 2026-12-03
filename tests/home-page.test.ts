@@ -87,3 +87,21 @@ describe("23: two typefaces", () => {
     }
   });
 });
+
+describe("Fix: the sign-in headings in Unica One", () => {
+  it("/logga-in and /registrera have their H1 in the page-title class", async () => {
+    const pages = [
+      { url: "/logga-in", heading: "Logga in på Korka Upp" },
+      { url: "/registrera", heading: "Bli en del av Korka Upp" },
+    ];
+
+    for (const { url, heading } of pages) {
+      const response = await fetch(`${BASE_URL}${url}`);
+      const html = await response.text();
+
+      expect(response.status).toBe(200);
+      // An <h1> with page-title in its class list, and the heading as its text
+      expect(html).toMatch(new RegExp(`<h1[^>]*class="[^"]*page-title[^"]*"[^>]*>${heading}</h1>`));
+    }
+  });
+});

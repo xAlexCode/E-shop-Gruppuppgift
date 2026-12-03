@@ -137,3 +137,5 @@ Add to `tests/home-page.test.ts`: `/` and a wine's page `/viner/[slug]` respond 
 
 ### Done when
 - [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
+
+Changed later in fix-font-fallback: the headings on /logga-in and /registrera are in Unica One.
