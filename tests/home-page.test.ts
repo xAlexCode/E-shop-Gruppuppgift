@@ -104,6 +104,9 @@ describe("24: warm paper background", () => {
 
     expect(response.status).toBe(200);
     expect(products[0].type).toBe(wine.type);
+  });
+});
+
 describe("Fix: the sign-in headings in Unica One", () => {
   it("/logga-in and /registrera have their H1 in the page-title class", async () => {
     const pages = [
