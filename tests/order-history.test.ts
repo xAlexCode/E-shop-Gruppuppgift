@@ -84,11 +84,11 @@ describe("O4: order history", () => {
 
       const [newer, older, guest] = await transaction<TestOrder[]>`
         insert into orders
-          (user_id, name, email, street, postal_code, city, payment_method, total, created_at)
+          (user_id, name, email, street, postal_code, city, total, created_at)
         values
-          (${user.id}, ${`${testName}-newer`}, ${testEmail}, 'Testgatan 1', '12345', 'Teststad', 'kort', 589, ${newerDate}),
-          (${user.id}, ${`${testName}-older`}, ${testEmail}, 'Testgatan 1', '12345', 'Teststad', 'kort', 159, ${olderDate}),
-          (null, ${`${testName}-guest`}, ${testEmail}, 'Testgatan 1', '12345', 'Teststad', 'kort', 169, ${newerDate})
+          (${user.id}, ${`${testName}-newer`}, ${testEmail}, 'Testgatan 1', '12345', 'Teststad', 589, ${newerDate}),
+          (${user.id}, ${`${testName}-older`}, ${testEmail}, 'Testgatan 1', '12345', 'Teststad', 159, ${olderDate}),
+          (null, ${`${testName}-guest`}, ${testEmail}, 'Testgatan 1', '12345', 'Teststad', 169, ${newerDate})
         returning id, order_number
       `;
 

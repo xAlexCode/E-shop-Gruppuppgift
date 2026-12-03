@@ -69,10 +69,10 @@ describe("O3: Order confirmation", () => {
       `;
       const [guest, account] = await transaction<{ id: string; order_number: number }[]>`
         insert into orders
-          (user_id, name, email, street, postal_code, city, payment_method, shipping, total, created_at)
+          (user_id, name, email, street, postal_code, city, shipping, total, created_at)
         values
-          (null, ${testName}, ${otherEmail}, ${street}, '12345', 'Teststad', 'faktura', 69, 367, '2026-10-14 12:00Z'),
-          (${owner.id}, ${testName}, ${otherEmail}, ${street}, '12345', 'Teststad', 'swish', 69, 367, '2026-10-14 12:00Z')
+          (null, ${testName}, ${otherEmail}, ${street}, '12345', 'Teststad', 69, 367, '2026-10-14 12:00Z'),
+          (${owner.id}, ${testName}, ${otherEmail}, ${street}, '12345', 'Teststad', 69, 367, '2026-10-14 12:00Z')
         returning id, order_number
       `;
       await transaction`
@@ -110,7 +110,6 @@ describe("O3: Order confirmation", () => {
       expect(html).toContain("2 st · 149 kr/st");
       expect(html).toContain("<dt>Frakt</dt><dd>69 kr</dd>");
       expect(html).toContain("<dt>Totalt</dt><dd>367 kr</dd>");
-      expect(html).toContain("<dt>Betalningsmetod</dt><dd>Faktura</dd>");
       expect(html).toContain(`${street}<br/>12345 Teststad`);
       expect(html).toContain(guestMessage);
       expect(html).toMatch(/<a[^>]*href="\/registrera"[^>]*>Skapa konto<\/a>/);
@@ -124,7 +123,6 @@ describe("O3: Order confirmation", () => {
     const html = (await response.text()).replaceAll("<!-- -->", "");
     expect(html).toContain(`#${account.order_number}`);
     expect(html).toContain(wineName);
-    expect(html).toContain("<dt>Betalningsmetod</dt><dd>Swish</dd>");
     expect(html).not.toContain(guestMessage);
   });
 

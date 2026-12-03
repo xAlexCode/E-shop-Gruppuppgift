@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     return badRequest("Beställningen kunde inte läsas.");
   }
 
-  const { items, name, email, street, postalCode, city, paymentMethod, ageConfirmed } = body;
+  const { items, name, email, street, postalCode, city, ageConfirmed } = body;
   if (ageConfirmed !== true) {
     return badRequest("Du måste bekräfta att du är minst 20 år.");
   }
@@ -29,9 +29,6 @@ export async function POST(request: Request) {
   }
   if (!/^[0-9]{5}$/.test(postalCode.trim())) {
     return badRequest("Postnumret ska ha fem siffror.");
-  }
-  if (paymentMethod !== "kort" && paymentMethod !== "faktura" && paymentMethod !== "swish") {
-    return badRequest("Välj ett betalningsalternativ.");
   }
   if (!Array.isArray(items) || items.length === 0) {
     return badRequest("Din varukorg är tom.");
@@ -63,10 +60,10 @@ export async function POST(request: Request) {
       shipping,
     );
     const [order] = await transaction<{ id: string }[]>`
-      insert into orders (user_id, name, email, street, postal_code, city, payment_method, shipping, total)
+      insert into orders (user_id, name, email, street, postal_code, city, shipping, total)
       values (
         ${user?.id ?? null}, ${name.trim()}, ${email.trim()}, ${street.trim()}, ${postalCode.trim()},
-        ${city.trim()}, ${paymentMethod}, ${shipping}, ${total}
+        ${city.trim()}, ${shipping}, ${total}
       )
       returning id
     `;
