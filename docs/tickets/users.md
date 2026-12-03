@@ -88,16 +88,16 @@ Everything the other stage 2 tickets build on, done first so that nobody waits. 
 
 ### Acceptance criteria
 
-- [ ] In Supabase, `products` has `stock`, and `orders` has `stripe_session_id`, `paid_at` and `email_sent_at` and no `payment_method`, with the rules in `docs/ER.md`
-- [ ] Every old order has the status `paid`, and a new order gets `pending`
-- [ ] One wine has stock 0, one has 2 and the rest have 24
-- [ ] `.env.example` lists `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `ALGOLIA_APP_ID`, `ALGOLIA_WRITE_KEY`, `ALGOLIA_INDEX_NAME`, `RESEND_API_KEY`, `ADMIN_EMAIL` and `SITE_URL`, without values
-- [ ] Every touchpoint function in the PRD exists with its agreed signature
-- [ ] Error case: an order with a status outside `pending`, `paid` and `cancelled`, or a wine with a negative stock, is refused by the database
+- [x] In Supabase, `products` has `stock`, and `orders` has `stripe_session_id`, `paid_at` and `email_sent_at` and no `payment_method`, with the rules in `docs/ER.md`
+- [x] Every old order has the status `paid`, and a new order gets `pending`
+- [x] One wine has stock 0, one has 2 and the rest have 24
+- [x] `.env.example` lists `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `ALGOLIA_APP_ID`, `ALGOLIA_WRITE_KEY`, `ALGOLIA_INDEX_NAME`, `RESEND_API_KEY`, `ADMIN_EMAIL` and `SITE_URL`, without values
+- [x] Every touchpoint function in the PRD exists with its agreed signature
+- [x] Error case: an order with a status outside `pending`, `paid` and `cancelled`, or a wine with a negative stock, is refused by the database
 
 ### Done when
 
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 21: Order confirmation email
 
