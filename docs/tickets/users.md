@@ -77,3 +77,104 @@ A logged-in customer sees their favorite wines as cards on `/favoriter`, where t
 
 ### Done when
 - [x] Every criterion passes, checked by hand, and the tests and the build pass
+
+## 19: Stage 2 foundation
+
+**Owner:** Users **User stories:** – **Blocked by:** nothing
+
+### What to build
+
+Everything the other stage 2 tickets build on, done first so that nobody waits. The database gets the stage 2 columns and rules from `docs/ER.md`: an existing database through a migration run once in Supabase's SQL editor, a new one through the updated setup script. Old orders with the status `mottagen` become `paid`, and every wine gets a stock: 24 bottles for most, 0 for one and 2 for one. `.env.example` lists the new keys without values, and the packages `zod`, `stripe` and `algoliasearch` are installed. Every shared function in the PRD's touchpoints gets an empty version with its agreed signature and types, which throws "Not built yet" until its owner builds it, so every role can call the others' functions from day one. `visibleOrder()` moves, unchanged, from Orders' file to a new file that Users owns. Because `payment_method` is dropped, `POST /api/orders` stops saving it and `/order/[uuid]` stops showing "Betalningsmetod"; Orders has agreed to these small changes in their files. Otherwise the shop works as before: the Betalning section is still in the form until 24 removes it, and new orders are saved as `pending`.
+
+### Acceptance criteria
+
+- [ ] In Supabase, `products` has `stock`, and `orders` has `stripe_session_id`, `paid_at` and `email_sent_at` and no `payment_method`, with the rules in `docs/ER.md`
+- [ ] Every old order has the status `paid`, and a new order gets `pending`
+- [ ] One wine has stock 0, one has 2 and the rest have 24
+- [ ] `.env.example` lists `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `ALGOLIA_APP_ID`, `ALGOLIA_WRITE_KEY`, `ALGOLIA_INDEX_NAME`, `RESEND_API_KEY`, `ADMIN_EMAIL` and `SITE_URL`, without values
+- [ ] Every touchpoint function in the PRD exists with its agreed signature
+- [ ] Error case: an order with a status outside `pending`, `paid` and `cancelled`, or a wine with a negative stock, is refused by the database
+
+### Done when
+
+- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+
+## 21: Order confirmation email
+
+**Owner:** Users **User stories:** A6 **Blocked by:** 19
+
+### What to build
+
+The touchpoint `sendOrderConfirmation(orderId, idempotencyKey)`, which the webhook (26) and "Skicka igen" (30) both use. It reads the order and its rows from the database, so the address is always the one on the order, and sends the email "Orderbekräftelse #<order number> | Korka Upp" from `onboarding@resend.dev` with the wines, quantity, unit price, shipping and total. Only the Resend adapter talks to Resend, with `fetch`, a time limit of 5 seconds and the idempotency key. When Resend has accepted the email, the order's `email_sent_at` is set; on any failure the function throws and `email_sent_at` stays as it was. It has neither a route nor a page, so the test calls it directly with a test order to `delivered@resend.dev`. Resend without our own domain only sends to the account's own address, so the hand check uses the demo customer.
+
+### Acceptance criteria
+
+- [ ] `sendOrderConfirmation()` for a paid test order sends an email with the wines, quantity, unit price, shipping and total to the order's email
+- [ ] The order's `email_sent_at` is set after the email was sent
+- [ ] The same idempotency key twice gives only one email
+- [ ] Error case: with a wrong `RESEND_API_KEY` the function throws, and `email_sent_at` is unchanged
+
+### Done when
+
+- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+
+## 22: Only the owner sees a guest order
+
+**Owner:** Users **User stories:** O7 **Blocked by:** 19
+
+### What to build
+
+The touchpoints `setGuestOrderCookie(orderId)` and the new rule in `visibleOrder()`. Today a guest order on `/order/[uuid]` is shown to anyone with the link; from now on it is shown only in the browser that placed it. When a guest orders, the server sets the cookie `guest_order` with the order's id: `httpOnly`, `Secure`, `SameSite=Lax` (so it comes along on the way back from Stripe), `Path=/`, for one hour. A new guest order overwrites it. An account order is still shown only to its logged-in owner. Orders calls `setGuestOrderCookie()` from `POST /api/orders` in 24. The test fetches the page for a guest test order with and without the cookie.
+
+### Acceptance criteria
+
+- [ ] `/order/[uuid]` for a guest order responds `200` with the cookie `guest_order` holding its id
+- [ ] The cookie is `httpOnly` and `SameSite=Lax`, and lasts one hour
+- [ ] An account order is still shown to the logged-in owner
+- [ ] Error case: a guest order without the cookie, or with another order's id in it, responds `404`
+
+### Done when
+
+- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+
+## 30: Order status and "Skicka igen"
+
+**Owner:** Users **User stories:** A7 **Blocked by:** 21
+
+### What to build
+
+A logged-in customer sees each order's status in `/konto/ordrar` ("Betald", "Väntar på betalning" or "Avbruten"), and can send a paid order's confirmation email again. The button "Skicka igen" is a small client component on paid orders; it is disabled while it sends, and then shows "Mejlet är skickat" or the error. The route checks, in this order: the id with Zod, the login, that the order is the customer's own, that it is paid, and that the last email was sent more than a minute ago; then it calls `sendOrderConfirmation()` with a new idempotency key for every try. Guests have no order history, so they can't send again. The order history page is Orders' (15); Users adds the status and the button, as agreed in the touchpoints.
+
+### Acceptance criteria
+
+- [ ] `/konto/ordrar` shows each order's status: "Betald", "Väntar på betalning" or "Avbruten"
+- [ ] Paid orders have the button "Skicka igen", and it is disabled while it sends
+- [ ] `POST /api/orders/[id]/resend-email` on the customer's own paid order responds `200`, sends the email and updates `email_sent_at`, and the page shows "Mejlet är skickat"
+- [ ] A second try within a minute responds `429`, and the page shows "Vänta en minut innan du skickar igen."
+- [ ] An order that isn't paid responds `409`; an invalid id responds `400`
+- [ ] When Resend doesn't answer, the route responds `503` and the page shows "Mejlet kunde inte skickas just nu."
+- [ ] Error case: someone else's order or a guest order responds `404`, and without a login `401`
+
+### Done when
+
+- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+
+## 31: README and Vercel
+
+**Owner:** Users **User stories:** – **Blocked by:** 26, 29, 30
+
+### What to build
+
+The shop runs on Vercel with all three services, and a new member can set it up from the README alone. The README describes, for Stripe, Algolia and Resend: the account to create (test mode for Stripe), which keys go into `.env` and where to find them, how to test the webhook locally with `stripe listen`, how to fill Algolia with `npm run sync:search` and how to sync it again if a stock update failed, and that Resend without our own domain only sends to the account's address. On Vercel the keys are environment variables, `SITE_URL` is the Vercel address, and the Stripe webhook points at the Vercel address with its own `STRIPE_WEBHOOK_SECRET`. The whole purchase is checked on Vercel with the demo customer. This ticket has no new route or page, so it adds no test; it runs the whole suite.
+
+### Acceptance criteria
+
+- [ ] The README describes how to set up Stripe, Algolia and Resend, and how to sync Algolia again
+- [ ] `.env.example` lists every key, without values
+- [ ] On Vercel, a purchase with the test card shows "Betald" on the confirmation page, sends one email, and gives a lower stock in the database and the same stock in Algolia
+- [ ] On Vercel, `/sok?q=grill` finds wines, and Föregående and Nästa keep the search term
+- [ ] Error case: with a wrong Algolia or Resend key on Vercel, a wine can still be bought and the order becomes `paid`
+
+### Done when
+
+- [ ] Every criterion passes, checked by hand, and `npm test`, `npm run build` and `npm run lint` pass
