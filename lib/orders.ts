@@ -1,11 +1,8 @@
 import sql from "./db";
+import { visibleOrder } from "./guest-order";
 
 export function isOrderId(id: string): boolean {
   return /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id);
-}
-
-export function visibleOrder(id: string, userId: string | null) {
-  return sql`orders.id = ${id} and (orders.user_id is null or orders.user_id = ${userId})`;
 }
 
 export async function canViewOrder(id: string, userId: string | null): Promise<boolean> {

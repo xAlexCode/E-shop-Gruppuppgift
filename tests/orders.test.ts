@@ -46,13 +46,13 @@ describe("03: hasPurchased", () => {
       }
 
       const [accountOrder] = await sql<{ id: string }[]>`
-        insert into orders (user_id, name, email, street, postal_code, city, payment_method, total)
-        values (${userId}, ${`${testName}-account`}, ${email}, 'Testgatan 1', '12345', 'Teststad', 'kort', 159)
+        insert into orders (user_id, name, email, street, postal_code, city, total)
+        values (${userId}, ${`${testName}-account`}, ${email}, 'Testgatan 1', '12345', 'Teststad', 159)
         returning id
       `;
       const [guestOrder] = await sql<{ id: string }[]>`
-        insert into orders (name, email, street, postal_code, city, payment_method, total)
-        values (${`${testName}-guest`}, ${email}, 'Testgatan 1', '12345', 'Teststad', 'kort', 159)
+        insert into orders (name, email, street, postal_code, city, total)
+        values (${`${testName}-guest`}, ${email}, 'Testgatan 1', '12345', 'Teststad', 159)
         returning id
       `;
 

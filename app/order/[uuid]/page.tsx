@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getUser } from "@/lib/auth";
 import sql from "@/lib/db";
-import { isOrderId, visibleOrder } from "@/lib/orders";
+import { visibleOrder } from "@/lib/guest-order";
+import { isOrderId } from "@/lib/orders";
 
 export const metadata: Metadata = { title: "Orderbekräftelse" };
 export const instant = false;
@@ -16,12 +17,9 @@ type Order = {
   street: string;
   postal_code: string;
   city: string;
-  payment_method: "kort" | "faktura" | "swish";
   shipping: number;
   total: number;
 };
-
-const paymentLabels = { kort: "Kort", faktura: "Faktura", swish: "Swish" };
 
 export default async function OrderConfirmation({ params }: PageProps<"/order/[uuid]">) {
   const { uuid } = await params;
@@ -30,7 +28,7 @@ export default async function OrderConfirmation({ params }: PageProps<"/order/[u
   const user = await getUser();
   const [order] = await sql<Order[]>`
     select order_number, user_id, created_at, name, street, postal_code, city,
-           payment_method, shipping, total
+           shipping, total
     from orders
     where ${visibleOrder(uuid, user?.id ?? null)}
   `;
@@ -63,7 +61,6 @@ export default async function OrderConfirmation({ params }: PageProps<"/order/[u
         <dl className="space-y-3 border-t border-line pt-4 text-sm">
           <div className="flex justify-between"><dt>Frakt</dt><dd>{order.shipping} kr</dd></div>
           <div className="flex justify-between font-semibold"><dt>Totalt</dt><dd>{order.total} kr</dd></div>
-          <div className="flex justify-between"><dt>Betalningsmetod</dt><dd>{paymentLabels[order.payment_method]}</dd></div>
         </dl>
       </section>
 

@@ -76,7 +76,6 @@ describe("O2: Checkout", () => {
       street: "Testgatan 1",
       postalCode: "12345",
       city: "Teststad",
-      paymentMethod: "kort",
       ageConfirmed: true,
       total: 5,
     };
@@ -116,8 +115,7 @@ describe("O2: Checkout", () => {
       street: payload.street,
       postal_code: payload.postalCode,
       city: payload.city,
-      payment_method: "kort",
-      status: "mottagen",
+      status: "pending",
       shipping: 59,
       total: 2 * 149 + 3 * 129 + 59,
     });
@@ -133,19 +131,18 @@ describe("O2: Checkout", () => {
   });
 
   it("links an order to the account from the session", async () => {
-    const payload = { ...order("account"), paymentMethod: "swish" };
+    const payload = order("account");
     const response = await placeOrder(payload, await login());
 
     expect(response.status).toBe(201);
     const { id } = await response.json();
     const [saved] = await sql`
-      select orders.user_id, auth.users.email as account_email, orders.payment_method
+      select orders.user_id, auth.users.email as account_email
       from orders join auth.users on auth.users.id = orders.user_id
       where orders.id = ${id} and orders.name = ${payload.name}
     `;
     expect(saved).toMatchObject({
       account_email: process.env.TEST_USER_EMAIL,
-      payment_method: "swish",
     });
   });
 

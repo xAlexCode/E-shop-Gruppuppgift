@@ -27,6 +27,7 @@ create table products (
   grape text,
   vintage int,
   price int not null check (price > 0),
+  stock int not null default 0 check (stock >= 0),
   volume_ml int not null check (volume_ml > 0),
   alcohol numeric(3, 1),
   body int check (body between 1 and 5),
@@ -54,10 +55,12 @@ create table orders (
   street text not null,
   postal_code text not null check (postal_code ~ '^[0-9]{5}$'),
   city text not null,
-  payment_method text not null check (payment_method in ('kort', 'faktura', 'swish')),
   shipping int not null default 59,
   total int not null,
-  status text not null default 'mottagen',
+  status text not null default 'pending' check (status in ('pending', 'paid', 'cancelled')),
+  stripe_session_id text unique,
+  paid_at timestamptz,
+  email_sent_at timestamptz,
   created_at timestamptz not null default now()
 );
 
@@ -317,3 +320,8 @@ values
    null,
    'Alkoholfria bubblor för den som vill skåla utan alkohol.',
    'https://www.barrique-shop.de/b/0950.jpg', now() - interval '1 day');
+
+-- Stock: most wines have 24 bottles, one is sold out ("Slutsåld") and one has only 2 left.
+update products set stock = 24;
+update products set stock = 0 where slug = 'dom-perignon-2013';
+update products set stock = 2 where slug = 'tignanello-2021';
