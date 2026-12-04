@@ -23,7 +23,7 @@ export default function WineFilters({ filters, countries, grapes }: Props) {
       <input type="checkbox" id="filter-toggle" className="peer sr-only" />
       <label
         htmlFor="filter-toggle"
-        className="flex cursor-pointer items-center justify-between border border-line px-4 py-3 font-display tracking-[0.02em] text-2xl peer-focus-visible:outline-2 lg:hidden"
+        className="flex cursor-pointer items-center justify-between bg-white px-4 py-3 shadow-sm font-display tracking-[0.02em] text-2xl peer-focus-visible:outline-2 lg:hidden"
       >
         Filter
         <span aria-hidden="true" className="font-sans text-base">+</span>
