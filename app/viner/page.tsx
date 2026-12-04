@@ -113,7 +113,7 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
                   <Link
                     href={urlWithout(filters, chip.key)}
                     aria-label={`Ta bort filtret ${chip.label}`}
-                    className="flex items-center gap-3 border border-line bg-sand px-4 py-2 text-sm"
+                    className="flex items-center gap-3 rounded-md border border-line bg-sand px-4 py-2 text-sm"
                   >
                     {chip.label}
                     <span aria-hidden="true">✕</span>

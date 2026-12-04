@@ -17,6 +17,9 @@ Translated from Swedish.
 5. "Yes, go. The heart box and the 'Filter' button should also have 6 px."
    - Answer/result: Built it, checked it in screenshots, and ran the tests, the build and lint.
 
+6. "Yes, give the filter chips 6 px too."
+   - Answer/result: The chips on `/viner` got `rounded-md`.
+
 ## What we built
 - `app/globals.css` has five shared classes:
   - `field`: white, `shadow-sm`, no border, straight corners, 12/16 px padding, at least 48 px. A drop-down gets `appearance: none` and its own arrow, 16 px from the right edge, the same as the text's 16 px on the left.
@@ -27,7 +30,7 @@ Translated from Swedish.
 - Every one has a 2 px wine-red focus ring for Tab. `:disabled` only gives a not-allowed cursor.
 - The mobile "Filter" toggle on `/viner` is white with the shadow and no border, with its typeface and plus sign kept. The link "Ny här? Skapa ett konto" on `/logga-in` is `btn-secondary`.
 - The header, the hero and `/sok` have the same search box. The filters, the sorting, the number of bottles and every form field are `field`. "Visa viner", the arrows, "Logga in", "Skapa konto", "Skicka omdöme", "Gå till betalning" and "Lägg i varukorg" on the product page are `btn-primary`. "Sortera" and "Lägg i varukorg" on the cards are `btn-secondary`. The heart on the product page sits in a white 48 px square.
-- Every shared class has the same 6 px corners as the product cards (`rounded-md`), and so do the collection cards on `/`, the heart box on the product page and the mobile "Filter" toggle. The button inside `search-box` has 4 px.
+- Every shared class has the same 6 px corners as the product cards (`rounded-md`), and so do the collection cards on `/`, the heart box on the product page, the mobile "Filter" toggle and the filter chips on `/viner`. The button inside `search-box` has 4 px.
 - On the product cards, the name is `text-xl` (20 px) instead of `text-2xl` (24 px), and the producer is `text-sm text-muted` (14 px), the same as the country · type · vintage line above it.
 - Ticket D3 has the new direction and criteria, and the line about 28 is removed.
 
@@ -53,11 +56,10 @@ Translated from Swedish.
   - the sort row on `/viner`: 48 px with the same bottom edge
   - the drop-down arrow: 16 px from the right edge, the same as the text's padding on the left
   - at 360 px, `/viner` and `/kassa` have no horizontal scroll
-- Three times, the first full test run after restarting the dev server had a test time out (the checkout every time, once also the order confirmation) at 5 s, while the pages and `/api/orders` compiled; it passed on the next run every time. The test is Orders' (ticket 24), so it is something to tell them.
+- Four times, the first full test run after restarting the dev server had a test time out (the checkout every time, once also the order confirmation) at 5 s, while the pages and `/api/orders` compiled; it passed on the next run every time. The test is Orders' (ticket 24), so it is something to tell them.
 
 ## Our own decisions
 - The name on the cards is 20 px: smaller than before, but still the largest text on the card (the price is 18 px and the other lines 14 px) and the only one in bold. "Bourgogne Pinot Noir" and "10 Year Old Tawny" fit on one line on desktop and at 360 px, and "Gewurztraminer Macération" wraps neatly to two lines.
-- The filter chips on `/viner` ("Frankrike ✕") still have straight corners, since they weren't in the list.
 - A fifth class, `search-box`, for the hero's composite search field, so the header, the hero and `/sok` share it.
 - The header gets no arrow: it has none today, and a new button would be a new control.
 - Not changed, since they weren't in the list:
