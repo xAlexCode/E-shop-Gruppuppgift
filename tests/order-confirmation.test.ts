@@ -31,6 +31,7 @@ describe("O3: Order confirmation", () => {
     productId: number;
     guest: { id: string; order_number: number };
     account: { id: string; order_number: number };
+    cancelled: { id: string; order_number: number };
   } | undefined;
 
   beforeAll(async () => {
@@ -67,19 +68,22 @@ describe("O3: Order confirmation", () => {
         values (${wineName}, ${wineName}, 'rott', ${producer.id}, 'Sverige', 199, 750, ${testName}, '/globe.svg')
         returning id
       `;
-      const [guest, account] = await transaction<{ id: string; order_number: number }[]>`
+      const [guest, account, cancelled] = await transaction<{ id: string; order_number: number }[]>`
         insert into orders
-          (user_id, name, email, street, postal_code, city, shipping, total, created_at)
+          (user_id, name, email, street, postal_code, city, shipping, total, created_at, status)
         values
-          (null, ${testName}, ${otherEmail}, ${street}, '12345', 'Teststad', 69, 367, '2026-10-14 12:00Z'),
-          (${owner.id}, ${testName}, ${otherEmail}, ${street}, '12345', 'Teststad', 69, 367, '2026-10-14 12:00Z')
+          (null, ${testName}, ${otherEmail}, ${street}, '12345', 'Teststad', 69, 367, '2026-10-14 12:00Z', 'paid'),
+          (${owner.id}, ${testName}, ${otherEmail}, ${street}, '12345', 'Teststad', 69, 367, '2026-10-14 12:00Z', 'pending'),
+          (null, ${testName}, ${otherEmail}, ${street}, '12345', 'Teststad', 69, 367, '2026-10-14 12:00Z', 'cancelled')
         returning id, order_number
       `;
       await transaction`
         insert into order_items (order_id, product_id, quantity, unit_price)
-        values (${guest.id}, ${product.id}, 2, 149), (${account.id}, ${product.id}, 2, 149)
+        values (${guest.id}, ${product.id}, 2, 149),
+               (${account.id}, ${product.id}, 2, 149),
+               (${cancelled.id}, ${product.id}, 2, 149)
       `;
-      return { producerId: producer.id, productId: product.id, guest, account };
+      return { producerId: producer.id, productId: product.id, guest, account, cancelled };
     });
   }, 30_000);
 
@@ -87,7 +91,7 @@ describe("O3: Order confirmation", () => {
     try {
       await sql.begin(async (transaction) => {
         if (fixtures) {
-          await transaction`delete from orders where id in (${fixtures.guest.id}, ${fixtures.account.id})`;
+          await transaction`delete from orders where id in (${fixtures.guest.id}, ${fixtures.account.id}, ${fixtures.cancelled.id})`;
           await transaction`delete from products where id = ${fixtures.productId}`;
           await transaction`delete from producers where id = ${fixtures.producerId}`;
         }
@@ -98,13 +102,15 @@ describe("O3: Order confirmation", () => {
     }
   });
 
-  it("shows a guest order in the browser that placed it, using saved prices", async () => {
+  it("shows a paid guest order in the browser that placed it, using saved prices", async () => {
     const { guest } = fixtures!;
     const guestCookie = `guest_order=${guest.id}`;
     for (const cookie of [`${ageCookie}; ${guestCookie}`, `${otherCookie}; ${guestCookie}`]) {
       const response = await openOrder(guest.id, cookie);
       expect(response.status).toBe(200);
       const html = (await response.text()).replaceAll("<!-- -->", "");
+      expect(html).toContain("Tack för din beställning!");
+      expect(html).toContain("Betald");
       expect(html).toContain(`#${guest.order_number}`);
       expect(html).toContain("<time>2026-10-14</time>");
       expect(html).toContain(wineName);
@@ -117,14 +123,42 @@ describe("O3: Order confirmation", () => {
     }
   });
 
-  it("shows the account order to its owner", async () => {
+  it("shows the pending account order to its owner", async () => {
     const { account } = fixtures!;
     const response = await openOrder(account.id, ownerCookie);
     expect(response.status).toBe(200);
     const html = (await response.text()).replaceAll("<!-- -->", "");
+    expect(html).toContain("Väntar på betalning. Ladda om sidan om en liten stund.");
+    expect(html).toMatch(new RegExp(`<a[^>]*href="/order/${account.id}"[^>]*>Uppdatera</a>`));
     expect(html).toContain(`#${account.order_number}`);
     expect(html).toContain(wineName);
     expect(html).not.toContain(guestMessage);
+  });
+
+  it("shows a cancelled guest order with a link back to the cart", async () => {
+    const { cancelled } = fixtures!;
+    const response = await openOrder(cancelled.id, `${ageCookie}; guest_order=${cancelled.id}`);
+    expect(response.status).toBe(200);
+    const html = await response.text();
+    expect(html).toContain("Betalningen avbröts");
+    expect(html).toMatch(/<a[^>]*href="\/varukorg"[^>]*>Till varukorgen<\/a>/);
+  });
+
+  it("leaves all three statuses unchanged after opening the orders", async () => {
+    const { guest, account, cancelled } = fixtures!;
+    const orders = [
+      { id: guest.id, cookie: `${ageCookie}; guest_order=${guest.id}`, status: "paid" },
+      { id: account.id, cookie: ownerCookie, status: "pending" },
+      { id: cancelled.id, cookie: `${ageCookie}; guest_order=${cancelled.id}`, status: "cancelled" },
+    ];
+
+    for (const { id, cookie, status } of orders) {
+      const response = await openOrder(id, cookie);
+      expect(response.status).toBe(200);
+      await response.text();
+      const [order] = await sql<{ status: string }[]>`select status from orders where id = ${id}`;
+      expect(order.status).toBe(status);
+    }
   });
 
   it("returns an actual 404 without exposing the account order to others", async () => {

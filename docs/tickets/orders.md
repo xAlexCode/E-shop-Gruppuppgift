@@ -154,16 +154,16 @@ The confirmation page `/order/[uuid]` shows the order's status and never changes
 
 ### Acceptance criteria
 
-- [ ] A paid order shows "Tack för din beställning!" and "Betald", with the order number, date, wines, quantity, unit price, shipping, total and delivery address
-- [ ] A `pending` order shows "Väntar på betalning. Ladda om sidan om en liten stund." and the link "Uppdatera"
-- [ ] A `cancelled` order shows "Betalningen avbröts" and a link to `/varukorg`
-- [ ] The cart is empty after the page has shown a `pending` or `paid` order, and unchanged after a `cancelled` one
-- [ ] Opening the page doesn't change the order's status
-- [ ] Error case: an account order opened without being logged in as the owner responds `404`
+- [x] A paid order shows "Tack för din beställning!" and "Betald", with the order number, date, wines, quantity, unit price, shipping, total and delivery address
+- [x] A `pending` order shows "Väntar på betalning. Ladda om sidan om en liten stund." and the link "Uppdatera"
+- [x] A `cancelled` order shows "Betalningen avbröts" and a link to `/varukorg`
+- [x] The cart is empty after the page has shown a `pending` or `paid` order, and unchanged after a `cancelled` one
+- [x] Opening the page doesn't change the order's status
+- [x] Error case: an account order opened without being logged in as the owner responds `404`
 
 ### Done when
 
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 26: The Stripe webhook
 
