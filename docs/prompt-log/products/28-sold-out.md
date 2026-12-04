@@ -34,5 +34,5 @@ Translated from Swedish.
 - [x] `npm test` passes (115 tests in 26 files, 3 of them in tests/sold-out.test.ts). On the run right after restarting the dev server, the first sold-out test timed out at 5 s while the pages compiled; it passed on the next runs (about 2 s).
 - [x] `npm run build` passes
 - [x] `npm run lint` passes
-- [ ] Checked by hand: Dom Pérignon on `/viner`, `/`, `/sok`, `/favoriter` and its page shows "Slutsåld", the button is faded and clicking it doesn't change the cart count; Tignanello's quantity field goes to 2 and it can be put in the cart
+- [x] Checked by hand: Dom Pérignon shows "Slutsåld" on `/viner`, `/`, `/sok`, `/favoriter` and its own page, the button is faded and the cart doesn't change; Tignanello's quantity field goes to 2 and it can be put in the cart.
 - [x] Test seen failing: without the "Slutsåld" label on the card, the sold-out test failed. The code was restored.
