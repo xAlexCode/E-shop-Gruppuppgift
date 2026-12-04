@@ -32,6 +32,11 @@ Translated from Swedish.
 11. "Do the same effect in the header's Alla viner, Rött, Vitt, Rosé and so on."
    - Answer/result: The type menu got the same hover and focus colour, through a shared constant `hoverWine` in `Header.tsx`.
 
+12. "Now do the same in the footer too."
+   - Answer/result: The footer is dark (`bg-ink`), so wine red would only have about 1.4:1 contrast against it and the link would almost disappear on hover. The AI suggested a light wine-pink tone or an underline instead.
+13. "Add an underline on hover."
+   - Answer/result: The footer's five links got an underline on hover and Tab focus, 4 px below the text, through a constant `footerLink` in `Footer.tsx`. Checked in headless Chrome.
+
 ## What we built
 - `app/globals.css` has five shared classes:
   - `field`: white, `shadow-sm`, no border, straight corners, 12/16 px padding, at least 48 px. A drop-down gets `appearance: none` and its own arrow, 16 px from the right edge, the same as the text's 16 px on the left.
@@ -46,7 +51,7 @@ Translated from Swedish.
 - On the product cards, the name is `text-xl` (20 px) instead of `text-2xl` (24 px), and the producer is `text-sm text-muted` (14 px), the same as the country · type · vintage line above it.
 - `/varukorg`: − and + are white 32 px squares with the shadow and 6 px corners, "Till kassan" is `btn-primary`, and the "Sammanfattning" box has 6 px corners.
 - `/kassa`: "Fortsätt som gäst" is `btn-primary` and "Logga in" `btn-secondary`. The "Din beställning" box has 6 px corners and shows our own bottle illustrations for each wine's type, like the cart, instead of the old photos.
-- Hover and Tab focus: the header's Favoriter, Mitt konto/Logga in, the cart and the type menu (Alla viner, Rött, Vitt …) turn wine red, icons included. The cart's − and + turn wine red on hover unless they are disabled. `btn-primary`, `btn-secondary` and all of these use the same `transition-colors`.
+- Hover and Tab focus: the header's Favoriter, Mitt konto/Logga in, the cart and the type menu (Alla viner, Rött, Vitt …) turn wine red, icons included. The cart's − and + turn wine red on hover unless they are disabled. `btn-primary`, `btn-secondary` and all of these use the same `transition-colors`. The footer's links (Alla viner, Rött, Vitt, Mitt konto, Din varukorg) get an underline on hover and Tab focus instead, since wine red doesn't show on the dark footer.
 - Ticket D3 has the new direction and criteria, and the line about 28 is removed.
 
 ## Changes in others' files (to tell them)
@@ -69,6 +74,7 @@ Translated from Swedish.
 - **Orders (Amanda), `app/kassa/page.tsx`:** "Fortsätt som gäst" `bg-wine px-5 py-3 font-semibold text-cream` became `btn-primary`, and "Logga in" `border border-line px-5 py-3` became `btn-secondary`.
 - **Users, `components/LoginForm.tsx` and `components/RegisterForm.tsx`:** every input became `field`, and the button became `btn-primary`.
 - **Users, `app/logga-in/page.tsx`:** the link "Ny här? Skapa ett konto" changed from `mt-4 block border border-wine py-3 text-center text-sm underline` to `btn-secondary mt-4 w-full`. The `href` and the text are unchanged.
+- **Everyone, `components/Footer.tsx`:** a constant `footerLink` (`underline-offset-4 hover:underline focus-visible:underline`) on the five links. The texts and `href`s are unchanged.
 - **Everyone, `components/Header.tsx`:** the search form's `flex items-center border-b border-line py-2` became `search-box`, with the same order and width classes. The search icon got `ml-2.5 shrink-0`. Two constants were added: `hoverWine` (`transition-colors hover:text-wine focus-visible:text-wine`) on the type menu's links, and `iconLink` (`flex items-center` plus `hoverWine`) on Favoriter, Mitt konto/Logga in and the cart, each with its own `gap-2` or `gap-1`. `CartCount.tsx` is unchanged: its number has its own white text, so it still shows when the link turns wine red.
 
 ## Problems and how we solved them
@@ -82,7 +88,7 @@ Translated from Swedish.
   - the sort row on `/viner`: 48 px with the same bottom edge
   - the drop-down arrow: 16 px from the right edge, the same as the text's padding on the left
   - at 360 px, `/viner` and `/kassa` have no horizontal scroll
-- Six times, the first full test run after restarting the dev server had a test time out (usually the checkout, once also the order confirmation, once a home page test) at 5 s, while the pages and `/api/orders` compiled; it passed on the next run every time. The test is Orders' (ticket 24), so it is something to tell them.
+- Seven times, the first full test run after restarting the dev server had a test time out (usually the checkout, once also the order confirmation, once a home page test) at 5 s, while the pages and `/api/orders` compiled; it passed on the next run every time. The test is Orders' (ticket 24), so it is something to tell them.
 
 ## Our own decisions
 - The cart's − and + keep 32 px instead of the 48 px of the other controls. They sit in one row with the small quantity number and the text link "Ta bort", under the wine's name; 48 px squares there would make each cart row much taller and make − and + bigger than the name they belong to. They get the family's look (white, shadow, 6 px corners) but not its height.
