@@ -94,23 +94,22 @@ Done as shared classes in `globals.css` (`field`, `btn-primary`, `btn-secondary`
 - `globals.css`, the search field in `Header.tsx`: Everyone (01)
 
 ### Acceptance criteria
-- [ ] The fields and buttons above are white with a small shadow (primary buttons wine red), with no border and the same corner radius as the product cards (6 px), and so are the collection cards on `/`
-- [ ] Primary buttons are wine red with light text (at least 4.5:1)
-- [ ] The number of bottles, "Lägg i varukorg" and the heart on the product page are 48 px high and line up at the bottom, and so are the sorting and "Sortera" on `/viner`
-- [ ] Each drop-down has its own arrow, with as much space on its right as the text has on its left
-- [ ] On the product cards, the country · type · vintage line and the producer line have the same typeface and size, and the wine's name is smaller (20 px) but still the clearest text on the card; long names like "Bourgogne Pinot Noir" and "10 Year Old Tawny" look good on desktop and at 360 px
-- [ ] Hover changes the colour visibly; Tab shows a clear focus ring on every button, field and drop-down
-- [ ] A sold-out wine's "Lägg i varukorg" looks clearly disabled, with a not-allowed cursor; before the cart has loaded, the buttons look as usual and only show a not-allowed cursor; "Gå till betalning" looks disabled while the order is sent
-- [ ] Every button and form does the same thing as before: filtering, sorting, searching, buying, reviewing, ordering, logging in and creating an account
-- [ ] Edge case: on a 360 px screen the sort row, the filter panel and the checkout form have no overlap and no horizontal scroll
+- [x] The fields and buttons above are white with a small shadow (primary buttons wine red), with no border and the same corner radius as the product cards (6 px), and so are the collection cards on `/`
+- [x] Primary buttons are wine red with light text (at least 4.5:1)
+- [x] The number of bottles, "Lägg i varukorg" and the heart on the product page are 48 px high and line up at the bottom, and so are the sorting and "Sortera" on `/viner`
+- [x] Each drop-down has its own arrow, with as much space on its right as the text has on its left
+- [x] On the product cards, the country · type · vintage line and the producer line have the same typeface and size, and the wine's name is smaller (20 px) but still the clearest text on the card; long names like "Bourgogne Pinot Noir" and "10 Year Old Tawny" look good on desktop and at 360 px
+- [x] Hover changes the colour visibly; Tab shows a clear focus ring on every button, field and drop-down
+- [x] A sold-out wine's "Lägg i varukorg" looks clearly disabled, with a not-allowed cursor; before the cart has loaded, the buttons look as usual and only show a not-allowed cursor; "Gå till betalning" looks disabled while the order is sent
+- [x] Every button and form does the same thing as before: filtering, sorting, searching, buying, reviewing, ordering, logging in and creating an account
+- [x] Edge case: on a 360 px screen the sort row, the filter panel and the checkout form have no overlap and no horizontal scroll
 
 ### Test
 No new test: this is a style-only change, and a test of class names would prove nothing. The existing tests for filters, the cart, checkout, login and reviews must still pass; that shows the behaviour is unchanged.
 
 ### Done when
-- [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
+- [x] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
 
-Not built.
 
 ## D4: A home page that feels less like a catalogue (optional)
 **Owner:** Products   **User stories:** P4   **Blocked by:** D2
