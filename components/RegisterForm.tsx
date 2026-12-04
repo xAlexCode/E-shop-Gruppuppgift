@@ -41,7 +41,7 @@ export default function RegisterForm() {
           type="text"
           name="name"
           required
-          className="border border-line bg-white px-3 py-3 text-ink outline-none focus:border-wine"
+          className="field"
         />
       </label>
 
@@ -51,7 +51,7 @@ export default function RegisterForm() {
           type="email"
           name="email"
           required
-          className="border border-line bg-white px-3 py-3 text-ink outline-none focus:border-wine"
+          className="field"
         />
       </label>
 
@@ -62,7 +62,7 @@ export default function RegisterForm() {
           name="password"
           required
           minLength={6}
-          className="border border-line bg-white px-3 py-3 text-ink outline-none focus:border-wine"
+          className="field"
         />
       </label>
 
@@ -72,7 +72,7 @@ export default function RegisterForm() {
         </p>
       )}
 
-      <button type="submit" className="bg-wine py-3 text-sm font-medium text-white">
+      <button type="submit" className="btn-primary">
         Skapa konto
       </button>
     </form>

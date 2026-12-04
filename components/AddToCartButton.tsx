@@ -17,14 +17,16 @@ export default function AddToCartButton({
   stock: number;
 }) {
   const { items, add } = useCart();
-  const style = onProductPage ? "flex-1 bg-wine text-cream" : "border border-line";
+  // A sold-out wine gets its own greyed-out look. The other buttons look as usual
+  // even before the cart has loaded, so they don't flash grey on every page load.
+  const style = stock === 0 ? "btn-sold-out" : onProductPage ? "btn-primary" : "btn-secondary";
 
   return (
     <button
       type="button"
       disabled={items === null || stock === 0}
       onClick={() => add(wine.id, quantity)}
-      className={`cursor-pointer px-3 py-2 text-sm disabled:cursor-not-allowed ${style} ${stock === 0 ? "opacity-50" : ""}`}
+      className={`${style} ${onProductPage ? "flex-1" : ""}`}
     >
       Lägg i varukorg
     </button>
@@ -42,7 +44,7 @@ export function ProductPurchase({ wine, stock }: { wine: Wine; stock: number }) 
           value={quantity}
           onChange={(event) => setQuantity(Number(event.target.value))}
           disabled={stock === 0}
-          className="border border-line bg-cream px-3 py-2"
+          className="field"
         >
           {Array.from({ length: Math.max(1, Math.min(stock, 12)) }, (_, index) => index + 1).map((count) => (
             <option key={count} value={count}>{count}</option>

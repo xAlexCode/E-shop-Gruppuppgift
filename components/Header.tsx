@@ -21,7 +21,7 @@ export default function Header() {
         <form
           action="/sok"
           method="get"
-          className="order-last flex w-full items-center gap-2 border-b border-line py-2 md:order-none md:mx-auto md:w-80"
+          className="search-box order-last w-full gap-2 md:order-none md:mx-auto md:w-80"
         >
           <SearchIcon />
           <input
@@ -88,7 +88,7 @@ async function AccountLink() {
 
 function SearchIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className="ml-2.5 shrink-0">
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-4-4" />
     </svg>

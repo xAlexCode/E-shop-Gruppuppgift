@@ -73,7 +73,7 @@ export default function WineFilters({ filters, countries, grapes }: Props) {
           {/* The sort order stays when the filters change */}
           {filters.sort && <input type="hidden" name="sort" value={filters.sort} />}
 
-          <button type="submit" className="w-full bg-wine px-4 py-3 text-white">
+          <button type="submit" className="btn-primary w-full">
             Visa viner
           </button>
         </form>
@@ -103,7 +103,7 @@ function FilterSelect({
       <select
         name={name}
         defaultValue={value}
-        className="mt-2 block w-full border border-line bg-white px-4 py-3"
+        className="field mt-2 block w-full"
       >
         <option value="">{allLabel}</option>
         {children}

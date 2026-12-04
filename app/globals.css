@@ -35,6 +35,119 @@
   }
 }
 
+/* D3: the buttons and form fields are one family, styled like the search field
+   in the hero: white, a small shadow, no border, straight corners and the same
+   inner padding (12 px top and bottom, 16 px at the sides). Every control is at
+   least 48 px high, so controls on the same row are exactly as high.
+   Each component only uses one of these classes and adds its own width.
+   :disabled only changes the cursor. The cart buttons are disabled until the
+   cart has loaded, and they shouldn't flash grey on every page load; a sold-out
+   wine uses btn-sold-out instead. */
+
+/* Fields: the search fields, the filters, the sorting, the number of bottles
+   and the form fields. A drop-down gets its own small arrow, 16 px from the
+   right edge, the same space the text has on the left. */
+@utility field {
+  @apply bg-white text-sm text-ink shadow-sm;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 0;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  &:where(select) {
+    appearance: none;
+    cursor: pointer;
+    /* 16 px space + 12 px arrow + 16 px gap to the text */
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%232a2926' stroke-width='1.5'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 0.75rem;
+  }
+}
+
+/* The main action: wine red with light text */
+@utility btn-primary {
+  @apply bg-wine text-sm font-semibold text-cream;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #521628;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* A secondary action: white with the shadow, like a field */
+@utility btn-secondary {
+  @apply bg-white text-sm font-semibold text-ink shadow-sm;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-wine);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* "Lägg i varukorg" for a sold-out wine: the same box as the buttons,
+   but greyed out and without the shadow, so it clearly can't be used */
+@utility btn-sold-out {
+  @apply bg-line text-sm font-semibold text-muted;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  cursor: not-allowed;
+}
+
+/* A search field with the input and the button inside one white box,
+   like the hero. The input inside is transparent; the box gets the focus ring. */
+@utility search-box {
+  @apply flex items-center bg-white shadow-sm;
+  min-height: 3rem;
+  padding: 0.375rem;
+
+  &:focus-within {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 2px;
+  }
+}
+
 /* The paper texture is a small tile repeated over the page. The colour under
    it shows while the image loads. */
 body {

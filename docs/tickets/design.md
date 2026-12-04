@@ -77,18 +77,27 @@ Good to know: the text size follows the image's width (a container query, `cqw`)
 **Owner:** Products   **User stories:** –   **Blocked by:** nothing
 
 ### What to build
-All buttons and form fields look like one family: the buy buttons, the filters, the sorting, the search fields (header and hero) and the forms (review, checkout, log in, create account) get the same border and the same corner radius (4–6 px). Wine red is the primary accent ("Lägg i varukorg" on the product page, "Visa viner", "Skicka omdöme", "Lägg beställning", "Logga in", "Skapa konto"); secondary controls (the card's "Lägg i varukorg", "Sortera", the drop-downs) are neutral with a border. Every control has clear states for hover, focus-visible and disabled. Preferably done as shared classes or tokens in `globals.css` (for example a primary button, a secondary button and a field), so each component only swaps its class list. No function or placement changes.
+All buttons, search fields, filters and form fields look like one family, with the same style as the search field in the hero on `/`: a white background, a small shadow (`shadow-sm`), no border, straight corners and the same inner padding. They only differ by role:
+- **Fields** (the search fields in the header, the hero and on `/sok`, the filters, the sorting, the number of bottles, and the form fields): white, with the shadow and dark text.
+- **Primary buttons** ("Lägg i varukorg" on the product page, "Visa viner", the arrow in the search fields, "Logga in", "Skapa konto", "Skicka omdöme", "Gå till betalning"): wine red with light text.
+- **Secondary buttons** ("Sortera", "Lägg i varukorg" on the cards, the heart on the product page): white, with the shadow and dark text.
+
+Controls on the same row are exactly as high (48 px) and line up at the bottom: the number of bottles, "Lägg i varukorg" and the heart on the product page, and the sorting and "Sortera" on `/viner`. The heart on the product page is a square. The drop-downs get `appearance-none` and their own small arrow, with as much space on its right as the text has on its left. Every control has clear states for hover, focus-visible and disabled.
+
+Done as shared classes in `globals.css` (`field`, `btn-primary`, `btn-secondary`), so each component only swaps its class list. No function, text, link, action or name changes. The logic from ticket 28 in `AddToCartButton` (the stock, the disabled state and the number of bottles up to the stock) stays exactly as it is. The heart on the product cards doesn't change.
 
 ### Files owned by others
 - `AddToCartButton.tsx` (11), `CheckoutForm.tsx` (13): Orders
-- `LoginForm.tsx` (02), `RegisterForm.tsx` (16), `FavoriteButton.tsx` (17, focus state only): Users
+- `LoginForm.tsx` (02), `RegisterForm.tsx` (16): Users
 - `globals.css`, the search field in `Header.tsx`: Everyone (01)
 
 ### Acceptance criteria
-- [ ] The buttons and fields above have the same border colour and a corner radius of 4–6 px
-- [ ] Primary buttons are wine red with light text (at least 4.5:1); secondary controls are neutral, and their border has at least 3:1 against the background
-- [ ] Hover changes the colour visibly; Tab shows a clear focus ring on every button, field, drop-down and the heart
-- [ ] "Lägg i varukorg" before the cart has loaded looks disabled and shows a not-allowed cursor
+- [ ] The fields and buttons above are white with a small shadow (primary buttons wine red), with no border and straight corners
+- [ ] Primary buttons are wine red with light text (at least 4.5:1)
+- [ ] The number of bottles, "Lägg i varukorg" and the heart on the product page are 48 px high and line up at the bottom, and so are the sorting and "Sortera" on `/viner`
+- [ ] Each drop-down has its own arrow, with as much space on its right as the text has on its left
+- [ ] Hover changes the colour visibly; Tab shows a clear focus ring on every button, field and drop-down
+- [ ] A sold-out wine's "Lägg i varukorg" looks clearly disabled, with a not-allowed cursor; before the cart has loaded, the buttons look as usual and only show a not-allowed cursor; "Gå till betalning" looks disabled while the order is sent
 - [ ] Every button and form does the same thing as before: filtering, sorting, searching, buying, reviewing, ordering, logging in and creating an account
 - [ ] Edge case: on a 360 px screen the sort row, the filter panel and the checkout form have no overlap and no horizontal scroll
 
@@ -99,8 +108,6 @@ No new test: this is a style-only change, and a test of class names would prove 
 - [ ] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
 
 Not built.
-
-D3 is optional and paused: 28 is built first, and D3 adapts to it.
 
 ## D4: A home page that feels less like a catalogue (optional)
 **Owner:** Products   **User stories:** P4   **Blocked by:** D2

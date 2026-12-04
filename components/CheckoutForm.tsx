@@ -14,7 +14,7 @@ type Product = {
 };
 
 const shipping = 59;
-const inputClass = "border border-line bg-white px-3 py-3 outline-none focus:border-wine";
+const inputClass = "field";
 
 export default function CheckoutForm({ name, email }: { name: string; email: string }) {
   const { items } = useCart();
@@ -162,7 +162,7 @@ function CheckoutWithProducts({ ids, name, email }: { ids: string; name: string;
         <button
           type="submit"
           disabled={submitting}
-          className="w-full bg-wine px-5 py-3 text-sm font-semibold text-cream disabled:opacity-60"
+          className="btn-primary w-full disabled:opacity-60"
         >
           {submitting ? "Öppnar betalning…" : "Gå till betalning"}
         </button>

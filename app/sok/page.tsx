@@ -175,7 +175,7 @@ async function SearchResults({ searchParams }: Pick<PageProps<"/sok">, "searchPa
 // is only used when a field is created.
 function SearchForm({ q }: { q: string }) {
   return (
-    <form key={q} action="/sok" method="get" className="mt-8 flex max-w-md border border-line bg-white p-1.5">
+    <form key={q} action="/sok" method="get" className="search-box mt-8 max-w-md">
       <input
         type="search"
         name="q"
@@ -184,7 +184,7 @@ function SearchForm({ q }: { q: string }) {
         aria-label="Sök vin, druva, producent eller mat"
         className="w-full bg-transparent px-4 text-sm outline-none placeholder:text-muted"
       />
-      <button type="submit" className="bg-wine px-6 py-3 text-cream">
+      <button type="submit" className="btn-primary">
         Sök
       </button>
     </form>
