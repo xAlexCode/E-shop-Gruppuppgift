@@ -167,14 +167,14 @@ A visitor searches the range on `/sok` and pages through the hits. The page read
 
 ### Acceptance criteria
 
-- [ ] The search field in the header and in the hero leads to `/sok?q=…`, and "Goda viner. Glödande kvällar." to `/sok?q=grill`
-- [ ] `/sok?q=grill` shows 6 wines, "Sida 1 av 2" and Nästa; Nästa leads to `/sok?q=grill&page=2`, which shows Föregående and keeps "grill" in the search field
-- [ ] Föregående isn't shown on the first page, and Nästa isn't shown on the last
-- [ ] `/sok` without a search term shows every wine, 6 per page
-- [ ] A search with no hits shows "Inga viner matchar "…"" and a link to `/viner`; a search term over 100 characters shows "Sökordet är för långt"
-- [ ] When Algolia doesn't answer, `/sok` responds `200` and shows "Sökningen fungerar inte just nu." and a link to `/viner`
-- [ ] Error case: `/sok?q=grill&page=99` or `page=abc` shows "Sidan finns inte" and the link "Till första sidan"
+- [x] The search field in the header and in the hero leads to `/sok?q=…`, and "Goda viner. Glödande kvällar." to `/sok?q=grill`
+- [x] `/sok?q=grill` shows 6 wines, "Sida 1 av 2" and Nästa; Nästa leads to `/sok?q=grill&page=2`, which shows Föregående and keeps "grill" in the search field
+- [x] Föregående isn't shown on the first page, and Nästa isn't shown on the last
+- [x] `/sok` without a search term shows every wine, 6 per page
+- [x] A search with no hits shows "Inga viner matchar "…"" and a link to `/viner`; a search term over 100 characters shows "Sökordet är för långt"
+- [x] When Algolia doesn't answer, `/sok` responds `200` and shows "Sökningen fungerar inte just nu." and a link to `/viner`
+- [x] Error case: `/sok?q=grill&page=99` or `page=abc` shows "Sidan finns inte" and the link "Till första sidan"
 
 ### Done when
 
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass

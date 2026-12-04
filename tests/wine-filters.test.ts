@@ -42,11 +42,14 @@ describe("P2: filter, sort and search the wines", () => {
     expect(descending.indexOf("Tignanello")).toBeLessThan(descending.indexOf("Santa Cristina Rosso"));
   });
 
-  it("?q=antinori finds a wine by its producer", async () => {
-    const { html } = await getPage("?q=antinori");
+  // The free-text search moved to /sok in stage 2 (ticket 29)
+  it("ignores ?q= and keeps the filters", async () => {
+    const { html } = await getPage("?typ=rott&q=antinori");
 
-    expect(html).toContain("Chianti Classico");
-    expect(html).not.toContain("Reserva Rioja");
+    expect(html).toMatch(/<h1[^>]*>Rött<\/h1>/);
+    expect(html).toContain("Chianti Classico"); // Antinori
+    expect(html).toContain("Reserva Rioja"); // not Antinori, so ?q= did nothing
+    expect(html).not.toContain("Sök: antinori");
   });
 
   it("shows the number of hits and the link Rensa to /viner", async () => {
@@ -65,7 +68,7 @@ describe("P2: filter, sort and search the wines", () => {
   });
 
   it("filters with no hits show Inga viner matchar dina filter", async () => {
-    const { html } = await getPage("?q=test-finns-inte");
+    const { html } = await getPage("?land=test-finns-inte");
 
     expect(html).toContain("Inga viner matchar dina filter");
   });

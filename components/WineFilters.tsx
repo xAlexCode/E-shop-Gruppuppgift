@@ -70,8 +70,7 @@ export default function WineFilters({ filters, countries, grapes }: Props) {
             ))}
           </FilterSelect>
 
-          {/* The search and the sort order stay when the filters change */}
-          {filters.q && <input type="hidden" name="q" value={filters.q} />}
+          {/* The sort order stays when the filters change */}
           {filters.sort && <input type="hidden" name="sort" value={filters.sort} />}
 
           <button type="submit" className="w-full bg-wine px-4 py-3 text-white">
