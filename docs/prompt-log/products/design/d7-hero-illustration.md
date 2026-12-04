@@ -12,7 +12,9 @@ Translated from Swedish.
 3. "I've replaced public/hero-still-life.webp with a new version: 1173×693. Update width and height on the image in Hero in app/page.tsx to the new size. Change nothing else. Write in the D7 log that the image was replaced with a new Gemini version where the whole motif fits and nothing needs to fade out. Run npm test with the dev server running, stop the server, run npm run build and npm run lint, and commit."
    - Answer/result: The webp hadn't changed yet: the new version was in `public/final-preview.png`, without transparency. Claude asked instead of changing the size.
 4. "Now I've added it."
-   - Answer/result: Checked the new `hero-still-life.webp` (1173×693, transparent), changed `width`/`height` to `1173`/`693`, ran the tests, the build and lint, and committed.
+   - Answer/result: Checked the new `hero-still-life.webp` (1173×693, transparent) and changed `width`/`height` to `1173`/`693`. Then `npm test` failed in 7 files with `column "payment_method" of relation "orders" does not exist`: the group's stage 2 migration (ticket 19, PR #44) had dropped the column in Supabase, and this branch was based on the older `main`. Claude proposed committing, rebasing onto `origin/main` and running `npm install`.
+5. "Yes, do that: commit the image change, run git rebase origin/main and npm install, and then run test, build and lint again. Rebase is better than merge here since the branch isn't pushed, so the history stays straight. Delete public/final-preview.png and public/Gemini_Generated_Image_….jpeg and don't commit them. Restart the dev server with rm -rf .next && npm run dev after the build. Push when everything passes."
+   - Answer/result: Deleted the two images, committed, rebased onto `origin/main` with no conflicts, ran `npm install`, restarted the dev server with a clean `.next`, ran the tests (84 passed), the build and lint, and pushed.
 
 ## What we built
 - The hero on `/` shows the still life `hero-still-life.webp` next to the text. From `lg` they are two columns (`lg:grid-cols-[1.1fr_1fr]`), centred vertically; below `lg` the image sits under the text in full width.
@@ -23,6 +25,10 @@ Translated from Swedish.
 ## Problems and how we solved them
 - With `lg:grid-cols-2`, "Fina ögonblick." wrapped onto two lines at 1024 px, because the text column was only about 468 px wide. → The text column got `1.1fr` against the image's `1fr` (Lottie's decision), which gives about 490 px at 1024 px, and the line fits. The H1's size didn't change.
 - Headless Chrome can't make a window narrower than about 500 px, so the first 360 px screenshot was cut off and couldn't show a horizontal scroll. → The page was shown in a 360 px wide iframe instead: no horizontal scroll on the page. The only horizontal scrollbar is the category menu's own, which was there before.
+
+- After the image swap, `npm test` failed in 7 files: `column "payment_method" of relation "orders" does not exist`. The group's stage 2 migration (ticket 19, PR #44) had dropped the column in the shared database, and this branch was based on the older `main`. → Rebased onto `origin/main` (Lottie's decision: the branch wasn't pushed, so the history stays straight) and ran `npm install` for the packages stage 2 added. No conflicts, since PR #44 doesn't touch D7's files.
+- The first test run after `rm -rf .next` had 9 timeouts at 5 s, because the dev server compiled each page on its first request, as in ticket D5. → A second run, with the pages compiled, passed all 84 tests.
+- The dev server kept showing the old image after the swap, because Next.js caches optimised images in `.next/cache/images` under the same URL. → Restarting with `rm -rf .next && npm run dev` shows the new one. In a browser, a hard reload (Cmd+Shift+R) may also be needed.
 
 ## Our own decisions
 - `preload` instead of `priority`: `priority` is deprecated in Next.js 16 (`node_modules/next/dist/docs`, the `priority` section), and `preload` is its replacement. The image is above the fold, so it is preloaded with a `<link rel="preload">` in `<head>`.
@@ -36,7 +42,7 @@ Translated from Swedish.
 - The ticket's user story is P4 (the home page), as for D4. Only `app/page.tsx` (Lottie's), `tests/home-page.test.ts` (Lottie's) and docs changed, plus the image itself.
 
 ## Check
-- [x] `npm test` passes (78 tests in 18 files)
+- [x] `npm test` passes (84 tests in 19 files, after the rebase onto stage 2's `main`)
 - [x] `npm run build` passes, with no warnings
 - [x] `npm run lint` passes
 - [ ] Checked by hand in the browser: open `/` at 1024 px+ and at 360 px (DevTools), as in ticket D7's criteria. Claude checked the layout with headless Chrome screenshots at 1024, 1280 and 360 px.
