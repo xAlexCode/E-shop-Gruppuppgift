@@ -76,7 +76,7 @@
 
 /* The main action: wine red with light text */
 @utility btn-primary {
-  @apply rounded-md bg-wine text-sm font-semibold text-cream;
+  @apply rounded-md bg-wine text-sm font-semibold text-cream transition-colors;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -100,7 +100,7 @@
 
 /* A secondary action: white with the shadow, like a field */
 @utility btn-secondary {
-  @apply rounded-md bg-white text-sm font-semibold text-ink shadow-sm;
+  @apply rounded-md bg-white text-sm font-semibold text-ink shadow-sm transition-colors;
   display: inline-flex;
   align-items: center;
   justify-content: center;

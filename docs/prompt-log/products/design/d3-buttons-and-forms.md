@@ -25,6 +25,13 @@ Translated from Swedish.
 8. "OK, go. The summary boxes get 6 px. − and + keep 32 px. Write in the log why, and add the Orders changes to the list for Amanda."
    - Answer/result: Built it, checked both pages in screenshots with two wines in the cart, and ran the tests, the build and lint.
 
+9. "Add hover effects in D3, on the same branch. Show the plan first. − and + in /varukorg: the same hover as btn-secondary, that is wine-red text and icon. Disabled buttons (for example − at 1) shouldn't react to hover. In the header: Favoriter, Mitt konto/Logga in and the cart: the text and the icon turn wine red on hover. The cart's number in the wine-red circle should still show. The same colour should apply on Tab focus, in addition to the focus ring. Use a soft transition (transition-colors), the same for all. Say in the plan which files change and whose they are (Header.tsx is everyone's, AccountMenu and CartCount may be Users' or Orders'). Add them to the list for the others in the log. No functions change. Run test, build and lint, and commit without pushing."
+   - Answer/result: A plan: only `Header.tsx` (everyone's) and `CartContents.tsx` (Orders, Amanda) change. The account link is `AccountLink` inside `Header.tsx`, not `AccountMenu`, and `CartCount.tsx` already has its own white text on the circle, so it stays visible. It suggested `transition-colors` in `btn-primary` and `btn-secondary` too.
+10. "OK, go. Yes, add transition-colors in btn-primary and btn-secondary too, so the transition is the same everywhere."
+   - Answer/result: Built it, and checked the colours in headless Chrome by moving the mouse over each control: the header links and + turn wine red, − at 1 stays muted, and the cart's number stays white.
+11. "Do the same effect in the header's Alla viner, Rött, Vitt, Rosé and so on."
+   - Answer/result: The type menu got the same hover and focus colour, through a shared constant `hoverWine` in `Header.tsx`.
+
 ## What we built
 - `app/globals.css` has five shared classes:
   - `field`: white, `shadow-sm`, no border, straight corners, 12/16 px padding, at least 48 px. A drop-down gets `appearance: none` and its own arrow, 16 px from the right edge, the same as the text's 16 px on the left.
@@ -39,6 +46,7 @@ Translated from Swedish.
 - On the product cards, the name is `text-xl` (20 px) instead of `text-2xl` (24 px), and the producer is `text-sm text-muted` (14 px), the same as the country · type · vintage line above it.
 - `/varukorg`: − and + are white 32 px squares with the shadow and 6 px corners, "Till kassan" is `btn-primary`, and the "Sammanfattning" box has 6 px corners.
 - `/kassa`: "Fortsätt som gäst" is `btn-primary` and "Logga in" `btn-secondary`. The "Din beställning" box has 6 px corners and shows our own bottle illustrations for each wine's type, like the cart, instead of the old photos.
+- Hover and Tab focus: the header's Favoriter, Mitt konto/Logga in, the cart and the type menu (Alla viner, Rött, Vitt …) turn wine red, icons included. The cart's − and + turn wine red on hover unless they are disabled. `btn-primary`, `btn-secondary` and all of these use the same `transition-colors`.
 - Ticket D3 has the new direction and criteria, and the line about 28 is removed.
 
 ## Changes in others' files (to tell them)
@@ -56,13 +64,16 @@ Translated from Swedish.
   - − and +: `h-8 w-8 border border-line disabled:text-muted` became `size-8 cursor-pointer rounded-md bg-white shadow-sm disabled:cursor-not-allowed disabled:text-muted`.
   - "Till kassan": `mt-5 block bg-wine px-4 py-3 text-center text-sm font-semibold text-cream` became `btn-primary mt-5 w-full`.
   - The "Sammanfattning" box `self-start bg-sand p-6` got `rounded-md`.
+  - − and + also got `transition-colors enabled:hover:text-wine`: wine red on hover, but not when disabled (− at 1, + at 12).
   - `disabled`, `onClick` and the texts are unchanged.
 - **Orders (Amanda), `app/kassa/page.tsx`:** "Fortsätt som gäst" `bg-wine px-5 py-3 font-semibold text-cream` became `btn-primary`, and "Logga in" `border border-line px-5 py-3` became `btn-secondary`.
 - **Users, `components/LoginForm.tsx` and `components/RegisterForm.tsx`:** every input became `field`, and the button became `btn-primary`.
 - **Users, `app/logga-in/page.tsx`:** the link "Ny här? Skapa ett konto" changed from `mt-4 block border border-wine py-3 text-center text-sm underline` to `btn-secondary mt-4 w-full`. The `href` and the text are unchanged.
-- **Everyone, `components/Header.tsx`:** the search form's `flex items-center border-b border-line py-2` became `search-box`, with the same order and width classes. The search icon got `ml-2.5 shrink-0`.
+- **Everyone, `components/Header.tsx`:** the search form's `flex items-center border-b border-line py-2` became `search-box`, with the same order and width classes. The search icon got `ml-2.5 shrink-0`. Two constants were added: `hoverWine` (`transition-colors hover:text-wine focus-visible:text-wine`) on the type menu's links, and `iconLink` (`flex items-center` plus `hoverWine`) on Favoriter, Mitt konto/Logga in and the cart, each with its own `gap-2` or `gap-1`. `CartCount.tsx` is unchanged: its number has its own white text, so it still shows when the link turns wine red.
 
 ## Problems and how we solved them
+- The cart link has `gap-1` and the other icon links `gap-2`. With `gap-2` in the shared constant and `gap-1` added, the order in the CSS would decide which wins → the constant has no gap, and each link sets its own.
+- The first hover check of − and + showed no change, because the second cart row was below the 400 px test window → measured again in a 900 px window, where it worked.
 - The button inside `search-box` sits 6 px in from the box's 6 px corners. With the same 6 px it bulges a little against the box's corner; with 0 px it would look square in a round box. 4 px makes the two corners follow each other. It is set with `.search-box button`, which is more specific than `.btn-primary`, so it wins whatever order the classes come in. Compared in zoomed screenshots of the hero; the difference is small, and 4 px was kept.
 - Every "Lägg i varukorg" is disabled until the cart has been read from `localStorage`. With a grey `:disabled` look, every buy button would have flashed grey on every page load → `:disabled` only changes the cursor, and a sold-out wine gets its own class.
 - Two classes that both set the background can't be stacked safely, since the order of the utilities decides which wins → `AddToCartButton` swaps `btn-primary` or `btn-secondary` for `btn-sold-out`, instead of adding to it.
@@ -71,7 +82,7 @@ Translated from Swedish.
   - the sort row on `/viner`: 48 px with the same bottom edge
   - the drop-down arrow: 16 px from the right edge, the same as the text's padding on the left
   - at 360 px, `/viner` and `/kassa` have no horizontal scroll
-- Five times, the first full test run after restarting the dev server had a test time out (usually the checkout, once also the order confirmation, once a home page test) at 5 s, while the pages and `/api/orders` compiled; it passed on the next run every time. The test is Orders' (ticket 24), so it is something to tell them.
+- Six times, the first full test run after restarting the dev server had a test time out (usually the checkout, once also the order confirmation, once a home page test) at 5 s, while the pages and `/api/orders` compiled; it passed on the next run every time. The test is Orders' (ticket 24), so it is something to tell them.
 
 ## Our own decisions
 - The cart's − and + keep 32 px instead of the 48 px of the other controls. They sit in one row with the small quantity number and the text link "Ta bort", under the wine's name; 48 px squares there would make each cart row much taller and make − and + bigger than the name they belong to. They get the family's look (white, shadow, 6 px corners) but not its height.

@@ -96,7 +96,7 @@ function CartRows({ ids }: { ids: string }) {
                   aria-label={`Minska antal för ${product.name}`}
                   disabled={quantity === 1}
                   onClick={() => changeQuantity(product.id, -1)}
-                  className="size-8 cursor-pointer rounded-md bg-white shadow-sm disabled:cursor-not-allowed disabled:text-muted"
+                  className="size-8 cursor-pointer rounded-md bg-white shadow-sm transition-colors enabled:hover:text-wine disabled:cursor-not-allowed disabled:text-muted"
                 >
                   −
                 </button>
@@ -106,7 +106,7 @@ function CartRows({ ids }: { ids: string }) {
                   aria-label={`Öka antal för ${product.name}`}
                   disabled={quantity === 12}
                   onClick={() => changeQuantity(product.id, 1)}
-                  className="size-8 cursor-pointer rounded-md bg-white shadow-sm disabled:cursor-not-allowed disabled:text-muted"
+                  className="size-8 cursor-pointer rounded-md bg-white shadow-sm transition-colors enabled:hover:text-wine disabled:cursor-not-allowed disabled:text-muted"
                 >
                   +
                 </button>
