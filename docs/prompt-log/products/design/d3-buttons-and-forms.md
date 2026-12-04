@@ -20,6 +20,11 @@ Translated from Swedish.
 6. "Yes, give the filter chips 6 px too."
    - Answer/result: The chips on `/viner` got `rounded-md`.
 
+7. "The same goes for /varukorg and /kassa. In /kassa our own images should also be loaded, not the ones there now."
+   - Answer/result: A plan for the cart's − and +, "Till kassan", the checkout's "Fortsätt som gäst" and "Logga in", and our bottle illustrations instead of the old photos in the checkout's summary. It asked whether the summary boxes should get 6 px, and whether − and + should be 32 or 48 px.
+8. "OK, go. The summary boxes get 6 px. − and + keep 32 px. Write in the log why, and add the Orders changes to the list for Amanda."
+   - Answer/result: Built it, checked both pages in screenshots with two wines in the cart, and ran the tests, the build and lint.
+
 ## What we built
 - `app/globals.css` has five shared classes:
   - `field`: white, `shadow-sm`, no border, straight corners, 12/16 px padding, at least 48 px. A drop-down gets `appearance: none` and its own arrow, 16 px from the right edge, the same as the text's 16 px on the left.
@@ -32,17 +37,27 @@ Translated from Swedish.
 - The header, the hero and `/sok` have the same search box. The filters, the sorting, the number of bottles and every form field are `field`. "Visa viner", the arrows, "Logga in", "Skapa konto", "Skicka omdöme", "Gå till betalning" and "Lägg i varukorg" on the product page are `btn-primary`. "Sortera" and "Lägg i varukorg" on the cards are `btn-secondary`. The heart on the product page sits in a white 48 px square.
 - Every shared class has the same 6 px corners as the product cards (`rounded-md`), and so do the collection cards on `/`, the heart box on the product page, the mobile "Filter" toggle and the filter chips on `/viner`. The button inside `search-box` has 4 px.
 - On the product cards, the name is `text-xl` (20 px) instead of `text-2xl` (24 px), and the producer is `text-sm text-muted` (14 px), the same as the country · type · vintage line above it.
+- `/varukorg`: − and + are white 32 px squares with the shadow and 6 px corners, "Till kassan" is `btn-primary`, and the "Sammanfattning" box has 6 px corners.
+- `/kassa`: "Fortsätt som gäst" is `btn-primary` and "Logga in" `btn-secondary`. The "Din beställning" box has 6 px corners and shows our own bottle illustrations for each wine's type, like the cart, instead of the old photos.
 - Ticket D3 has the new direction and criteria, and the line about 28 is removed.
 
 ## Changes in others' files (to tell them)
-- **Orders, `components/AddToCartButton.tsx`:**
+- **Orders (Amanda), `components/AddToCartButton.tsx`:**
   - `style` is `btn-sold-out` at stock 0, otherwise `btn-primary` on the product page and `btn-secondary` on the cards.
   - The class list `cursor-pointer px-3 py-2 text-sm disabled:cursor-not-allowed ${style} ${stock === 0 ? "opacity-50" : ""}` became `${style} ${onProductPage ? "flex-1" : ""}`.
   - The quantity field `border border-line bg-cream px-3 py-2` became `field`.
   - `disabled`, `stock` and the number of bottles are unchanged.
-- **Orders, `components/CheckoutForm.tsx`:**
+- **Orders (Amanda), `components/CheckoutForm.tsx`:**
   - `inputClass` became `"field"`.
   - "Gå till betalning" became `btn-primary w-full disabled:opacity-60`.
+  - The summary's images: `import Image from "next/image"` became `import BottleImage from "./BottleImage"`; in the type `Product`, `image_url: string` became `type: string`; the image box `relative h-20 w-12 shrink-0` with `<Image src={product.image_url} … />` became `relative aspect-[4/5] h-20 shrink-0` with `<BottleImage name={product.name} type={product.type} sizes="64px" showName={false} />`. `GET /api/products` already sends `type`, so the route is unchanged.
+  - The "Din beställning" box `self-start bg-sand p-6` got `rounded-md`.
+- **Orders (Amanda), `components/CartContents.tsx`:**
+  - − and +: `h-8 w-8 border border-line disabled:text-muted` became `size-8 cursor-pointer rounded-md bg-white shadow-sm disabled:cursor-not-allowed disabled:text-muted`.
+  - "Till kassan": `mt-5 block bg-wine px-4 py-3 text-center text-sm font-semibold text-cream` became `btn-primary mt-5 w-full`.
+  - The "Sammanfattning" box `self-start bg-sand p-6` got `rounded-md`.
+  - `disabled`, `onClick` and the texts are unchanged.
+- **Orders (Amanda), `app/kassa/page.tsx`:** "Fortsätt som gäst" `bg-wine px-5 py-3 font-semibold text-cream` became `btn-primary`, and "Logga in" `border border-line px-5 py-3` became `btn-secondary`.
 - **Users, `components/LoginForm.tsx` and `components/RegisterForm.tsx`:** every input became `field`, and the button became `btn-primary`.
 - **Users, `app/logga-in/page.tsx`:** the link "Ny här? Skapa ett konto" changed from `mt-4 block border border-wine py-3 text-center text-sm underline` to `btn-secondary mt-4 w-full`. The `href` and the text are unchanged.
 - **Everyone, `components/Header.tsx`:** the search form's `flex items-center border-b border-line py-2` became `search-box`, with the same order and width classes. The search icon got `ml-2.5 shrink-0`.
@@ -56,9 +71,11 @@ Translated from Swedish.
   - the sort row on `/viner`: 48 px with the same bottom edge
   - the drop-down arrow: 16 px from the right edge, the same as the text's padding on the left
   - at 360 px, `/viner` and `/kassa` have no horizontal scroll
-- Four times, the first full test run after restarting the dev server had a test time out (the checkout every time, once also the order confirmation) at 5 s, while the pages and `/api/orders` compiled; it passed on the next run every time. The test is Orders' (ticket 24), so it is something to tell them.
+- Five times, the first full test run after restarting the dev server had a test time out (usually the checkout, once also the order confirmation, once a home page test) at 5 s, while the pages and `/api/orders` compiled; it passed on the next run every time. The test is Orders' (ticket 24), so it is something to tell them.
 
 ## Our own decisions
+- The cart's − and + keep 32 px instead of the 48 px of the other controls. They sit in one row with the small quantity number and the text link "Ta bort", under the wine's name; 48 px squares there would make each cart row much taller and make − and + bigger than the name they belong to. They get the family's look (white, shadow, 6 px corners) but not its height.
+- The demo notice at the top of `/kassa` ("Det här är en demo…") is a box, not a control, and wasn't in the list, so it still has straight corners.
 - The name on the cards is 20 px: smaller than before, but still the largest text on the card (the price is 18 px and the other lines 14 px) and the only one in bold. "Bourgogne Pinot Noir" and "10 Year Old Tawny" fit on one line on desktop and at 360 px, and "Gewurztraminer Macération" wraps neatly to two lines.
 - A fifth class, `search-box`, for the hero's composite search field, so the header, the hero and `/sok` share it.
 - The header gets no arrow: it has none today, and a new button would be a new control.

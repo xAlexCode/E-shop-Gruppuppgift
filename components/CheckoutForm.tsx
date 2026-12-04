@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import BottleImage from "./BottleImage";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useCart } from "./CartProvider";
@@ -10,7 +10,7 @@ type Product = {
   name: string;
   price: number;
   vintage: number | null;
-  image_url: string;
+  type: string;
 };
 
 const shipping = 59;
@@ -168,13 +168,14 @@ function CheckoutWithProducts({ ids, name, email }: { ids: string; name: string;
         </button>
       </form>
 
-      <aside className="self-start bg-sand p-6">
+      <aside className="self-start rounded-md bg-sand p-6">
         <h2 className="font-display tracking-[0.02em] text-2xl">Din beställning</h2>
         <ul className="mt-4 divide-y divide-line">
           {rows.map(({ product, quantity, total }) => (
             <li key={product.id} className="flex items-start gap-3 py-3">
-              <div className="relative h-20 w-12 shrink-0">
-                <Image src={product.image_url} alt={product.name} fill sizes="48px" className="object-contain" />
+              {/* Our own bottle illustration for the wine's type, as in the cart */}
+              <div className="relative aspect-[4/5] h-20 shrink-0">
+                <BottleImage name={product.name} type={product.type} sizes="64px" showName={false} />
               </div>
               <div className="flex-1">
                 <p className="font-semibold text-xl">{product.name}</p>
