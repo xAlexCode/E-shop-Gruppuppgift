@@ -17,11 +17,11 @@ afterAll(async () => {
 });
 
 describe("P4: the home page", () => {
-  it("responds 200 and has a search field that sends ?q= to /viner", async () => {
+  it("responds 200 and has a search field that sends ?q= to /sok", async () => {
     const { response, html } = await getHomePage();
 
     expect(response.status).toBe(200);
-    expect(html).toContain('action="/viner"');
+    expect(html).toContain('action="/sok"');
     expect(html).toContain('placeholder="Hitta ditt nästa favoritvin"');
     expect(html).toContain('name="q"');
   });
@@ -53,13 +53,13 @@ describe("P4: the home page", () => {
     expect(html).toContain("Se alla viner");
   });
 
-  it("the two collection cards link to their filters on /viner", async () => {
+  it("the two collection cards link to /viner and /sok", async () => {
     const { html } = await getHomePage();
 
     // React writes & as &amp; inside an attribute
     expect(html).toContain('href="/viner?typ=rott&amp;pris=100-150"');
     expect(html).toContain("Stora röda. Små priser.");
-    expect(html).toContain('href="/viner?q=grill"');
+    expect(html).toContain('href="/sok?q=grill"');
     expect(html).toContain("Goda viner. Glödande kvällar.");
   });
 });
@@ -117,7 +117,7 @@ describe("D7: hero with an illustration", () => {
     expect(html).toContain("hero-still-life.webp");
     // The H1 and the search form are still there
     expect(html).toMatch(/<h1[^>]*>Gott vin\./);
-    expect(html).toContain('action="/viner"');
+    expect(html).toContain('action="/sok"');
     expect(html).toContain('name="q"');
   });
 });

@@ -19,7 +19,7 @@ export default function Header() {
         </Link>
 
         <form
-          action="/viner"
+          action="/sok"
           method="get"
           className="order-last flex w-full items-center gap-2 border-b border-line py-2 md:order-none md:mx-auto md:w-80"
         >

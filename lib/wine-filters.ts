@@ -25,7 +25,6 @@ export type WineFilters = {
   druva: string;
   pris: string;
   sort: string;
-  q: string;
 };
 
 type SearchParams = { [key: string]: string | string[] | undefined };
@@ -39,7 +38,8 @@ function first(value: string | string[] | undefined): string {
 }
 
 // Turns the raw URL parameters into filters. Values we don't know are ignored,
-// so /viner?typ=ol shows all wines instead of an error.
+// so /viner?typ=ol shows all wines instead of an error. ?q= is ignored too:
+// the free-text search is on /sok since stage 2 (ticket 29).
 export function readFilters(searchParams: SearchParams): WineFilters {
   const typ = first(searchParams.typ);
   const pris = first(searchParams.pris);
@@ -51,7 +51,6 @@ export function readFilters(searchParams: SearchParams): WineFilters {
     druva: first(searchParams.druva).trim().toLowerCase(),
     pris: PRICE_RANGES.some((range) => range.value === pris) ? pris : "",
     sort: sort === "pris-asc" || sort === "pris-desc" ? sort : "",
-    q: first(searchParams.q).trim(),
   };
 }
 
