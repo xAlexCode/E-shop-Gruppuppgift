@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useCart } from "./CartProvider";
 
@@ -35,8 +34,7 @@ export default function CheckoutForm({ name, email }: { name: string; email: str
 }
 
 function CheckoutWithProducts({ ids, name, email }: { ids: string; name: string; email: string }) {
-  const router = useRouter();
-  const { items, clear } = useCart();
+  const { items } = useCart();
   const [products, setProducts] = useState<Product[] | null>(null);
   const [productError, setProductError] = useState("");
   const [error, setError] = useState("");
@@ -91,19 +89,17 @@ function CheckoutWithProducts({ ids, name, email }: { ids: string; name: string;
           street: fields.get("street"),
           postalCode: fields.get("postalCode"),
           city: fields.get("city"),
-          paymentMethod: fields.get("paymentMethod"),
           ageConfirmed: fields.has("ageConfirmed"),
         }),
       });
 
       if (response.status === 201) {
-        const { id } = await response.json();
-        clear();
-        router.push(`/order/${id}`);
+        const { url } = await response.json();
+        window.location.assign(url);
         return;
       }
 
-      if (response.status === 400) {
+      if ([400, 409, 503].includes(response.status)) {
         const { error } = await response.json();
         setError(error);
       } else {
@@ -158,22 +154,6 @@ function CheckoutWithProducts({ ids, name, email }: { ids: string; name: string;
           <p className="mt-2 text-sm">Hemleverans, 59 kr</p>
         </section>
 
-        <fieldset className="border-t border-line pt-4">
-          <legend className="font-display tracking-[0.02em] text-2xl">Betalning</legend>
-          <div className="flex flex-wrap gap-4 text-sm">
-            {[
-              { value: "kort", label: "Kort" },
-              { value: "faktura", label: "Faktura" },
-              { value: "swish", label: "Swish" },
-            ].map(({ value, label }) => (
-              <label key={value} className="flex items-center gap-2">
-                <input type="radio" name="paymentMethod" value={value} required />
-                {label}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" name="ageConfirmed" />
           Jag är minst 20 år.
@@ -184,7 +164,7 @@ function CheckoutWithProducts({ ids, name, email }: { ids: string; name: string;
           disabled={submitting}
           className="w-full bg-wine px-5 py-3 text-sm font-semibold text-cream disabled:opacity-60"
         >
-          {submitting ? "Lägger beställning…" : "Lägg beställning"}
+          {submitting ? "Öppnar betalning…" : "Gå till betalning"}
         </button>
       </form>
 

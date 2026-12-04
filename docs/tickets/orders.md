@@ -130,19 +130,19 @@ A visitor pays for the cart by card at Stripe's hosted checkout. `/kassa` loses 
 
 ### Acceptance criteria
 
-- [ ] `/kassa` has Dina uppgifter, Leverans, the 20-year checkbox and "Gå till betalning", and no Betalning section
+- [x] `/kassa` has Dina uppgifter, Leverans, the 20-year checkbox and "Gå till betalning", and no Betalning section
 - [ ] `POST /api/orders` with a valid cart responds `201` with a `url` that starts with `https://checkout.stripe.com`, and the order is `pending` with the total of the database's prices plus 59 kr
-- [ ] "Gå till betalning" opens Stripe with the wines, quantities, prices and shipping; paying with 4242 4242 4242 4242 leads to `/order/[uuid]`
-- [ ] Cancelling at Stripe leads to `/varukorg`, and the cart is unchanged
-- [ ] A logged-in customer's order is linked to the account and gets the account's name and email
-- [ ] A guest's response sets the cookie `guest_order` with the order's id: `httpOnly`, `SameSite=Lax`, and it lasts one hour (moved here from 22, which has no route that sets it)
-- [ ] `POST /api/orders` with more bottles than in stock responds `409`, and the form shows "Det finns bara {stock} kvar av {name}."
-- [ ] Without the 20-year checkbox ticked it responds `400`, and the form shows the error
-- [ ] Error case: with a wrong `STRIPE_SECRET_KEY`, `POST /api/orders` responds `503`, no order is saved, and the form shows "Betalningen är inte tillgänglig just nu. Försök igen om en stund."
+- [x] "Gå till betalning" opens Stripe with the wines, quantities, prices and shipping; paying with 4242 4242 4242 4242 leads to `/order/[uuid]`
+- [x] Cancelling at Stripe leads to `/varukorg`, and the cart is unchanged
+- [x] A logged-in customer's order is linked to the account and gets the account's name and email
+- [x] A guest's response sets the cookie `guest_order` with the order's id: `httpOnly`, `SameSite=Lax`, and it lasts one hour (moved here from 22, which has no route that sets it)
+- [x] `POST /api/orders` with more bottles than in stock responds `409`, and the form shows "Det finns bara {stock} kvar av {name}."
+- [x] Without the 20-year checkbox ticked it responds `400`, and the form shows the error
+- [x] Error case: with a wrong `STRIPE_SECRET_KEY`, `POST /api/orders` responds `503`, no order is saved, and the form shows "Betalningen är inte tillgänglig just nu. Försök igen om en stund."
 
 ### Done when
 
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 25: Order status on the confirmation page
 

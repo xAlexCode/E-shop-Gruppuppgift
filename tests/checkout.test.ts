@@ -27,7 +27,7 @@ function placeOrder(body: object, cookie = ageCookie) {
   });
 }
 
-describe("O2: Checkout", () => {
+describe("24: Pay with Stripe", () => {
   const testName = `test-checkout-${randomUUID()}`;
   let fixtures: { producerId: number; productIds: number[] } | undefined;
 
@@ -40,10 +40,10 @@ describe("O2: Checkout", () => {
       `;
       const products = await transaction<{ id: number }[]>`
         insert into products
-          (slug, name, type, producer_id, country, price, volume_ml, description, image_url)
+          (slug, name, type, producer_id, country, price, volume_ml, description, image_url, stock)
         values
-          (${testName + "-red"}, ${testName + "-red"}, 'rott', ${producer.id}, 'Sverige', 149, 750, ${testName}, '/globe.svg'),
-          (${testName + "-white"}, ${testName + "-white"}, 'vitt', ${producer.id}, 'Sverige', 129, 750, ${testName}, '/globe.svg')
+          (${testName + "-red"}, ${testName + "-red"}, 'rott', ${producer.id}, 'Sverige', 149, 750, ${testName}, '/globe.svg', 5),
+          (${testName + "-white"}, ${testName + "-white"}, 'vitt', ${producer.id}, 'Sverige', 129, 750, ${testName}, '/globe.svg', 5)
         returning id
       `;
       return { producerId: producer.id, productIds: products.map(({ id }) => id) };
@@ -55,7 +55,7 @@ describe("O2: Checkout", () => {
       if (fixtures) {
         const { producerId, productIds } = fixtures;
         await sql.begin(async (transaction) => {
-          await transaction`delete from orders where name like ${testName + "-%"}`;
+          await transaction`delete from orders where street = ${testName}`;
           await transaction`delete from products where id in ${transaction(productIds)}`;
           await transaction`delete from producers where id = ${producerId}`;
         });
@@ -73,7 +73,7 @@ describe("O2: Checkout", () => {
       ],
       name: `${testName}-${suffix}`,
       email: `${testName}@example.com`,
-      street: "Testgatan 1",
+      street: testName,
       postalCode: "12345",
       city: "Teststad",
       ageConfirmed: true,
@@ -105,10 +105,16 @@ describe("O2: Checkout", () => {
     const response = await placeOrder(payload);
 
     expect(response.status).toBe(201);
-    const { id } = await response.json();
-    expect(id).toMatch(/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/);
+    const { url } = await response.json();
+    expect(url).toMatch(/^https:\/\/checkout\.stripe\.com\//);
+    const [saved] = await sql`select * from orders where street = ${testName} and name = ${payload.name}`;
+    expect(saved.stripe_session_id).toMatch(/^cs_test_/);
 
-    const [saved] = await sql`select * from orders where id = ${id} and name = ${payload.name}`;
+    const cookie = response.headers.getSetCookie().find((value) => value.startsWith("guest_order="));
+    expect(cookie).toContain(`guest_order=${saved.id}`);
+    expect(cookie).toMatch(/; HttpOnly/i);
+    expect(cookie).toMatch(/; SameSite=Lax/i);
+    expect(cookie).toMatch(/; Max-Age=3600/i);
     expect(saved).toMatchObject({
       user_id: null,
       email: payload.email,
@@ -121,7 +127,7 @@ describe("O2: Checkout", () => {
     });
 
     const rows = await sql`
-      select product_id, quantity, unit_price from order_items where order_id = ${id}
+      select product_id, quantity, unit_price from order_items where order_id = ${saved.id}
     `;
     expect([...rows]).toEqual(expect.arrayContaining([
       { product_id: fixtures!.productIds[0], quantity: 2, unit_price: 149 },
@@ -135,15 +141,36 @@ describe("O2: Checkout", () => {
     const response = await placeOrder(payload, await login());
 
     expect(response.status).toBe(201);
-    const { id } = await response.json();
-    const [saved] = await sql`
-      select orders.user_id, auth.users.email as account_email
-      from orders join auth.users on auth.users.id = orders.user_id
-      where orders.id = ${id} and orders.name = ${payload.name}
+    expect(response.headers.getSetCookie().some((cookie) => cookie.startsWith("guest_order="))).toBe(false);
+    const [account] = await sql`
+      select auth.users.id, auth.users.email, profiles.name
+      from auth.users join profiles on profiles.id = auth.users.id
+      where auth.users.email = ${process.env.TEST_USER_EMAIL!}
     `;
-    expect(saved).toMatchObject({
-      account_email: process.env.TEST_USER_EMAIL,
+    const [saved] = await sql`
+      select user_id, name, email from orders where street = ${testName} and user_id = ${account.id}
+    `;
+    expect(saved).toMatchObject({ user_id: account.id, name: account.name, email: account.email });
+  });
+
+  it("returns 409 when the combined quantity exceeds stock", async () => {
+    const payload = order("stock");
+    const productId = fixtures!.productIds[0];
+    const response = await placeOrder({
+      ...payload,
+      items: [{ productId, quantity: 3 }, { productId, quantity: 3 }],
     });
+    expect(response.status).toBe(409);
+    expect(await response.json()).toEqual({ error: `Det finns bara 5 kvar av ${testName}-red.` });
+    expect(await sql`select id from orders where name = ${payload.name}`).toHaveLength(0);
+  });
+
+  it.each([
+    { productId: 2147483647, quantity: 1 },
+    { productId: 1, quantity: 13 },
+  ])("returns 400 for an unknown product or an invalid quantity (%j)", async (item) => {
+    const response = await placeOrder({ ...order("invalid-item"), items: [item] });
+    expect(response.status).toBe(400);
   });
 
   it.each([undefined, false])("returns 400 without age confirmation (%s)", async (ageConfirmed) => {
