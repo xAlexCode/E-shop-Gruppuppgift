@@ -109,14 +109,14 @@ The two touchpoints Orders needs for the stock. `checkStock(items)` takes the ca
 
 ### Acceptance criteria
 
-- [ ] `checkStock()` returns `null` when every wine has enough bottles
-- [ ] `decreaseStock()` lowers a test wine with stock 5 to 3 for an order with two bottles, and returns the wine's id
-- [ ] A test wine with stock 1 and an order with two bottles ends at 0, never below, and the oversale is logged
-- [ ] Error case: `checkStock()` returns the wine's name and stock when the quantity is higher than the stock
+- [x] `checkStock()` returns `null` when every wine has enough bottles
+- [x] `decreaseStock()` lowers a test wine with stock 5 to 3 for an order with two bottles, and returns the wine's id
+- [x] A test wine with stock 1 and an order with two bottles ends at 0, never below, and the oversale is logged
+- [x] Error case: `checkStock()` returns the wine's name and stock when the quantity is higher than the stock
 
 ### Done when
 
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 23: Algolia sync and admin route
 

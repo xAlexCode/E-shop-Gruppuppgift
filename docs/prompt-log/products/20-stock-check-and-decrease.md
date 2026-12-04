@@ -28,5 +28,5 @@ Translated from Swedish.
 - [x] `npm test` passes (88 tests in 20 files, 4 of them in tests/stock.test.ts)
 - [x] `npm run build` passes
 - [x] `npm run lint` passes
-- [ ] Checked by hand: there's no page or route, so run `npx vitest run tests/stock.test.ts` and confirm in Supabase's Table Editor that no `test-stock-…` rows are left and the shop's stock is unchanged
+- [x] Checked by hand: Ran npx vitest run tests/stock.test.ts: 4 passed. Queried the database: no test-stock rows left, and the shop's stock is unchanged (0 for one wine, 2 for one, 24 for 38).
 - [x] Test seen failing: without `greatest(…, 0)` the oversale test failed with `products_stock_check`. The code was restored.
