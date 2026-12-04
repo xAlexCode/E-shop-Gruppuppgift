@@ -1,5 +1,9 @@
 import Link from "next/link";
 
+// The footer is dark, so wine red would barely show. Its links get an underline
+// on hover and on Tab focus instead, a little below the text.
+const footerLink = "underline-offset-4 hover:underline focus-visible:underline";
+
 export default function Footer() {
   return (
     <footer className="mt-auto bg-ink text-cream">
@@ -13,17 +17,17 @@ export default function Footer() {
         <div>
           <p className="font-medium">Upptäck</p>
           <ul className="mt-4 space-y-3 text-sm">
-            <li><Link href="/viner">Alla viner</Link></li>
-            <li><Link href="/viner?typ=rott">Rött</Link></li>
-            <li><Link href="/viner?typ=vitt">Vitt</Link></li>
+            <li><Link href="/viner" className={footerLink}>Alla viner</Link></li>
+            <li><Link href="/viner?typ=rott" className={footerLink}>Rött</Link></li>
+            <li><Link href="/viner?typ=vitt" className={footerLink}>Vitt</Link></li>
           </ul>
         </div>
 
         <div>
           <p className="font-medium">Mitt Korka Upp</p>
           <ul className="mt-4 space-y-3 text-sm">
-            <li><Link href="/konto">Mitt konto</Link></li>
-            <li><Link href="/varukorg">Din varukorg</Link></li>
+            <li><Link href="/konto" className={footerLink}>Mitt konto</Link></li>
+            <li><Link href="/varukorg" className={footerLink}>Din varukorg</Link></li>
             <li className="text-xs">Drick med omtanke.</li>
           </ul>
         </div>

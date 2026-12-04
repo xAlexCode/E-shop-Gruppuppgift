@@ -56,7 +56,7 @@ export default function ReviewForm({ productId }: { productId: number }) {
           name="text"
           rows={4}
           maxLength={1000}
-          className="border border-line bg-white px-3 py-3 text-ink outline-none focus:border-wine"
+          className="field"
         />
       </label>
 
@@ -66,7 +66,7 @@ export default function ReviewForm({ productId }: { productId: number }) {
         </p>
       )}
 
-      <button type="submit" className="self-start bg-wine px-8 py-3 text-sm font-medium text-white">
+      <button type="submit" className="btn-primary self-start">
         Skicka omdöme
       </button>
     </form>

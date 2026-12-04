@@ -4,6 +4,13 @@ import { WINE_TYPES } from "@/lib/wine-types";
 import { getUser } from "@/lib/auth";
 import CartCount from "./CartCount";
 
+// The header's links turn wine red on hover and on Tab focus, with a soft transition.
+const hoverWine = "transition-colors hover:text-wine focus-visible:text-wine";
+
+// The icon links (Favoriter, the account and the cart). The icons are drawn with
+// currentColor, so they change with the text.
+const iconLink = `flex items-center ${hoverWine}`;
+
 export default function Header() {
   return (
     <header className="border-b border-line">
@@ -21,7 +28,7 @@ export default function Header() {
         <form
           action="/sok"
           method="get"
-          className="order-last flex w-full items-center gap-2 border-b border-line py-2 md:order-none md:mx-auto md:w-80"
+          className="search-box order-last w-full gap-2 md:order-none md:mx-auto md:w-80"
         >
           <SearchIcon />
           <input
@@ -34,7 +41,7 @@ export default function Header() {
         </form>
 
         <nav className="ml-auto flex items-center gap-5 text-sm md:ml-0">
-          <Link href="/favoriter" className="flex items-center gap-2">
+          <Link href="/favoriter" className={`${iconLink} gap-2`}>
             <HeartIcon />
             <span className="hidden sm:inline">Favoriter</span>
           </Link>
@@ -43,7 +50,7 @@ export default function Header() {
           <Suspense fallback={<UserIcon />}>
             <AccountLink />
           </Suspense>
-          <Link href="/varukorg" className="flex items-center gap-1" aria-label="Varukorg">
+          <Link href="/varukorg" className={`${iconLink} gap-1`} aria-label="Varukorg">
             <BagIcon />
             <CartCount />
           </Link>
@@ -52,11 +59,11 @@ export default function Header() {
 
       {/* The type menu scrolls sideways on mobile instead of wrapping */}
       <nav className="mx-auto flex max-w-6xl gap-6 overflow-x-auto whitespace-nowrap border-t border-line px-4 py-3 text-sm sm:px-6">
-        <Link href="/viner" className="font-medium">
+        <Link href="/viner" className={`font-medium ${hoverWine}`}>
           Alla viner
         </Link>
         {WINE_TYPES.map((type) => (
-          <Link key={type.value} href={`/viner?typ=${type.value}`}>
+          <Link key={type.value} href={`/viner?typ=${type.value}`} className={hoverWine}>
             {type.label}
           </Link>
         ))}
@@ -71,7 +78,7 @@ async function AccountLink() {
 
   if (user) {
     return (
-      <Link href="/konto" className="flex items-center gap-2">
+      <Link href="/konto" className={`${iconLink} gap-2`}>
         <UserIcon />
         <span className="hidden sm:inline">Mitt konto</span>
       </Link>
@@ -79,7 +86,7 @@ async function AccountLink() {
   }
 
   return (
-    <Link href="/logga-in" className="flex items-center gap-2">
+    <Link href="/logga-in" className={`${iconLink} gap-2`}>
       <UserIcon />
       <span className="hidden sm:inline">Logga in</span>
     </Link>
@@ -88,7 +95,7 @@ async function AccountLink() {
 
 function SearchIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className="ml-2.5 shrink-0">
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-4-4" />
     </svg>

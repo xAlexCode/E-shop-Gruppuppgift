@@ -113,7 +113,7 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
                   <Link
                     href={urlWithout(filters, chip.key)}
                     aria-label={`Ta bort filtret ${chip.label}`}
-                    className="flex items-center gap-3 border border-line bg-sand px-4 py-2 text-sm"
+                    className="flex items-center gap-3 rounded-md border border-line bg-sand px-4 py-2 text-sm"
                   >
                     {chip.label}
                     <span aria-hidden="true">✕</span>
@@ -163,7 +163,7 @@ function SortForm({ filters }: { filters: Filters }) {
         name="sort"
         defaultValue={filters.sort}
         aria-label="Sortera"
-        className="w-full border border-line bg-white px-4 py-3"
+        className="field w-full"
       >
         {SORT_OPTIONS.map((option) => (
           <option key={option.value} value={option.value}>
@@ -171,7 +171,7 @@ function SortForm({ filters }: { filters: Filters }) {
           </option>
         ))}
       </select>
-      <button type="submit" className="border border-ink px-4 py-3">
+      <button type="submit" className="btn-secondary">
         Sortera
       </button>
     </form>

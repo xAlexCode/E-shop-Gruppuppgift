@@ -97,7 +97,7 @@ export default function Home() {
           <Link
             key={collection.href}
             href={collection.href}
-            className={`relative flex min-h-56 overflow-hidden p-8 sm:p-10 ${collection.background}`}
+            className={`relative flex min-h-56 overflow-hidden rounded-md p-8 sm:p-10 ${collection.background}`}
           >
             <div className="relative z-10 max-w-[65%]">
               <p className="text-xs uppercase tracking-widest">{collection.eyebrow}</p>
@@ -151,7 +151,7 @@ function Hero() {
             Från vardagsmiddagen till det stora firandet. Upptäck viner att längta efter.
           </p>
 
-          <form action="/sok" method="get" className="mt-8 flex max-w-md bg-white p-1.5 shadow-sm">
+          <form action="/sok" method="get" className="search-box mt-8 max-w-md">
             <input
               type="search"
               name="q"
@@ -159,7 +159,7 @@ function Hero() {
               aria-label="Hitta ditt nästa favoritvin"
               className="w-full bg-transparent px-4 text-sm outline-none placeholder:text-muted"
             />
-            <button type="submit" aria-label="Sök" className="bg-wine px-6 py-3 text-cream">
+            <button type="submit" aria-label="Sök" className="btn-primary">
               →
             </button>
           </form>

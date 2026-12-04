@@ -27,10 +27,10 @@ async function Checkout() {
     <>
       {!user && (
         <nav aria-label="Kundval" className="mb-6 flex flex-wrap gap-3 text-sm">
-          <a href="#kassans-uppgifter" className="bg-wine px-5 py-3 font-semibold text-cream">
+          <a href="#kassans-uppgifter" className="btn-primary">
             Fortsätt som gäst
           </a>
-          <Link href="/logga-in" className="border border-line px-5 py-3">Logga in</Link>
+          <Link href="/logga-in" className="btn-secondary">Logga in</Link>
         </nav>
       )}
       <CheckoutForm name={user?.name ?? ""} email={user?.email ?? ""} />

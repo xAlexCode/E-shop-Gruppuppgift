@@ -40,7 +40,7 @@ export default function LoginForm() {
           type="email"
           name="email"
           required
-          className="border border-line bg-white px-3 py-3 text-ink outline-none focus:border-wine"
+          className="field"
         />
       </label>
 
@@ -50,7 +50,7 @@ export default function LoginForm() {
           type="password"
           name="password"
           required
-          className="border border-line bg-white px-3 py-3 text-ink outline-none focus:border-wine"
+          className="field"
         />
       </label>
 
@@ -60,7 +60,7 @@ export default function LoginForm() {
         </p>
       )}
 
-      <button type="submit" className="bg-wine py-3 text-sm font-medium text-white">
+      <button type="submit" className="btn-primary">
         Logga in
       </button>
     </form>

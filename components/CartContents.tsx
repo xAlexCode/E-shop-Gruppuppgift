@@ -96,7 +96,7 @@ function CartRows({ ids }: { ids: string }) {
                   aria-label={`Minska antal för ${product.name}`}
                   disabled={quantity === 1}
                   onClick={() => changeQuantity(product.id, -1)}
-                  className="h-8 w-8 border border-line disabled:text-muted"
+                  className="size-8 cursor-pointer rounded-md bg-white shadow-sm transition-colors enabled:hover:text-wine disabled:cursor-not-allowed disabled:text-muted"
                 >
                   −
                 </button>
@@ -106,7 +106,7 @@ function CartRows({ ids }: { ids: string }) {
                   aria-label={`Öka antal för ${product.name}`}
                   disabled={quantity === 12}
                   onClick={() => changeQuantity(product.id, 1)}
-                  className="h-8 w-8 border border-line disabled:text-muted"
+                  className="size-8 cursor-pointer rounded-md bg-white shadow-sm transition-colors enabled:hover:text-wine disabled:cursor-not-allowed disabled:text-muted"
                 >
                   +
                 </button>
@@ -124,7 +124,7 @@ function CartRows({ ids }: { ids: string }) {
           </li>
         ))}
       </ul>
-      <aside className="self-start bg-sand p-6">
+      <aside className="self-start rounded-md bg-sand p-6">
         <h2 className="font-display tracking-[0.02em] text-2xl">Sammanfattning</h2>
         <dl className="mt-4 space-y-3 text-sm">
           <div className="flex justify-between"><dt>Delsumma</dt><dd>{subtotal} kr</dd></div>
@@ -133,7 +133,7 @@ function CartRows({ ids }: { ids: string }) {
             <dt>Totalt</dt><dd>{subtotal + shipping} kr</dd>
           </div>
         </dl>
-        <Link href="/kassa" className="mt-5 block bg-wine px-4 py-3 text-center text-sm font-semibold text-cream">
+        <Link href="/kassa" className="btn-primary mt-5 w-full">
           Till kassan
         </Link>
         <Link href="/viner" className="mt-5 inline-block text-sm underline">Fortsätt handla</Link>
