@@ -9,11 +9,16 @@ Translated from Swedish.
    - Answer/result: A plan (a two-column grid in `Hero()`, `next/image`, the test, ticket D7) and four questions: `priority` is deprecated in Next.js 16 in favour of `preload`; the file is 1196×768, not 1376×768 (that is `stilleben.jpeg`); what to do with the uncommitted `public/stilleben.jpeg` and `public/final-preview.png`; and what to do if the H1 wraps in half a column.
 2. "OK, go. 1: Yes, use preload. 2: Yes, 1196×768 is right. 3: Don't commit them. Delete public/final-preview.png and public/stilleben.jpeg from public/, I have the original saved elsewhere. 4: Yes, make the text column wider with lg:grid-cols-[1.1fr_1fr] if the H1 wraps, and don't change the H1's size. Write the decision in the log if you do."
    - Answer/result: Created the branch, deleted the two images, wrote the test and saw it fail, built the hero, saw "Fina ögonblick." wrap at 1024 px and widened the text column, then ran the tests, the build and lint, and wrote ticket D7 and this log.
+3. "I've replaced public/hero-still-life.webp with a new version: 1173×693. Update width and height on the image in Hero in app/page.tsx to the new size. Change nothing else. Write in the D7 log that the image was replaced with a new Gemini version where the whole motif fits and nothing needs to fade out. Run npm test with the dev server running, stop the server, run npm run build and npm run lint, and commit."
+   - Answer/result: The webp hadn't changed yet: the new version was in `public/final-preview.png`, without transparency. Claude asked instead of changing the size.
+4. "Now I've added it."
+   - Answer/result: Checked the new `hero-still-life.webp` (1173×693, transparent), changed `width`/`height` to `1173`/`693`, ran the tests, the build and lint, and committed.
 
 ## What we built
 - The hero on `/` shows the still life `hero-still-life.webp` next to the text. From `lg` they are two columns (`lg:grid-cols-[1.1fr_1fr]`), centred vertically; below `lg` the image sits under the text in full width.
 - The label, the H1, the text, the search form and "Utforska alla viner" are unchanged, as are the colours, typefaces and the sand tone.
 - The image uses `next/image` with `preload`, `sizes="(min-width: 1024px) 507px, 100vw"` and `alt=""`.
+- The image was replaced with a new Gemini version (1173×693) where the whole motif fits, so nothing needs to fade out: the whole table, the cloth and the vase are in the picture, instead of being cut off and faded out at the edges as in the first version (1196×768).
 
 ## Problems and how we solved them
 - With `lg:grid-cols-2`, "Fina ögonblick." wrapped onto two lines at 1024 px, because the text column was only about 468 px wide. → The text column got `1.1fr` against the image's `1fr` (Lottie's decision), which gives about 490 px at 1024 px, and the line fits. The H1's size didn't change.
@@ -22,7 +27,9 @@ Translated from Swedish.
 ## Our own decisions
 - `preload` instead of `priority`: `priority` is deprecated in Next.js 16 (`node_modules/next/dist/docs`, the `priority` section), and `preload` is its replacement. The image is above the fold, so it is preloaded with a `<link rel="preload">` in `<head>`.
 - `sizes`: from `lg` the image column is at most about 507 px wide (`max-w-6xl` 1152 px − 48 px padding − 40 px gap = 1064 px, × 1/2.1). Below `lg` the image is the full width, so `100vw`.
-- `width={1196}` and `height={768}` are the file's real size, so the browser keeps space for the image and nothing jumps when it loads. The prompt's first part said 1376×768, but that is the original `stilleben.jpeg`; Lottie confirmed 1196×768.
+- `width` and `height` are the file's real size, so the browser keeps space for the image and nothing jumps when it loads. First `1196`×`768` (the prompt's first part said 1376×768, but that was the original `stilleben.jpeg`; Lottie confirmed 1196×768), then `1173`×`693` for the new version. `sizes` didn't change, because the column is as wide as before.
+- The new version's transparent area has a faint haze in places (alpha at most 10 of 255, about 4 %, along the right edge). It doesn't show against the paper, so no box or edge is visible.
+- The new version's source files, `public/final-preview.png` and `public/Gemini_Generated_Image_….jpeg`, are not committed.
 - All edge pixels of the image were checked to be fully transparent (alpha 0), so there is no box or edge around it, and the paper and sand tone show through.
 - On mobile the H1 is still on three lines at 360 px ("Gott vin. / Fina / ögonblick."), as before this ticket, since its size didn't change.
 - `public/stilleben.jpeg` and `public/final-preview.png` were deleted and not committed; Lottie has the original saved elsewhere.
