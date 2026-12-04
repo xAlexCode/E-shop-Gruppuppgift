@@ -21,6 +21,7 @@ Translated from Swedish.
 ## Problems and how we solved them
 - `getWine()` is cached, so the stock would not be fresh there → the stock is read on every request in `Purchase`, in `<Suspense>`.
 - In the first full test run, many tests timed out at 5 s because the dev server was compiling for the first time. The product page test removed its wine while the page was still loading, and `Purchase` crashed on the missing row → a missing wine is treated as stock 0. On the second run, no test timed out.
+- The 2 failures in `tests/checkout.test.ts` (`503`) were a missing or wrong `STRIPE_SECRET_KEY` in `.env`. With the key in place, they pass.
 - `tests/cart.test.ts` created wines without stock, so they became sold out and their quantity field had only 1 → stock 24 on them.
 
 ## Our own decisions
@@ -30,7 +31,7 @@ Translated from Swedish.
 - The `/sok` warning about `crypto.getRandomValues()` in the dev log comes from ticket 29 and was left for its own fix.
 
 ## Check
-- [ ] `npm test`: 113 of 115 passed, 3 of them in tests/sold-out.test.ts. The 2 that failed are in tests/checkout.test.ts (ticket 24): `POST /api/orders` responds `503` because Stripe doesn't answer. They fail the same way without this ticket's changes, so the cause is Stripe or `STRIPE_SECRET_KEY`, not ticket 28.
+- [x] `npm test` passes (115 tests in 26 files, 3 of them in tests/sold-out.test.ts). On the run right after restarting the dev server, the first sold-out test timed out at 5 s while the pages compiled; it passed on the next runs (about 2 s).
 - [x] `npm run build` passes
 - [x] `npm run lint` passes
 - [ ] Checked by hand: Dom Pérignon on `/viner`, `/`, `/sok`, `/favoriter` and its page shows "Slutsåld", the button is faded and clicking it doesn't change the cart count; Tignanello's quantity field goes to 2 and it can be put in the cart
