@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import AccountMenu from "@/components/AccountMenu";
+import ResendEmailButton from "@/components/ResendEmailButton";
 import { getUser } from "@/lib/auth";
 import sql from "@/lib/db";
 
@@ -16,6 +17,14 @@ type OrderSummary = {
   created_at: Date;
   bottle_count: number;
   total: number;
+  status: "pending" | "paid" | "cancelled";
+};
+
+// The order's status, as the customer reads it
+const statusLabels = {
+  paid: "Betald",
+  pending: "Väntar på betalning",
+  cancelled: "Avbruten",
 };
 
 export default function OrderHistoryPage() {
@@ -49,7 +58,7 @@ async function OrderList() {
   }
 
   const orders = await sql<OrderSummary[]>`
-    select orders.id, orders.order_number, orders.created_at, orders.total,
+    select orders.id, orders.order_number, orders.created_at, orders.total, orders.status,
            coalesce(sum(order_items.quantity), 0)::int as bottle_count
     from orders
     left join order_items on order_items.order_id = orders.id
@@ -75,15 +84,22 @@ async function OrderList() {
         <li key={order.id} className="border-b border-line">
           <Link
             href={`/order/${order.id}`}
-            className="grid gap-2 py-4 hover:text-wine sm:grid-cols-4 sm:items-center"
+            className="grid gap-2 py-4 hover:text-wine sm:grid-cols-5 sm:items-center"
           >
             <span className="font-semibold">#{order.order_number}</span>
             <time dateTime={order.created_at.toISOString()}>
               {order.created_at.toLocaleDateString("sv-SE", { timeZone: "Europe/Stockholm" })}
             </time>
             <span>{order.bottle_count} {order.bottle_count === 1 ? "flaska" : "flaskor"}</span>
+            <span>{statusLabels[order.status]}</span>
             <span className="font-semibold sm:text-right">{order.total} kr</span>
           </Link>
+          {/* Outside the link, so a click sends the email and doesn't open the order */}
+          {order.status === "paid" && (
+            <div className="pb-4">
+              <ResendEmailButton orderId={order.id} />
+            </div>
+          )}
         </li>
       ))}
     </ul>
