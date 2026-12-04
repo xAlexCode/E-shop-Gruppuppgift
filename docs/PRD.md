@@ -301,7 +301,7 @@ A repeated event updates no row in step 2, so it gives no extra email, no double
 | `syncStock(productIds)` | P | O | Reads the stock from the database and updates only wines that are already in Algolia; throws on failure |
 | `syncAllProducts()` | P | P | Sends every wine to Algolia; safe to run again. Used by `npm run sync:search` and the admin route |
 | `sendOrderConfirmation(orderId, idempotencyKey)` | A | O, A | Reads the order and its rows from the database, sends the email, then sets `email_sent_at`; throws on failure. The webhook uses the key `order-confirmation/<orderId>`, "Skicka igen" a new key per try |
-| `setGuestOrderCookie(orderId)` and `visibleOrder(orderId, userId)` | A | O | Sets the guest cookie; `visibleOrder` lets the owner see an account order, and a guest order only when the cookie holds its id |
+| `setGuestOrderCookie(orderId)`, `getGuestOrderId()` and `visibleOrder(orderId, userId, guestOrderId)` | A | O | Sets and reads the guest cookie; `visibleOrder` lets the owner see an account order, and a guest order only when `guestOrderId` is its id. Call it as `visibleOrder(id, userId, await getGuestOrderId())`: it isn't async, because postgres.js runs an awaited piece of `sql` as its own query |
 | `createCheckout(order)` and `verifyWebhook(body, signature)` | O | O | The only code that talks to Stripe. `createCheckout` returns the session's id and url; `verifyWebhook` returns the event or throws |
 | `markOrderPaid(sessionId)` and `markOrderCancelled(sessionId)` | O | O | Change the order only from `pending`, in one transaction; return `{ changed, orderId, productIds }` |
 | `ResendEmailButton` and the status in `/konto/ordrar` | A | – | A adds them to O's order history page; that is agreed here |

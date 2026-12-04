@@ -98,9 +98,10 @@ describe("O3: Order confirmation", () => {
     }
   });
 
-  it("shows a guest order to anyone with the link, using saved prices", async () => {
+  it("shows a guest order in the browser that placed it, using saved prices", async () => {
     const { guest } = fixtures!;
-    for (const cookie of ["", otherCookie]) {
+    const guestCookie = `guest_order=${guest.id}`;
+    for (const cookie of [`${ageCookie}; ${guestCookie}`, `${otherCookie}; ${guestCookie}`]) {
       const response = await openOrder(guest.id, cookie);
       expect(response.status).toBe(200);
       const html = (await response.text()).replaceAll("<!-- -->", "");
