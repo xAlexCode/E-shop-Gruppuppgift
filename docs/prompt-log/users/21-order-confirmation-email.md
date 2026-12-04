@@ -15,7 +15,7 @@ Translated from Swedish.
    - Answer/result: The AI called `sendOrderConfirmation()` for the order from a temporary test file, which it deleted right after. `email_sent_at` went from empty to set. We saw the email in the inbox, under Emails in Resend, and the time in Supabase.
 5. "Wrote re_wrong instead of the key,run again"
    - Answer/result: The AI said to comment out the real key first, since Resend only shows it once. With `re_wrong` the function threw "Resend answered 401", and `email_sent_at` stayed at the time from the first run.
-7. "I changed the Resend key back, you can write it in the prompt log"
+6. "I changed the Resend key back, you can write it in the prompt log"
    - Answer/result: The real key is back in `.env`, and the AI added this step to the prompt log.
 
 ## What we built
