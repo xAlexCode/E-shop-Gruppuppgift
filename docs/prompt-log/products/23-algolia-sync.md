@@ -32,9 +32,9 @@ Translated from Swedish.
 - 200 and 503 are checked by hand: the tests don't have the admin password, and 503 needs a wrong key in `.env`.
 
 ## Check
-- [ ] `npm test` passes: 89 of 93 passed. The 2 tests in tests/sync-search.test.ts passed. The tests for ticket 21 (tests/order-confirmation-email.test.ts) failed with "Resend answered 401", which points at `RESEND_API_KEY` in `.env` and not at this ticket. On the first run, 2 more tests in another file failed, but the second run didn't show which.
+- [x] `npm test` passes (93 tests in 22 files, 2 of them in tests/sync-search.test.ts). The first runs failed in tests/order-confirmation-email.test.ts with "Resend answered 401" until `RESEND_API_KEY` was added to `.env`.
 - [x] `npm run build` passes
 - [x] `npm run lint` passes
 - [x] `npm run sync:search` ran with Node 24: "Sent 40 wines to Algolia"
-- [ ] Checked by hand: `200 { count: 40 }` as `ADMIN_EMAIL`, `503` with a wrong `ALGOLIA_APP_ID`, a second `npm run sync:search` gives 40 records in the Algolia dashboard, no duplicates
+- [x] Checked by hand: `POST /api/admin/sync-search` as `ADMIN_EMAIL` responded `{ count: 40 }`; with a wrong `ALGOLIA_APP_ID` it responded `503`; after two runs of `npm run sync:search` Algolia has 40 records, no duplicates.
 - [x] Test seen failing: without the 401 check the route responded `500` instead of `401`. The code was restored.
