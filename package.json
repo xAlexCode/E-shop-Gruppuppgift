@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "sync:search": "node --env-file=.env --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/sync-search.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

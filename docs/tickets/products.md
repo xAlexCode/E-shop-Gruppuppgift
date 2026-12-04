@@ -128,15 +128,15 @@ Every wine is in Algolia, and there is a safe way to send them again. Only the A
 
 ### Acceptance criteria
 
-- [ ] `npm run sync:search` sends every wine to Algolia, and the Algolia dashboard shows them with their stock
-- [ ] Running it a second time gives the same number of records, no duplicates
-- [ ] `POST /api/admin/sync-search` logged in as `ADMIN_EMAIL` responds `200` with the number of wines
-- [ ] When Algolia doesn't answer, the route responds `503`
-- [ ] Error case: without a login the route responds `401`, and logged in as the test customer `403`
+- [x] `npm run sync:search` sends every wine to Algolia, and the Algolia dashboard shows them with their stock
+- [x] Running it a second time gives the same number of records, no duplicates
+- [x] `POST /api/admin/sync-search` logged in as `ADMIN_EMAIL` responds `200` with the number of wines
+- [x] When Algolia doesn't answer, the route responds `503`
+- [x] Error case: without a login the route responds `401`, and logged in as the test customer `403`
 
 ### Done when
 
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 28: Sold out on cards and the product page
 
