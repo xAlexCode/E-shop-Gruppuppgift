@@ -9,13 +9,13 @@ Translated from Swedish.
    - Answer/result: The AI read the ticket, the ER and the touchpoints in the PRD and wrote a plan: a migration `db/stage-2.sql`, the same changes in `db/setup.sql`, the new keys in `.env.example`, the three packages, and an empty version of every touchpoint function, each in a file its owner will own. It found that six test files from Orders and Products insert `payment_method`, which would break when the column is dropped, and asked whether it could change them and whether the route could ignore `paymentMethod` until ticket 24.
 2. "Yes, go ahead, you may change the tests and the route"
    - Answer/result: The AI created the branch, installed `zod`, `stripe` and `algoliasearch`, and wrote the migration, the stubs, the changes in `POST /api/orders` and `/order/[uuid]`, the changes in the six test files, and `tests/stage-2-foundation.test.ts`. Lint and build passed. Before we ran the migration it ran the new test against the old database, and all six cases failed.
-6. "It says success, run the tests and the build"
+3. "It says success, run the tests and the build"
    - Answer/result: The AI started the dev server, ran `npm test` (19 files, 83 tests passed), stopped the server, ran `npm run build` and `npm run lint` (both passed), and started the server again for the hand check.
-7. "Great, can you remove the image addresses in setup.sql since we don't use them anymore?"
+4. "Great, can you remove the image addresses in setup.sql since we don't use them anymore?"
    - Answer/result: The AI changed nothing. The addresses are still used: the checkout shows them, `GET /api/products` returns them, the column is `not null` and twelve test files insert it. Removing them means dropping the column, which is outside ticket 19 and touches Orders' and Products' files. It suggested a separate ticket for Products.
-8. "I sent it to the person with Products and they'll take it"
+5. "I sent it to the person with Products and they'll take it"
    - Answer/result: Nothing was changed, and ticket 19 stays as it was.
-9. "Looks like stock is there now, so everything works?"
+6. "Looks like stock is there now, so everything works?"
    - Answer/result: The AI read the database: Dom Pérignon has 0 bottles, Tignanello 2 and the other 38 wines 24, and all 8 old orders are `paid`. It pointed out that the shop doesn't show "Slutsåld" yet; Products builds that in their stock ticket.
 
 ## What we built

@@ -109,14 +109,14 @@ The touchpoint `sendOrderConfirmation(orderId, idempotencyKey)`, which the webho
 
 ### Acceptance criteria
 
-- [ ] `sendOrderConfirmation()` for a paid test order sends an email with the wines, quantity, unit price, shipping and total to the order's email
-- [ ] The order's `email_sent_at` is set after the email was sent
-- [ ] The same idempotency key twice gives only one email
-- [ ] Error case: with a wrong `RESEND_API_KEY` the function throws, and `email_sent_at` is unchanged
+- [x] `sendOrderConfirmation()` for a paid test order sends an email with the wines, quantity, unit price, shipping and total to the order's email
+- [x] The order's `email_sent_at` is set after the email was sent
+- [x] The same idempotency key twice gives only one email
+- [x] Error case: with a wrong `RESEND_API_KEY` the function throws, and `email_sent_at` is unchanged
 
 ### Done when
 
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 22: Only the owner sees a guest order
 
