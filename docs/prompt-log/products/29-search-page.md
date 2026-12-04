@@ -37,5 +37,5 @@ The tests for `/sok` use the real Algolia and only search, so they never send an
 - [x] `npm test` passes (109 tests in 25 files, 7 of them in tests/search-page.test.ts)
 - [x] `npm run build` passes
 - [x] `npm run lint` passes
-- [ ] Checked by hand: search in the header and the hero, the grill card, Nästa and Föregående on `/sok?q=grill`, the price on a card compared with `/viner`, and "Sökningen fungerar inte just nu." with status `200` after changing `ALGOLIA_APP_ID` in `.env`
+- [x] Checked by hand: the search in the header and the hero leads to `/sok`, the grill card to `/sok?q=grill`; Nästa and Föregående work and "grill" stays in the search field on page 2; the prices match `/viner`; the filters on `/viner` work; with a wrong `ALGOLIA_APP_ID`, `/sok` shows "Sökningen fungerar inte just nu." with status `200`.
 - [x] Test seen failing: without the check for a page after the last one, the `page=99` test failed. The code was restored.
