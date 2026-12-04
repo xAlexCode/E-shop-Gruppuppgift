@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { z } from "zod";
 import sql from "@/lib/db";
@@ -85,6 +86,9 @@ async function SearchResults({ searchParams }: Pick<PageProps<"/sok">, "searchPa
   // Algolia only gives the ids. If it doesn't answer, the page still responds 200.
   let result: SearchResult;
   try {
+    // Algolia's client uses random values, so wait for a real request before
+    // searching, the same as Rating and Purchase on /viner/[slug].
+    await connection();
     result = await search(q, page);
   } catch (error) {
     console.error("The search on /sok failed:", error);
