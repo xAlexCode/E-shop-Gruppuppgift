@@ -97,7 +97,7 @@ export default function Home() {
           <Link
             key={collection.href}
             href={collection.href}
-            className={`relative flex min-h-56 overflow-hidden p-8 sm:p-10 ${collection.background}`}
+            className={`relative flex min-h-56 overflow-hidden rounded-md p-8 sm:p-10 ${collection.background}`}
           >
             <div className="relative z-10 max-w-[65%]">
               <p className="text-xs uppercase tracking-widest">{collection.eyebrow}</p>

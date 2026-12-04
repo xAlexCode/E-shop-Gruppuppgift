@@ -36,8 +36,8 @@
 }
 
 /* D3: the buttons and form fields are one family, styled like the search field
-   in the hero: white, a small shadow, no border, straight corners and the same
-   inner padding (12 px top and bottom, 16 px at the sides). Every control is at
+   in the hero: white, a small shadow, no border, the same corner radius as the
+   product cards (rounded-md, 6 px) and the same inner padding (12 px top and bottom, 16 px at the sides). Every control is at
    least 48 px high, so controls on the same row are exactly as high.
    Each component only uses one of these classes and adds its own width.
    :disabled only changes the cursor. The cart buttons are disabled until the
@@ -48,11 +48,10 @@
    and the form fields. A drop-down gets its own small arrow, 16 px from the
    right edge, the same space the text has on the left. */
 @utility field {
-  @apply bg-white text-sm text-ink shadow-sm;
+  @apply rounded-md bg-white text-sm text-ink shadow-sm;
   min-height: 3rem;
   padding: 0.75rem 1rem;
   border: 0;
-  border-radius: 0;
 
   &:focus-visible {
     outline: 2px solid var(--color-wine);
@@ -77,7 +76,7 @@
 
 /* The main action: wine red with light text */
 @utility btn-primary {
-  @apply bg-wine text-sm font-semibold text-cream;
+  @apply rounded-md bg-wine text-sm font-semibold text-cream;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -101,7 +100,7 @@
 
 /* A secondary action: white with the shadow, like a field */
 @utility btn-secondary {
-  @apply bg-white text-sm font-semibold text-ink shadow-sm;
+  @apply rounded-md bg-white text-sm font-semibold text-ink shadow-sm;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -126,7 +125,7 @@
 /* "Lägg i varukorg" for a sold-out wine: the same box as the buttons,
    but greyed out and without the shadow, so it clearly can't be used */
 @utility btn-sold-out {
-  @apply bg-line text-sm font-semibold text-muted;
+  @apply rounded-md bg-line text-sm font-semibold text-muted;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -138,9 +137,16 @@
 /* A search field with the input and the button inside one white box,
    like the hero. The input inside is transparent; the box gets the focus ring. */
 @utility search-box {
-  @apply flex items-center bg-white shadow-sm;
+  @apply flex items-center rounded-md bg-white shadow-sm;
   min-height: 3rem;
   padding: 0.375rem;
+
+  /* The button sits 6 px inside the box's 6 px corners, so a slightly smaller
+     radius makes the two corners follow each other. The selector is more
+     specific than btn-primary, so it wins whatever order the classes are in. */
+  & button {
+    border-radius: 0.25rem;
+  }
 
   &:focus-within {
     outline: 2px solid var(--color-wine);

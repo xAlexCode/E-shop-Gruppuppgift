@@ -187,7 +187,7 @@ async function Favorite({ productId }: { productId: number }) {
   const favoriteIds = await getFavoriteIds();
 
   return (
-    <div className="grid size-12 place-items-center bg-white shadow-sm">
+    <div className="grid size-12 place-items-center rounded-md bg-white shadow-sm">
       <FavoriteButton productId={productId} isFavorite={favoriteIds.includes(productId)} />
     </div>
   );

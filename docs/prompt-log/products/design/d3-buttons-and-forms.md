@@ -12,6 +12,10 @@ Translated from Swedish.
 
 3. "Include both: the 'Filter' button on mobile gets the same white style with a shadow and no border (keep the typeface and the plus sign), and the link 'Ny här? Skapa ett konto' gets btn-secondary. Add that file to the list for Users in the log. Run test, build and lint again and commit."
    - Answer/result: The mobile "Filter" toggle swapped `border border-line` for `bg-white shadow-sm`, and the link got `btn-secondary mt-4 w-full`. Checked both in screenshots, then ran the tests, the build and lint again.
+4. "Two more design changes in D3, on the same branch d3-buttons-and-forms, before it is merged. No new ticket: put both in D3's text, criteria and log. Show the plan first. 1. Rounded corners: search fields, buttons and filter fields should have the same corner radius as the product cards, instead of straight corners. Read which radius ProductCard uses (6 px) and put it in the shared classes in globals.css (field, btn-primary, btn-secondary, btn-sold-out and search-box). Check that the arrow button inside search-box also looks right. The same radius should go on the collection cards 'Stora röda. Små priser.' and 'Goda viner. Glödande kvällar.' on the home page. Change 'straight corners' in D3 to 'the same corner radius as the product cards (6 px)'. 2. The text on the product cards: the line with country · type · vintage and the producer line under the name should have the same typeface and size, and the wine's name should be smaller than now. Suggest a size in the plan so that the name is still the clearest on the card. Only ProductCard.tsx changes. Check that long names like 'Bourgogne Pinot Noir' and '10 Year Old Tawny' look good on desktop and 360 px. No functions change. Run test, build and lint as usual, update D3's log and commit without pushing."
+   - Answer/result: A plan: `rounded-md` (6 px) in the five shared classes, a 4 px radius for the button inside `search-box`, `rounded-md` on the collection cards, and on the card the name from `text-2xl` (24 px) to `text-xl` (20 px) and the producer from 16 px to `text-sm` (14 px), the same as the line above. It asked whether the heart box on the product page and the mobile "Filter" toggle, which don't use the shared classes, should get 6 px too.
+5. "Yes, go. The heart box and the 'Filter' button should also have 6 px."
+   - Answer/result: Built it, checked it in screenshots, and ran the tests, the build and lint.
 
 ## What we built
 - `app/globals.css` has five shared classes:
@@ -23,6 +27,8 @@ Translated from Swedish.
 - Every one has a 2 px wine-red focus ring for Tab. `:disabled` only gives a not-allowed cursor.
 - The mobile "Filter" toggle on `/viner` is white with the shadow and no border, with its typeface and plus sign kept. The link "Ny här? Skapa ett konto" on `/logga-in` is `btn-secondary`.
 - The header, the hero and `/sok` have the same search box. The filters, the sorting, the number of bottles and every form field are `field`. "Visa viner", the arrows, "Logga in", "Skapa konto", "Skicka omdöme", "Gå till betalning" and "Lägg i varukorg" on the product page are `btn-primary`. "Sortera" and "Lägg i varukorg" on the cards are `btn-secondary`. The heart on the product page sits in a white 48 px square.
+- Every shared class has the same 6 px corners as the product cards (`rounded-md`), and so do the collection cards on `/`, the heart box on the product page and the mobile "Filter" toggle. The button inside `search-box` has 4 px.
+- On the product cards, the name is `text-xl` (20 px) instead of `text-2xl` (24 px), and the producer is `text-sm text-muted` (14 px), the same as the country · type · vintage line above it.
 - Ticket D3 has the new direction and criteria, and the line about 28 is removed.
 
 ## Changes in others' files (to tell them)
@@ -39,6 +45,7 @@ Translated from Swedish.
 - **Everyone, `components/Header.tsx`:** the search form's `flex items-center border-b border-line py-2` became `search-box`, with the same order and width classes. The search icon got `ml-2.5 shrink-0`.
 
 ## Problems and how we solved them
+- The button inside `search-box` sits 6 px in from the box's 6 px corners. With the same 6 px it bulges a little against the box's corner; with 0 px it would look square in a round box. 4 px makes the two corners follow each other. It is set with `.search-box button`, which is more specific than `.btn-primary`, so it wins whatever order the classes come in. Compared in zoomed screenshots of the hero; the difference is small, and 4 px was kept.
 - Every "Lägg i varukorg" is disabled until the cart has been read from `localStorage`. With a grey `:disabled` look, every buy button would have flashed grey on every page load → `:disabled` only changes the cursor, and a sold-out wine gets its own class.
 - Two classes that both set the background can't be stacked safely, since the order of the utilities decides which wins → `AddToCartButton` swaps `btn-primary` or `btn-secondary` for `btn-sold-out`, instead of adding to it.
 - "Same height" is hard to see by eye → measured in headless Chrome (through the DevTools protocol, no new package):
@@ -46,9 +53,11 @@ Translated from Swedish.
   - the sort row on `/viner`: 48 px with the same bottom edge
   - the drop-down arrow: 16 px from the right edge, the same as the text's padding on the left
   - at 360 px, `/viner` and `/kassa` have no horizontal scroll
-- Twice, the first full test run after restarting the dev server had the same checkout test time out at 5 s, on the first call to Stripe while `/api/orders` compiled; it passed on the next run both times. The test is Orders' (ticket 24), so it is something to tell them.
+- Three times, the first full test run after restarting the dev server had a test time out (the checkout every time, once also the order confirmation) at 5 s, while the pages and `/api/orders` compiled; it passed on the next run every time. The test is Orders' (ticket 24), so it is something to tell them.
 
 ## Our own decisions
+- The name on the cards is 20 px: smaller than before, but still the largest text on the card (the price is 18 px and the other lines 14 px) and the only one in bold. "Bourgogne Pinot Noir" and "10 Year Old Tawny" fit on one line on desktop and at 360 px, and "Gewurztraminer Macération" wraps neatly to two lines.
+- The filter chips on `/viner` ("Frankrike ✕") still have straight corners, since they weren't in the list.
 - A fifth class, `search-box`, for the hero's composite search field, so the header, the hero and `/sok` share it.
 - The header gets no arrow: it has none today, and a new button would be a new control.
 - Not changed, since they weren't in the list:

@@ -77,12 +77,14 @@ Good to know: the text size follows the image's width (a container query, `cqw`)
 **Owner:** Products   **User stories:** –   **Blocked by:** nothing
 
 ### What to build
-All buttons, search fields, filters and form fields look like one family, with the same style as the search field in the hero on `/`: a white background, a small shadow (`shadow-sm`), no border, straight corners and the same inner padding. They only differ by role:
+All buttons, search fields, filters and form fields look like one family, with the same style as the search field in the hero on `/`: a white background, a small shadow (`shadow-sm`), no border, the same corner radius as the product cards (6 px) and the same inner padding. They only differ by role:
 - **Fields** (the search fields in the header, the hero and on `/sok`, the filters, the sorting, the number of bottles, and the form fields): white, with the shadow and dark text.
 - **Primary buttons** ("Lägg i varukorg" on the product page, "Visa viner", the arrow in the search fields, "Logga in", "Skapa konto", "Skicka omdöme", "Gå till betalning"): wine red with light text.
 - **Secondary buttons** ("Sortera", "Lägg i varukorg" on the cards, the heart on the product page): white, with the shadow and dark text.
 
-Controls on the same row are exactly as high (48 px) and line up at the bottom: the number of bottles, "Lägg i varukorg" and the heart on the product page, and the sorting and "Sortera" on `/viner`. The heart on the product page is a square. The drop-downs get `appearance-none` and their own small arrow, with as much space on its right as the text has on its left. Every control has clear states for hover, focus-visible and disabled.
+Controls on the same row are exactly as high (48 px) and line up at the bottom: the number of bottles, "Lägg i varukorg" and the heart on the product page, and the sorting and "Sortera" on `/viner`. The heart on the product page is a square. The drop-downs get `appearance-none` and their own small arrow, with as much space on its right as the text has on its left. Every control has clear states for hover, focus-visible and disabled. The collection cards "Stora röda. Små priser." and "Goda viner. Glödande kvällar." on `/` get the same 6 px corners.
+
+On the product cards, the line with country · type · vintage and the producer line under the name have the same typeface and size, and the wine's name is smaller than before but still the clearest text on the card.
 
 Done as shared classes in `globals.css` (`field`, `btn-primary`, `btn-secondary`), so each component only swaps its class list. No function, text, link, action or name changes. The logic from ticket 28 in `AddToCartButton` (the stock, the disabled state and the number of bottles up to the stock) stays exactly as it is. The heart on the product cards doesn't change.
 
@@ -92,10 +94,11 @@ Done as shared classes in `globals.css` (`field`, `btn-primary`, `btn-secondary`
 - `globals.css`, the search field in `Header.tsx`: Everyone (01)
 
 ### Acceptance criteria
-- [ ] The fields and buttons above are white with a small shadow (primary buttons wine red), with no border and straight corners
+- [ ] The fields and buttons above are white with a small shadow (primary buttons wine red), with no border and the same corner radius as the product cards (6 px), and so are the collection cards on `/`
 - [ ] Primary buttons are wine red with light text (at least 4.5:1)
 - [ ] The number of bottles, "Lägg i varukorg" and the heart on the product page are 48 px high and line up at the bottom, and so are the sorting and "Sortera" on `/viner`
 - [ ] Each drop-down has its own arrow, with as much space on its right as the text has on its left
+- [ ] On the product cards, the country · type · vintage line and the producer line have the same typeface and size, and the wine's name is smaller (20 px) but still the clearest text on the card; long names like "Bourgogne Pinot Noir" and "10 Year Old Tawny" look good on desktop and at 360 px
 - [ ] Hover changes the colour visibly; Tab shows a clear focus ring on every button, field and drop-down
 - [ ] A sold-out wine's "Lägg i varukorg" looks clearly disabled, with a not-allowed cursor; before the cart has loaded, the buttons look as usual and only show a not-allowed cursor; "Gå till betalning" looks disabled while the order is sent
 - [ ] Every button and form does the same thing as before: filtering, sorting, searching, buying, reviewing, ordering, logging in and creating an account
