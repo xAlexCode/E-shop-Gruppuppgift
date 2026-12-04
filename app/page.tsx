@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import sql from "@/lib/db";
@@ -122,41 +123,66 @@ export default function Home() {
   );
 }
 
-// The hero: a sand-coloured background, no photo.
+// The hero: a sand-coloured background with the still life next to the text.
 // The search field is a plain GET form, so "rioja" leads to /viner?q=rioja,
 // even without JavaScript.
+// From lg the text and the image are two columns, centred vertically. The text
+// column is a little wider (1.1fr), so "Fina ögonblick." stays on one line at 1024 px.
+// On mobile the image sits under the text in full width.
+// From lg the image is wider than its column and grows to the right, past the
+// content's edge. overflow-x-clip on the section cuts it off at the window's edge,
+// so there is never a horizontal scroll (unlike overflow-hidden, it doesn't
+// make the section a scroll container).
 function Hero() {
   return (
-    <section className="bg-sand">
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
-        <p className="text-xs uppercase tracking-widest text-muted">
-          Smakfullt utvalt. Personligt upptäckt.
-        </p>
-        <h1 className="mt-6 font-display tracking-[0.02em] text-5xl sm:text-7xl">
-          Gott vin.
-          <br />
-          Fina ögonblick.
-        </h1>
-        <p className="mt-6 max-w-sm text-muted">
-          Från vardagsmiddagen till det stora firandet. Upptäck viner att längta efter.
-        </p>
+    <section className="overflow-x-clip bg-sand">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1.1fr_1fr]">
+        <div>
+          <p className="text-xs uppercase tracking-widest text-muted">
+            Smakfullt utvalt. Personligt upptäckt.
+          </p>
+          <h1 className="mt-6 font-display tracking-[0.02em] text-5xl sm:text-7xl">
+            Gott vin.
+            <br />
+            Fina ögonblick.
+          </h1>
+          <p className="mt-6 max-w-sm text-muted">
+            Från vardagsmiddagen till det stora firandet. Upptäck viner att längta efter.
+          </p>
 
-        <form action="/viner" method="get" className="mt-8 flex max-w-md bg-white p-1.5 shadow-sm">
-          <input
-            type="search"
-            name="q"
-            placeholder="Hitta ditt nästa favoritvin"
-            aria-label="Hitta ditt nästa favoritvin"
-            className="w-full bg-transparent px-4 text-sm outline-none placeholder:text-muted"
-          />
-          <button type="submit" aria-label="Sök" className="bg-wine px-6 py-3 text-cream">
-            →
-          </button>
-        </form>
+          <form action="/viner" method="get" className="mt-8 flex max-w-md bg-white p-1.5 shadow-sm">
+            <input
+              type="search"
+              name="q"
+              placeholder="Hitta ditt nästa favoritvin"
+              aria-label="Hitta ditt nästa favoritvin"
+              className="w-full bg-transparent px-4 text-sm outline-none placeholder:text-muted"
+            />
+            <button type="submit" aria-label="Sök" className="bg-wine px-6 py-3 text-cream">
+              →
+            </button>
+          </form>
 
-        <Link href="/viner" className="mt-8 inline-block text-sm underline">
-          Utforska alla viner ↗
-        </Link>
+          <Link href="/viner" className="mt-8 inline-block text-sm underline">
+            Utforska alla viner ↗
+          </Link>
+        </div>
+
+        {/* Decorative, so alt="" and a screen reader skips it. The image has a
+            transparent background, so the paper and the sand tone show through.
+            preload replaces priority in Next.js 16: the image is above the fold.
+            sizes: from lg the image is 135% of its column, which is at most about
+            507px wide (1/2.1 of max-w-6xl minus padding and gap), so at most 685px.
+            Below lg it is the full width. */}
+        <Image
+          src="/hero-still-life.webp"
+          alt=""
+          width={1173}
+          height={693}
+          preload
+          sizes="(min-width: 1024px) 685px, 100vw"
+          className="h-auto w-full lg:w-[135%] lg:max-w-none"
+        />
       </div>
     </section>
   );

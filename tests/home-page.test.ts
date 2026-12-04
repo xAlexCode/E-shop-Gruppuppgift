@@ -107,6 +107,21 @@ describe("D6: warm paper background", () => {
   });
 });
 
+describe("D7: hero with an illustration", () => {
+  it("/ shows the still life next to the H1 and the search form", async () => {
+    const { response, html } = await getHomePage();
+
+    expect(response.status).toBe(200);
+    // next/image writes the src as /_next/image?url=%2Fhero-still-life.webp…,
+    // so the file name is still in the HTML
+    expect(html).toContain("hero-still-life.webp");
+    // The H1 and the search form are still there
+    expect(html).toMatch(/<h1[^>]*>Gott vin\./);
+    expect(html).toContain('action="/viner"');
+    expect(html).toContain('name="q"');
+  });
+});
+
 describe("Fix: the sign-in headings in Unica One", () => {
   it("/logga-in and /registrera have their H1 in the page-title class", async () => {
     const pages = [
