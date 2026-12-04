@@ -51,7 +51,7 @@ export default function Home() {
 
       {/* The selling points. The text about free shipping is removed. */}
       <ul className="flex flex-col items-center justify-center gap-3 border-b border-line px-4 py-5 text-sm sm:flex-row sm:gap-16">
-        <li>Handplockat av vinälskare</li>
+        <li>✓ Handplockat av vinälskare</li>
         <li>✓ Små producenter, stora smaker</li>
       </ul>
 
