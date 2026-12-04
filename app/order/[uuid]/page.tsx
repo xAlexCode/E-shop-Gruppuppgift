@@ -5,6 +5,7 @@ import { getUser } from "@/lib/auth";
 import sql from "@/lib/db";
 import { getGuestOrderId, visibleOrder } from "@/lib/guest-order";
 import { isOrderId } from "@/lib/orders";
+import ClearCartOnConfirmation from "./ClearCartOnConfirmation";
 
 export const metadata: Metadata = { title: "Orderbekräftelse" };
 export const instant = false;
@@ -19,6 +20,7 @@ type Order = {
   city: string;
   shipping: number;
   total: number;
+  status: "pending" | "paid" | "cancelled";
 };
 
 export default async function OrderConfirmation({ params }: PageProps<"/order/[uuid]">) {
@@ -28,7 +30,7 @@ export default async function OrderConfirmation({ params }: PageProps<"/order/[u
   const user = await getUser();
   const [order] = await sql<Order[]>`
     select order_number, user_id, created_at, name, street, postal_code, city,
-           shipping, total
+           shipping, total, status
     from orders
     where ${visibleOrder(uuid, user?.id ?? null, await getGuestOrderId())}
   `;
@@ -47,6 +49,26 @@ export default async function OrderConfirmation({ params }: PageProps<"/order/[u
     <section className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       <h1 className="mb-2 page-title">Orderbekräftelse</h1>
       <p className="mb-6">Order #{order.order_number} · <time>{date}</time></p>
+
+      {order.status !== "cancelled" && <ClearCartOnConfirmation />}
+      {order.status === "paid" && (
+        <div className="mb-6">
+          <p className="font-semibold">Tack för din beställning!</p>
+          <p>Betald</p>
+        </div>
+      )}
+      {order.status === "pending" && (
+        <div className="mb-6">
+          <p>Väntar på betalning. Ladda om sidan om en liten stund.</p>
+          <a href={`/order/${uuid}`} className="underline">Uppdatera</a>
+        </div>
+      )}
+      {order.status === "cancelled" && (
+        <div className="mb-6">
+          <p>Betalningen avbröts</p>
+          <Link href="/varukorg" className="underline">Till varukorgen</Link>
+        </div>
+      )}
 
       <section className="bg-sand p-6">
         <h2 className="font-display tracking-[0.02em] text-2xl">Din beställning</h2>
