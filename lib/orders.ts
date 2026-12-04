@@ -1,5 +1,5 @@
 import sql from "./db";
-import { visibleOrder } from "./guest-order";
+import { getGuestOrderId, visibleOrder } from "./guest-order";
 
 export function isOrderId(id: string): boolean {
   return /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id);
@@ -11,7 +11,7 @@ export async function canViewOrder(id: string, userId: string | null): Promise<b
   const [order] = await sql`
     select id
     from orders
-    where ${visibleOrder(id, userId)}
+    where ${visibleOrder(id, userId, await getGuestOrderId())}
   `;
   return Boolean(order);
 }

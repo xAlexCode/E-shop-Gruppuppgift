@@ -124,18 +124,17 @@ The touchpoint `sendOrderConfirmation(orderId, idempotencyKey)`, which the webho
 
 ### What to build
 
-The touchpoints `setGuestOrderCookie(orderId)` and the new rule in `visibleOrder()`. Today a guest order on `/order/[uuid]` is shown to anyone with the link; from now on it is shown only in the browser that placed it. When a guest orders, the server sets the cookie `guest_order` with the order's id: `httpOnly`, `Secure`, `SameSite=Lax` (so it comes along on the way back from Stripe), `Path=/`, for one hour. A new guest order overwrites it. An account order is still shown only to its logged-in owner. Orders calls `setGuestOrderCookie()` from `POST /api/orders` in 24. The test fetches the page for a guest test order with and without the cookie.
+The touchpoints `setGuestOrderCookie(orderId)`, `getGuestOrderId()` and the new rule in `visibleOrder(orderId, userId, guestOrderId)`. Today a guest order on `/order/[uuid]` is shown to anyone with the link; from now on it is shown only in the browser that placed it. When a guest orders, the server sets the cookie `guest_order` with the order's id: `httpOnly`, `Secure`, `SameSite=Lax` (so it comes along on the way back from Stripe), `Path=/`, for one hour. A new guest order overwrites it. An account order is still shown only to its logged-in owner. Orders calls `setGuestOrderCookie()` from `POST /api/orders` in 24, so the cookie's settings are checked there. `visibleOrder()` gets the cookie's value as a third parameter from `getGuestOrderId()`, since it can't be async (postgres.js runs an awaited piece of `sql` as its own query); Orders' two calls change to match. The test fetches the page for a guest test order with and without the cookie.
 
 ### Acceptance criteria
 
-- [ ] `/order/[uuid]` for a guest order responds `200` with the cookie `guest_order` holding its id
-- [ ] The cookie is `httpOnly` and `SameSite=Lax`, and lasts one hour
-- [ ] An account order is still shown to the logged-in owner
-- [ ] Error case: a guest order without the cookie, or with another order's id in it, responds `404`
+- [x] `/order/[uuid]` for a guest order responds `200` with the cookie `guest_order` holding its id
+- [x] An account order is still shown to the logged-in owner
+- [x] Error case: a guest order without the cookie, or with another order's id in it, responds `404`
 
 ### Done when
 
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 30: Order status and "Skicka igen"
 

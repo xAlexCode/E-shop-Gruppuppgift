@@ -135,7 +135,7 @@ A visitor pays for the cart by card at Stripe's hosted checkout. `/kassa` loses 
 - [ ] "Gå till betalning" opens Stripe with the wines, quantities, prices and shipping; paying with 4242 4242 4242 4242 leads to `/order/[uuid]`
 - [ ] Cancelling at Stripe leads to `/varukorg`, and the cart is unchanged
 - [ ] A logged-in customer's order is linked to the account and gets the account's name and email
-- [ ] A guest's response sets the cookie `guest_order`
+- [ ] A guest's response sets the cookie `guest_order` with the order's id: `httpOnly`, `SameSite=Lax`, and it lasts one hour (moved here from 22, which has no route that sets it)
 - [ ] `POST /api/orders` with more bottles than in stock responds `409`, and the form shows "Det finns bara {stock} kvar av {name}."
 - [ ] Without the 20-year checkbox ticked it responds `400`, and the form shows the error
 - [ ] Error case: with a wrong `STRIPE_SECRET_KEY`, `POST /api/orders` responds `503`, no order is saved, and the form shows "Betalningen är inte tillgänglig just nu. Försök igen om en stund."
@@ -150,7 +150,7 @@ A visitor pays for the cart by card at Stripe's hosted checkout. `/kassa` loses 
 
 ### What to build
 
-The confirmation page `/order/[uuid]` shows the order's status and never changes it. A paid order shows "Tack för din beställning!" and "Betald". A `pending` order shows "Väntar på betalning. Ladda om sidan om en liten stund." and the link "Uppdatera" to the same page, because Stripe's message can arrive a moment after the customer. A `cancelled` order shows "Betalningen avbröts" and a link to `/varukorg`. The order details stay as before. A small client component empties the cart when the page shows a `pending` or `paid` order, so the cart is kept after a cancelled payment. Who may see the order comes from `visibleOrder()` (22). The tests create orders with each status directly in the database.
+The confirmation page `/order/[uuid]` shows the order's status and never changes it. A paid order shows "Tack för din beställning!" and "Betald". A `pending` order shows "Väntar på betalning. Ladda om sidan om en liten stund." and the link "Uppdatera" to the same page, because Stripe's message can arrive a moment after the customer. A `cancelled` order shows "Betalningen avbröts" and a link to `/varukorg`. The order details stay as before. A small client component empties the cart when the page shows a `pending` or `paid` order, so the cart is kept after a cancelled payment. Who may see the order comes from `visibleOrder(id, userId, await getGuestOrderId())` (22). The tests create orders with each status directly in the database.
 
 ### Acceptance criteria
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getUser } from "@/lib/auth";
 import sql from "@/lib/db";
-import { visibleOrder } from "@/lib/guest-order";
+import { getGuestOrderId, visibleOrder } from "@/lib/guest-order";
 import { isOrderId } from "@/lib/orders";
 
 export const metadata: Metadata = { title: "Orderbekräftelse" };
@@ -30,7 +30,7 @@ export default async function OrderConfirmation({ params }: PageProps<"/order/[u
     select order_number, user_id, created_at, name, street, postal_code, city,
            shipping, total
     from orders
-    where ${visibleOrder(uuid, user?.id ?? null)}
+    where ${visibleOrder(uuid, user?.id ?? null, await getGuestOrderId())}
   `;
   if (!order) notFound();
 
