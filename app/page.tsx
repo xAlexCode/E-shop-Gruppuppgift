@@ -18,7 +18,8 @@ const GLASS_COLORS: Record<string, string> = {
   alkoholfritt: "#b7c7a5",
 };
 
-// The two collection cards. The links use the filters on /viner (ticket 06).
+// The two collection cards. The first uses the filters on /viner (ticket 06),
+// the second the search on /sok (ticket 29).
 // bottle: which of our bottle illustrations the card shows. The grill card has the
 // rosé bottle: most grill wines are red, but De Casta Rosado goes with "grillat"
 // too, and the two cards look different.
@@ -35,7 +36,7 @@ const COLLECTIONS = [
     eyebrow: "Smakfulla möten",
     title: "Goda viner. Glödande kvällar.",
     text: "Hitta vinet till grillmiddagen",
-    href: "/viner?q=grill",
+    href: "/sok?q=grill",
     bottle: "rose",
     background: "bg-[#e1e5dc]",
   },
@@ -124,7 +125,7 @@ export default function Home() {
 }
 
 // The hero: a sand-coloured background with the still life next to the text.
-// The search field is a plain GET form, so "rioja" leads to /viner?q=rioja,
+// The search field is a plain GET form, so "rioja" leads to /sok?q=rioja,
 // even without JavaScript.
 // From lg the text and the image are two columns, centred vertically. The text
 // column is a little wider (1.1fr), so "Fina ögonblick." stays on one line at 1024 px.
@@ -150,7 +151,7 @@ function Hero() {
             Från vardagsmiddagen till det stora firandet. Upptäck viner att längta efter.
           </p>
 
-          <form action="/viner" method="get" className="mt-8 flex max-w-md bg-white p-1.5 shadow-sm">
+          <form action="/sok" method="get" className="mt-8 flex max-w-md bg-white p-1.5 shadow-sm">
             <input
               type="search"
               name="q"

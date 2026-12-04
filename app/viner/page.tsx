@@ -45,7 +45,6 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
 
   // The price range's limits, e.g. 150 and 250 for ?pris=150-250
   const priceRange = PRICE_RANGES.find((range) => range.value === filters.pris);
-  const search = `%${filters.q}%`;
 
   // Each filter adds one condition, or nothing (sql``) when it isn't set.
   // The values always go in as ${…}, so they can't change the query.
@@ -60,12 +59,6 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
       ${filters.druva ? sql`and lower(p.grape) = ${filters.druva}` : sql``}
       ${priceRange ? sql`and p.price >= ${priceRange.min}` : sql``}
       ${priceRange?.max ? sql`and p.price < ${priceRange.max}` : sql``}
-      ${
-        filters.q
-          ? sql`and (p.name ilike ${search} or pr.name ilike ${search}
-                     or p.grape ilike ${search} or p.food_pairing ilike ${search})`
-          : sql``
-      }
     ${
       filters.sort === "pris-asc"
         ? sql`order by p.price, p.name`
@@ -159,7 +152,7 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
 // The sort order is its own small GET form, so it can be changed even when the
 // filter panel is folded up on mobile. The hidden fields keep the filters.
 function SortForm({ filters }: { filters: Filters }) {
-  const keep = ["typ", "land", "druva", "pris", "q"] as const;
+  const keep = ["typ", "land", "druva", "pris"] as const;
 
   return (
     <form action="/viner" method="get" className="mt-4 flex gap-3">
@@ -206,9 +199,5 @@ function activeChips(filters: Filters, countries: string[], grapes: string[]) {
     const label = PRICE_RANGES.find((range) => range.value === filters.pris)?.label ?? filters.pris;
     chips.push({ key: "pris", label });
   }
-  if (filters.q) {
-    chips.push({ key: "q", label: `Sök: ${filters.q}` });
-  }
-
   return chips;
 }
