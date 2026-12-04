@@ -41,7 +41,7 @@ async function FavoriteList() {
 
   // The customer's favorite wines with their producer's name, the latest saved first
   const wines = await sql<ProductCardWine[]>`
-    select p.id, p.slug, p.name, p.type, p.country, p.vintage, p.price, p.image_url,
+    select p.id, p.slug, p.name, p.type, p.country, p.vintage, p.price, p.stock, p.image_url,
            pr.name as producer
     from favorites f
     join products p on p.id = f.product_id

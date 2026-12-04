@@ -26,10 +26,10 @@ describe("O1: the cart", () => {
       `;
       const wines = await transaction<typeof products>`
         insert into products
-          (slug, name, type, producer_id, country, price, vintage, volume_ml, description, image_url)
+          (slug, name, type, producer_id, country, price, vintage, volume_ml, description, image_url, stock)
         values
-          (${name + "-red"}, ${name + "-red"}, 'rott', ${producer.id}, 'Sverige', 149, 2022, 750, ${name}, '/globe.svg'),
-          (${name + "-white"}, ${name + "-white"}, 'vitt', ${producer.id}, 'Sverige', 129, null, 750, ${name}, '/globe.svg')
+          (${name + "-red"}, ${name + "-red"}, 'rott', ${producer.id}, 'Sverige', 149, 2022, 750, ${name}, '/globe.svg', 24),
+          (${name + "-white"}, ${name + "-white"}, 'vitt', ${producer.id}, 'Sverige', 129, null, 750, ${name}, '/globe.svg', 24)
         returning id, name, slug, price, vintage, image_url, type
       `;
       return { producerId: producer.id, wines };
