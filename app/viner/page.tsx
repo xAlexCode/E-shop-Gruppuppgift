@@ -49,7 +49,7 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
   // Each filter adds one condition, or nothing (sql``) when it isn't set.
   // The values always go in as ${…}, so they can't change the query.
   const wines = await sql<ProductCardWine[]>`
-    select p.id, p.slug, p.name, p.type, p.country, p.vintage, p.price, p.image_url,
+    select p.id, p.slug, p.name, p.type, p.country, p.vintage, p.price, p.stock, p.image_url,
            pr.name as producer
     from products p
     join producers pr on pr.id = p.producer_id

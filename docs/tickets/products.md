@@ -144,18 +144,18 @@ Every wine is in Algolia, and there is a safe way to send them again. Only the A
 
 ### What to build
 
-A visitor sees right away when a wine is sold out, and can't put it in the cart. A wine with stock 0 shows "Slutsåld" on its card (on `/`, `/viner` and `/favoriter`) and on `/viner/[slug]`, and its "Lägg i varukorg" is disabled. On the product page the quantity field allows at most the stock, and at most 12. `AddToCartButton` is Orders' (11): Products adds the `stock` prop and the disabled state, as agreed in the touchpoints. Design ticket D3 changes the same button: merge D3 first and rebase before starting.
+A visitor sees right away when a wine is sold out, and can't put it in the cart. A wine with stock 0 shows "Slutsåld" on its card (on `/`, `/viner` and `/favoriter`) and on `/viner/[slug]`, and its "Lägg i varukorg" is disabled. On the product page the quantity field allows at most the stock, and at most 12. `AddToCartButton` is Orders' (11): Products adds the `stock` prop and the disabled state, as agreed in the touchpoints. D3 is optional and paused: 28 is built first, and D3 adapts to it.
 
 ### Acceptance criteria
 
-- [ ] The wine with stock 0 shows "Slutsåld" on its card on `/viner` and on `/viner/[slug]`, and "Lägg i varukorg" is disabled
-- [ ] A wine with stock shows "Lägg i varukorg" as before
-- [ ] The quantity field on the product page of the wine with stock 2 goes no higher than 2
-- [ ] Error case: clicking the disabled button on a sold-out wine doesn't change the cart
+- [x] The wine with stock 0 shows "Slutsåld" on its card on `/viner` and on `/viner/[slug]`, and "Lägg i varukorg" is disabled
+- [x] A wine with stock shows "Lägg i varukorg" as before
+- [x] The quantity field on the product page of the wine with stock 2 goes no higher than 2
+- [x] Error case: clicking the disabled button on a sold-out wine doesn't change the cart
 
 ### Done when
 
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 29: Search page with pages
 

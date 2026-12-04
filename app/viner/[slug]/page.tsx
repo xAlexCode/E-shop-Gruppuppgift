@@ -130,7 +130,10 @@ export default async function WinePage({ params }: PageProps<"/viner/[slug]">) {
           <p className="mt-8 text-4xl">{`${wine.price} kr`}</p>
 
           <div className="mt-4 flex flex-wrap items-end gap-4">
-            <ProductPurchase wine={{ id: wine.id }} />
+            {/* The stock changes when someone buys, so it is read on every request */}
+            <Suspense fallback={null}>
+              <Purchase productId={wine.id} />
+            </Suspense>
             {/* The heart depends on who is logged in, so it is read on every request */}
             <Suspense fallback={null}>
               <Favorite productId={wine.id} />
@@ -156,6 +159,26 @@ export default async function WinePage({ params }: PageProps<"/viner/[slug]">) {
         </Suspense>
       </div>
     </section>
+  );
+}
+
+// "Slutsåld" and the quantity and cart button, with the stock read on every
+// request. getWine() is cached, so the stock is not read there.
+async function Purchase({ productId }: { productId: number }) {
+  // Wait for a real request, so the stock is never saved from an earlier visit
+  await connection();
+
+  const rows = await sql<{ stock: number }[]>`
+    select stock from products where id = ${productId}
+  `;
+  // A wine removed while the page was loading can't be bought either
+  const stock = rows[0]?.stock ?? 0;
+
+  return (
+    <>
+      {stock === 0 && <p className="w-full text-lg text-wine">Slutsåld</p>}
+      <ProductPurchase wine={{ id: productId }} stock={stock} />
+    </>
   );
 }
 

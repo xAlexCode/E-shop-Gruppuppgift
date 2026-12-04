@@ -24,6 +24,7 @@ export default function FavoriteRow({ wine }: { wine: ProductCardWine }) {
         <p className="mt-1">
           {wine.vintage ?? "Utan årgång"} · {wine.price} kr
         </p>
+        {wine.stock === 0 && <p className="mt-1 text-wine">Slutsåld</p>}
       </div>
 
       {/* Every wine on /favoriter is a favorite, so the heart is filled in */}

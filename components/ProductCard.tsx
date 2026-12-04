@@ -15,6 +15,7 @@ export type ProductCardWine = {
   country: string;
   vintage: number | null;
   price: number;
+  stock: number;
   image_url: string;
   producer: string;
 };
@@ -56,6 +57,12 @@ export default function ProductCard({
             sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           />
         </Link>
+        {/* A sold-out wine gets a label in the corner opposite the heart */}
+        {wine.stock === 0 && (
+          <p className="absolute top-2 left-2 bg-ink px-2 py-1 text-xs uppercase tracking-widest text-cream">
+            Slutsåld
+          </p>
+        )}
         <div className="absolute top-2 right-2">
           <FavoriteButton productId={wine.id} isFavorite={isFavorite} />
         </div>
@@ -71,7 +78,7 @@ export default function ProductCard({
 
       <div className="mx-4 mt-auto flex items-center justify-between gap-4 pt-4">
         <p className="text-lg">{wine.price} kr</p>
-        <AddToCartButton wine={{ id: wine.id }} />
+        <AddToCartButton wine={{ id: wine.id }} stock={wine.stock} />
       </div>
     </article>
   );

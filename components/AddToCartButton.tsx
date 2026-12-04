@@ -9,10 +9,12 @@ export default function AddToCartButton({
   wine,
   quantity = 1,
   onProductPage = false,
+  stock,
 }: {
   wine: Wine;
   quantity?: number;
   onProductPage?: boolean;
+  stock: number;
 }) {
   const { items, add } = useCart();
   const style = onProductPage ? "flex-1 bg-wine text-cream" : "border border-line";
@@ -20,16 +22,16 @@ export default function AddToCartButton({
   return (
     <button
       type="button"
-      disabled={items === null}
+      disabled={items === null || stock === 0}
       onClick={() => add(wine.id, quantity)}
-      className={`cursor-pointer px-3 py-2 text-sm disabled:cursor-not-allowed ${style}`}
+      className={`cursor-pointer px-3 py-2 text-sm disabled:cursor-not-allowed ${style} ${stock === 0 ? "opacity-50" : ""}`}
     >
       Lägg i varukorg
     </button>
   );
 }
 
-export function ProductPurchase({ wine }: { wine: Wine }) {
+export function ProductPurchase({ wine, stock }: { wine: Wine; stock: number }) {
   const [quantity, setQuantity] = useState(1);
 
   return (
@@ -39,14 +41,15 @@ export function ProductPurchase({ wine }: { wine: Wine }) {
         <select
           value={quantity}
           onChange={(event) => setQuantity(Number(event.target.value))}
+          disabled={stock === 0}
           className="border border-line bg-cream px-3 py-2"
         >
-          {Array.from({ length: 12 }, (_, index) => index + 1).map((count) => (
+          {Array.from({ length: Math.max(1, Math.min(stock, 12)) }, (_, index) => index + 1).map((count) => (
             <option key={count} value={count}>{count}</option>
           ))}
         </select>
       </label>
-      <AddToCartButton wine={wine} quantity={quantity} onProductPage />
+      <AddToCartButton wine={wine} quantity={quantity} onProductPage stock={stock} />
     </div>
   );
 }

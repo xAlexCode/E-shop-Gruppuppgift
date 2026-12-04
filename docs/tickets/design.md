@@ -100,6 +100,8 @@ No new test: this is a style-only change, and a test of class names would prove 
 
 Not built.
 
+D3 is optional and paused: 28 is built first, and D3 adapts to it.
+
 ## D4: A home page that feels less like a catalogue (optional)
 **Owner:** Products   **User stories:** P4   **Blocked by:** D2
 

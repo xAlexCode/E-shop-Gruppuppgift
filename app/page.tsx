@@ -192,7 +192,7 @@ function Hero() {
 // The four most recently added wines as cards
 async function NewestWines() {
   const wines = await sql<ProductCardWine[]>`
-    select p.id, p.slug, p.name, p.type, p.country, p.vintage, p.price, p.image_url,
+    select p.id, p.slug, p.name, p.type, p.country, p.vintage, p.price, p.stock, p.image_url,
            pr.name as producer
     from products p
     join producers pr on pr.id = p.producer_id

@@ -115,9 +115,9 @@ async function SearchResults({ searchParams }: Pick<PageProps<"/sok">, "searchPa
     );
   }
 
-  // The price and the rest come from the database, never from Algolia
+  // The price, the stock and the rest come from the database, never from Algolia
   const rows = await sql<ProductCardWine[]>`
-    select p.id, p.slug, p.name, p.type, p.country, p.vintage, p.price, p.image_url,
+    select p.id, p.slug, p.name, p.type, p.country, p.vintage, p.price, p.stock, p.image_url,
            pr.name as producer
     from products p
     join producers pr on pr.id = p.producer_id
