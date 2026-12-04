@@ -15,11 +15,16 @@ Translated from Swedish.
    - Answer/result: Checked the new `hero-still-life.webp` (1173×693, transparent) and changed `width`/`height` to `1173`/`693`. Then `npm test` failed in 7 files with `column "payment_method" of relation "orders" does not exist`: the group's stage 2 migration (ticket 19, PR #44) had dropped the column in Supabase, and this branch was based on the older `main`. Claude proposed committing, rebasing onto `origin/main` and running `npm install`.
 5. "Yes, do that: commit the image change, run git rebase origin/main and npm install, and then run test, build and lint again. Rebase is better than merge here since the branch isn't pushed, so the history stays straight. Delete public/final-preview.png and public/Gemini_Generated_Image_….jpeg and don't commit them. Restart the dev server with rm -rf .next && npm run dev after the build. Push when everything passes."
    - Answer/result: Deleted the two images, committed, rebased onto `origin/main` with no conflicts, ran `npm install`, restarted the dev server with a clean `.next`, ran the tests (84 passed), the build and lint, and pushed.
+6. "Adjustment of D7: the still life in the hero is too small. On desktop (from lg) the image should be larger and preferably go past the right edge of the content, towards the window's edge, so that it "flows out of the picture". If it reaches the window's edge it should be cut off there. Leave the text column unchanged, only change the image. Make the image wider than its column, for example lg:w-[135%] lg:max-w-none, and let it grow to the right. Test what looks best. Put overflow-x-clip (not overflow-hidden) on the hero section, so there is never a horizontal scroll. Update sizes to match the new width. Mobile should stay as it is. Check in the browser at 1280, 1440 and 1920 px width that the image doesn't overlap the text or the search field, that you can't scroll sideways, and that the H1 doesn't wrap differently. Show what you changed and run test, build and lint as usual."
+   - Answer/result: Tried 135 % and 150 % and measured both in Chrome at 1024, 1280, 1440 and 1920 px. Chose 135 %, added `overflow-x-clip` on the section and changed `sizes` to `685px` from `lg`. Updated ticket D7.
+7. "I've checked by hand at 1280, 1440, 1920 and 360 px and everything looks good. Write it in "Checked by hand" in the D7 log and tick it. Also tick all the criteria and "Done when" for D7 in docs/tickets/design.md. Then commit and push to d7-hero-illustration."
+   - Answer/result: Ticked the check by hand, the criteria and "Done when", committed and pushed.
 
 ## What we built
 - The hero on `/` shows the still life `hero-still-life.webp` next to the text. From `lg` they are two columns (`lg:grid-cols-[1.1fr_1fr]`), centred vertically; below `lg` the image sits under the text in full width.
 - The label, the H1, the text, the search form and "Utforska alla viner" are unchanged, as are the colours, typefaces and the sand tone.
-- The image uses `next/image` with `preload`, `sizes="(min-width: 1024px) 507px, 100vw"` and `alt=""`.
+- The image uses `next/image` with `preload`, `sizes` and `alt=""`.
+- From `lg` the image is 135 % of its column (`lg:w-[135%] lg:max-w-none`) and grows to the right, past the content's edge. The section has `overflow-x-clip`, so the image is cut off at the window's edge and there is no horizontal scroll. Mobile is unchanged.
 - The image was replaced with a new Gemini version (1173×693) where the whole motif fits, so nothing needs to fade out: the whole table, the cloth and the vase are in the picture, instead of being cut off and faded out at the edges as in the first version (1196×768).
 
 ## Problems and how we solved them
@@ -31,9 +36,13 @@ Translated from Swedish.
 - The dev server kept showing the old image after the swap, because Next.js caches optimised images in `.next/cache/images` under the same URL. → Restarting with `rm -rf .next && npm run dev` shows the new one. In a browser, a hard reload (Cmd+Shift+R) may also be needed.
 
 ## Our own decisions
+- 135 % instead of 150 %: both were measured in Chrome at 1280, 1440 and 1920 px. At 150 % the vase and the olive branch were half outside the window at 1280 px, and the hero got 45 px taller. At 135 % the image is cut off just past the table's end at 1280 px, reaches the window's edge at 1440 px (1442 of 1440 px) and ends at 1682 px at 1920 px, where it doesn't reach the window's edge.
+- Measured at 135 %: the image starts 40 px (the gap) right of the text column, so it never overlaps the text or the search field; `scrollWidth` equals the page's width at every width (no horizontal scroll); the H1 is on 2 lines at 1024, 1280, 1440 and 1920 px, as before.
+- `overflow-x-clip`, not `overflow-hidden`: `overflow-hidden` would make the section a scroll container and could also cut the image vertically; `clip` only cuts sideways.
+- `sizes="(min-width: 1024px) 685px, 100vw"`: the column is at most about 507 px wide, × 1.35 ≈ 685 px.
 - `preload` instead of `priority`: `priority` is deprecated in Next.js 16 (`node_modules/next/dist/docs`, the `priority` section), and `preload` is its replacement. The image is above the fold, so it is preloaded with a `<link rel="preload">` in `<head>`.
-- `sizes`: from `lg` the image column is at most about 507 px wide (`max-w-6xl` 1152 px − 48 px padding − 40 px gap = 1064 px, × 1/2.1). Below `lg` the image is the full width, so `100vw`.
-- `width` and `height` are the file's real size, so the browser keeps space for the image and nothing jumps when it loads. First `1196`×`768` (the prompt's first part said 1376×768, but that was the original `stilleben.jpeg`; Lottie confirmed 1196×768), then `1173`×`693` for the new version. `sizes` didn't change, because the column is as wide as before.
+- `sizes` at first: from `lg` the image column is at most about 507 px wide (`max-w-6xl` 1152 px − 48 px padding − 40 px gap = 1064 px, × 1/2.1). Below `lg` the image is the full width, so `100vw`. Later changed to 685 px for the 135 % width (prompt 6).
+- `width` and `height` are the file's real size, so the browser keeps space for the image and nothing jumps when it loads. First `1196`×`768` (the prompt's first part said 1376×768, but that was the original `stilleben.jpeg`; Lottie confirmed 1196×768), then `1173`×`693` for the new version. `sizes` didn't change then, because the column was as wide as before.
 - The new version's transparent area has a faint haze in places (alpha at most 10 of 255, about 4 %, along the right edge). It doesn't show against the paper, so no box or edge is visible.
 - The new version's source files, `public/final-preview.png` and `public/Gemini_Generated_Image_….jpeg`, are not committed.
 - All edge pixels of the image were checked to be fully transparent (alpha 0), so there is no box or edge around it, and the paper and sand tone show through.
@@ -45,5 +54,5 @@ Translated from Swedish.
 - [x] `npm test` passes (84 tests in 19 files, after the rebase onto stage 2's `main`)
 - [x] `npm run build` passes, with no warnings
 - [x] `npm run lint` passes
-- [ ] Checked by hand in the browser: open `/` at 1024 px+ and at 360 px (DevTools), as in ticket D7's criteria. Claude checked the layout with headless Chrome screenshots at 1024, 1280 and 360 px.
+- [x] Checked by hand in the browser: Lottie opened `/` at 1280, 1440, 1920 and 360 px and everything looks right: the image is larger and grows to the right, is cut off at the window's edge at 1280 and 1440 px, doesn't overlap the text or the search field, the H1 wraps as before, there is no horizontal scroll, and mobile is as before. Claude also measured the layout in headless Chrome at 1024, 1280, 1440, 1920 and 360 px.
 - [x] Test seen failing once: the D7 test was run before the image was added to the hero and failed, because the HTML didn't contain `hero-still-life.webp`. After the change it passed.

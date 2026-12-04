@@ -129,9 +129,13 @@ export default function Home() {
 // From lg the text and the image are two columns, centred vertically. The text
 // column is a little wider (1.1fr), so "Fina ögonblick." stays on one line at 1024 px.
 // On mobile the image sits under the text in full width.
+// From lg the image is wider than its column and grows to the right, past the
+// content's edge. overflow-x-clip on the section cuts it off at the window's edge,
+// so there is never a horizontal scroll (unlike overflow-hidden, it doesn't
+// make the section a scroll container).
 function Hero() {
   return (
-    <section className="bg-sand">
+    <section className="overflow-x-clip bg-sand">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <p className="text-xs uppercase tracking-widest text-muted">
@@ -167,16 +171,17 @@ function Hero() {
         {/* Decorative, so alt="" and a screen reader skips it. The image has a
             transparent background, so the paper and the sand tone show through.
             preload replaces priority in Next.js 16: the image is above the fold.
-            sizes: from lg the image column is at most about 507px wide (1/2.1 of
-            max-w-6xl minus padding and gap), below lg it is the full width. */}
+            sizes: from lg the image is 135% of its column, which is at most about
+            507px wide (1/2.1 of max-w-6xl minus padding and gap), so at most 685px.
+            Below lg it is the full width. */}
         <Image
           src="/hero-still-life.webp"
           alt=""
           width={1173}
           height={693}
           preload
-          sizes="(min-width: 1024px) 507px, 100vw"
-          className="h-auto w-full"
+          sizes="(min-width: 1024px) 685px, 100vw"
+          className="h-auto w-full lg:w-[135%] lg:max-w-none"
         />
       </div>
     </section>
