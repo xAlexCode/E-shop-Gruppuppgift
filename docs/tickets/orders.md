@@ -196,10 +196,10 @@ Stripe tells the shop when a payment is done or has expired, and the shop update
 
 ### Acceptance criteria
 
-- [ ] `hasPurchased()` returns `true` for a customer with a `paid` order that contains the wine
-- [ ] A guest order with the same email still doesn't count
-- [ ] Error case: `hasPurchased()` returns `false` for a `pending` or `cancelled` order with the wine
+- [x] `hasPurchased()` returns `true` for a customer with a `paid` order that contains the wine
+- [x] A guest order with the same email still doesn't count
+- [x] Error case: `hasPurchased()` returns `false` for a `pending` or `cancelled` order with the wine
 
 ### Done when
 
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
