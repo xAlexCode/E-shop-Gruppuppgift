@@ -42,7 +42,6 @@ export async function createCheckout(order: CheckoutOrder): Promise<{ id: string
 }
 
 // Touchpoint: returns Stripe's event, or throws when the signature is wrong.
-// eslint-disable-next-line @typescript-eslint/no-unused-vars -- implemented in ticket 26
 export function verifyWebhook(body: string, signature: string): Stripe.Event {
-  throw new Error("Not built yet");
+  return Stripe.webhooks.constructEvent(body, signature, process.env.STRIPE_WEBHOOK_SECRET!);
 }
