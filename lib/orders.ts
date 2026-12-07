@@ -23,6 +23,7 @@ export async function hasPurchased(userId: string, productId: number): Promise<b
       from orders
       join order_items on order_items.order_id = orders.id
       where orders.user_id = ${userId}
+        and orders.status = 'paid'
         and order_items.product_id = ${productId}
     ) as purchased
   `;

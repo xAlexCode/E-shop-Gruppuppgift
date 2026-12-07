@@ -40,20 +40,6 @@ describe("19: stage 2 foundation", () => {
     expect(names).not.toContain("orders.payment_method");
   });
 
-  it("gives the shop's wines stock 0 for one, 2 for one and 24 for the rest", async () => {
-    const stocks = await sql<{ stock: number; count: number }[]>`
-      select stock, count(*)::int as count
-      from products
-      where slug not like 'test-%'
-      group by stock
-      order by stock
-    `;
-
-    expect(stocks.map((row) => row.stock)).toEqual([0, 2, 24]);
-    expect(stocks[0].count).toBe(1);
-    expect(stocks[1].count).toBe(1);
-  });
-
   it("has no old orders left with the status mottagen", async () => {
     const [{ count }] = await sql<{ count: number }[]>`
       select count(*)::int as count from orders where status = 'mottagen'

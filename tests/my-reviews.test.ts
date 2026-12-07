@@ -70,8 +70,8 @@ describe("P6: my reviews", () => {
       }
 
       const [order] = await sql<{ id: string }[]>`
-        insert into orders (user_id, name, email, street, postal_code, city, total)
-        values (${user.id}, ${testName}, ${email}, 'Testgatan 1', '12345', 'Teststad', 259)
+        insert into orders (user_id, name, email, street, postal_code, city, total, status)
+        values (${user.id}, ${testName}, ${email}, 'Testgatan 1', '12345', 'Teststad', 259, 'paid')
         returning id
       `;
       await sql`
