@@ -11,17 +11,26 @@ Translated from Swedish.
    - Answer/result: Built it, ran the tests, the build and lint, and this log.
 3. "One last change in components/Footer.tsx (everyone's file), on main, in the same style as the last one. Show the plan first." Remove "Drick med omtanke.", rename "Mitt Korka Upp" to "Mitt Korka-Upp-konto", and underline the headings "Upptäck" and "Mitt Korka-Upp-konto" with `underline underline-offset-4`, still plain headings, not links.
    - Answer/result: A plan. No test looks for the old texts or the footer headings.
+4. "Lighten the background on the whole page in app/globals.css (everyone's file), on main. Show the plan first." A 60 % white veil on top of the paper image on the body, its strength in a variable of its own; `--color-card` white; check the cards' border, that the hero and the summaries still look like their own surfaces, and that all text has at least 4.5:1; screenshots of /, /viner and a product page before and after; a line at the end of D6. Then, in the same message: turn `--color-sand` around, to white at 70 % on top of the paper, give the round wine glass buttons `shadow-sm`, check the hero against the page and the selling-point strip, with `border-y border-line` if the difference is too small, and screenshots of /, /varukorg with one wine and /logga-in.
+   - Answer/result: One plan for both the footer and the background, with a longer D6 line that mentions sand and the circles.
+5. "Yes, carry out both plans. The hero gets border-y border-line if the screenshots show it's needed. Yes, use your longer D6 line. Two commits on main without a push. Show me the screenshots before and after."
+   - Answer/result: The footer as its own commit, then the background, with screenshots before and after.
 
 ## What we built
 - `/`: the hero starts with the H1 and ends with the search form. The wine types have a visually hidden heading "Vintyper" for screen readers.
 - `/viner` and `/sok`: the H1 comes straight after the breadcrumb.
 - The footer keeps "Ett skolprojekt. Endast för dig över 20 år." under the logo.
 - The footer's column headings "Upptäck" and "Mitt Korka-Upp-konto" (was "Mitt Korka Upp") are underlined, with the same offset as the links' hover underline. They are still `<p>`, not links. "Drick med omtanke." is removed.
+- The whole page is lighter: a white veil over the paper (`--paper-veil: 0.6`, set in `:root`, so one number changes it), white product cards, and sand turned into white at 70 %, so the hero, the type circles, "En god historia i varje flaska.", the summaries, the info boxes, the empty states and the filter chips are a little lighter than the page instead of darker. The type circles have `shadow-sm`, like the other buttons. The hero has a line under it.
 
 ## Our own decisions
 - The four margin changes: the hero's H1 loses `mt-6`, since it is now first in its column; the wine type list loses `mt-10`, so there are 64 px (the section's `pt-16`) under the selling points instead of 104 px; the H1 on /viner and /sok goes from `mt-3` to `mt-10`, the label's old distance from the breadcrumb.
 - No new ticket, only a "Changed later" line under D7 in `docs/tickets/design.md`. Older prompt logs and ticket 08 still mention the texts, as a record of what was built then.
 - `components/Footer.tsx` is everyone's file (01). Lottie asked for the change and tells the group.
+- The hero got `border-b border-line`, not `border-y`: right above it is the header's own `border-b`, so a top border would make a double line. The header's line is the hero's top edge. Without the line, the hero (about `#fefdfb`) and the selling-point strip (the page, about `#fbf8f3`) were too close to tell apart.
+- `--color-cream` is unchanged, since the age question, the quantity menu and the light text on wine red and in the footer use it. The veil is only on the body.
+- The cards' border (`#e0d4c1`) is 1.4:1 against the page and 1.5:1 against a white card. It is faint but visible in the screenshots, so `--color-line` is unchanged. It is a decoration, not the only sign of something you can click.
+- No new test: colours are checked with screenshots and a contrast calculation.
 - The footer headings stay `<p>` elements, since only the text and the underline were asked for. No new test: it is text and style, checked by hand.
 
 ## Check
@@ -32,7 +41,23 @@ Translated from Swedish.
 - [x] Test seen failing once: the test looked for "Vintyper" before the page was changed and failed (`expected -1 to be greater than -1`). After the change it passed.
 
 ### Footer
-- [x] `npm test`: the first full run had 11 failures, 5 of them timeouts while the dev server compiled everything after `rm -rf .next` (load average 77). Rerun on their own, those files passed. What is left is the same 6 Stripe failures as above.
+- [x] `npm test`: the first full run had 11 failures, 6 of them timeouts (one in the Stripe tests) while the dev server compiled everything after `rm -rf .next` (load average 77). Rerun on their own, those files passed. What is left is the same 6 Stripe failures as above.
 - [x] `npm run build` passes
 - [x] `npm run lint` passes
 - [x] Checked in headless Chrome at 1280 px on /varukorg: "Drick med omtanke." is gone, and both headings are underlined.
+
+### Background
+Contrast, worked out from the pixels of `paper-grain.webp` (the old paper gives the same 12.5 / 6.1 / 9.7 as D6):
+
+| Background | Ink | Muted | Wine |
+|---|---|---|---|
+| Page, average (`#fbf8f3`) | 13.7:1 | 6.7:1 | 10.6:1 |
+| Page, darkest specks | 12.9:1 | 6.3:1 | 10.0:1 |
+| Sand, average | 14.3:1 | 7.0:1 | 11.1:1 |
+| Sand, darkest specks | 14.0:1 | 6.8:1 | 10.9:1 |
+| Card (white) | 14.5:1 | 7.1:1 | 11.3:1 |
+
+- [x] `npm test`: 115 passed, 7 failed: the 6 Stripe failures and one timeout in `order-confirmation.test.ts`, which passed when run on its own (6 of 6).
+- [x] `npm run build` passes
+- [x] `npm run lint` passes
+- [x] Screenshots before and after at 1280 px, with the age cookie set and one wine in the cart: `/`, `/viner`, `/viner/chianti-classico-2022`, `/varukorg` and `/logga-in`. The page is lighter, the cards stand out with their border, the circles lift with their shadow, the summary on `/varukorg` and the info on `/logga-in` are lighter boxes, and the hero is set apart by its line.
