@@ -20,6 +20,28 @@ Translated from Swedish.
 7. "I've checked by hand at 1280, 1440, 1920 and 360 px and everything looks good. Write it in "Checked by hand" in the D7 log and tick it. Also tick all the criteria and "Done when" for D7 in docs/tickets/design.md. Then commit and push to d7-hero-illustration."
    - Answer/result: Ticked the check by hand, the criteria and "Done when", committed and pushed.
 
+Later changes, on `main` (2026-12-08):
+
+8. "I've replaced public/hero-still-life.webp with a new illustration with tiny people around a wine glass, in the same style as the bottles: 973×703. Update width and height on the image in Hero, and sizes if needed. Check at 1280, 1440 and 360 px that the hero doesn't get too high, that the image doesn't overlap the text and that there is no horizontal scroll. Reduce the image's width (now 135 % of the column) if the hero gets too high. Add a line at the end of D7."
+   - Answer/result: Measured first. At 135 % the hero got 70 px higher (718 instead of 648 px) and the cheese and the person on its ladder were cut off at 1280 px. Proposed 116 %.
+9. "The selling points should become speech bubbles in the hero image instead of a strip under the hero. Real text in HTML and CSS on top of the image, placed in % … 'Handplockat av vinälskare' points at the man pouring wine on the ladder, 'Små producenter, stora smaker' at the person cutting the bread … From lg the bubbles, below lg a row under the image … read by screen readers as a list, the text only once in the HTML … animated in when the page has loaded, the second about 0.6 s later, fading in and growing from 90 % from the tip, pure CSS, not with prefers-reduced-motion."
+   - Answer/result: A plan and three questions. Lottie chose 116 %, let the line under the hero go, and kept `public/hero2-preview.png` out of the commit. Built it, moved the second bubble to 63.5 % when it was cut off at 1024 px, and added a test that each selling point is in exactly one `<li>`.
+10. "The hero should be a little lower, so the space above and under it is the same. Measure at 1280 and 1440 px … Check that the wine glass buttons show above the screen's edge at 1280 × 800 …" Then: "Also make the adjustment for 1024 px: lg:w-full xl:w-[116%], and check that the bubbles sit right at 1024 px."
+   - Answer/result: Measured 112 px above and 176 px under (the hero's `py-28` plus the wine types' `pt-16`). Changing only the hero's padding couldn't make them equal and show the glass buttons, so Lottie let the wine types' section change too: the hero `pt-10` with no bottom padding, the wine types `pt-10`. Now 40 px above and under at 1024, 1280, 1440 and 360 px, and the glass buttons end at 786 px at 1280 × 800.
+11. "The speech bubbles should move when the pointer is over the hero image. Keep the load animation. On hover they sway gently up and down a few pixels, in a calm loop (about 2–3 s), at different paces … when the pointer leaves they glide back and stand still … pure CSS … no movement at all with prefers-reduced-motion … nothing else in the layout moves."
+   - Answer/result: A plan with two layers per bubble and a registered `--sway` variable, then built and measured.
+
+What changed later:
+- The image is a miniature scene (973×703) with tiny people around a glass of orange wine. From `lg` it is the column's width, from `xl` 116 % of it (`sizes`: 590 px from 1280, 570 px from 1024), so the whole scene is inside the window at 1024 and 1280 px.
+- The selling points are one `<ul>` in the hero: below `lg` a row under the image with ✓ (hidden from screen readers), from `lg` speech bubbles on the image. Each `<li>` (`hero-bubble`) is placed in % and sways; the `<span>` inside (`hero-bubble-box`) is the white box with the tip, and pops in. The strip under the hero is gone.
+- The sway: `@keyframes bubble-sway` moves the bubble with `translate` by `--sway`, which is registered with `@property` and is `0px` until `.group:hover` makes it `3px`, with a 0.6 s transition. The animation always runs, so the bubbles glide back when the pointer leaves instead of jumping. The first sways every 2.6 s, the second every 2.2 s and half a beat later. Nothing in the hero can get focus, so it is only on hover (and only on devices with hover).
+- The hero has 40 px above its content and 40 px under it, to the wine glass buttons.
+
+Measured in headless Chrome:
+- The hero: before 112 px above, 176 px under, 648 px high, glass buttons ending at 994 px at 1280 × 800 (not visible). After: 40/40 at 1024, 1280, 1440 and 360 px, 464 px high at 1280, glass buttons ending at 786 px at 1280 × 800 and 679 px at 1024 × 768.
+- The bubbles at 1024, 1280 and 1440 px point at the right people and don't overlap the text, the tiny people or the glass; at 1024 px the first one reaches 19 px left of the image, 21 px from the text. No horizontal scroll.
+- The sway: still with the pointer away; on hover each bubble moves about 3 px with its own pace; the boxes of every other element on the page are the same during the sway; about 0.45 s after the pointer leaves, they are back in place. With reduced motion no animation runs and they are visible at once.
+
 ## What we built
 - The hero on `/` shows the still life `hero-still-life.webp` next to the text. From `lg` they are two columns (`lg:grid-cols-[1.1fr_1fr]`), centred vertically; below `lg` the image sits under the text in full width.
 - The label, the H1, the text, the search form and "Utforska alla viner" are unchanged, as are the colours, typefaces and the sand tone.

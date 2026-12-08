@@ -141,6 +141,8 @@ export default function Home() {
 // screen reader reads them as a list. Below lg they are a row under the image.
 // From lg they are speech bubbles on top of the image (hero-bubble in globals.css),
 // placed in % of the box around the image, so they follow it when it scales.
+// Each bubble has two layers: the <li> is placed and sways while the pointer is
+// over the image (group), and the <span> inside is the white box that pops in.
 // pt-10 and no bottom padding: the wine types' pt-10 below gives the same 40 px
 // under the hero's content as above it.
 function Hero() {
@@ -179,7 +181,7 @@ function Hero() {
             116% keeps the whole scene inside the window at 1280px. From lg to xl
             it is the column's width (at most about 570px), so at 1024px the image
             isn't cut off at the window's edge. Below lg it is the full width. */}
-        <div className="relative lg:w-full xl:w-[116%] xl:max-w-none">
+        <div className="group relative lg:w-full xl:w-[116%] xl:max-w-none">
           <Image
             src="/hero-still-life.webp"
             alt=""
@@ -192,13 +194,17 @@ function Hero() {
           <ul className="mt-8 flex flex-col items-center justify-center gap-3 text-sm sm:flex-row sm:gap-16 lg:mt-0">
             {/* Points at the man pouring wine on the ladder */}
             <li className="hero-bubble hero-bubble-ladder">
-              <span aria-hidden="true" className="lg:hidden">✓ </span>
-              Handplockat av vinälskare
+              <span className="hero-bubble-box">
+                <span aria-hidden="true" className="lg:hidden">✓ </span>
+                Handplockat av vinälskare
+              </span>
             </li>
             {/* Points at the person cutting the bread */}
             <li className="hero-bubble hero-bubble-bread">
-              <span aria-hidden="true" className="lg:hidden">✓ </span>
-              Små producenter, stora smaker
+              <span className="hero-bubble-box">
+                <span aria-hidden="true" className="lg:hidden">✓ </span>
+                Små producenter, stora smaker
+              </span>
             </li>
           </ul>
         </div>

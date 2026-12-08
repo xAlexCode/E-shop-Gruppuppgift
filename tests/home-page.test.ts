@@ -27,13 +27,14 @@ describe("P4: the home page", () => {
   });
 
   // D7: the selling points are one list in the hero, speech bubbles from lg.
-  // Next also puts a copy of the page in a script, so only text that ends an <li> counts.
+  // Next also puts a copy of the page in a script, so only text that ends an <li> counts
+  // (the text is in the bubble's <span> inside the <li>).
   it("has each selling point once, in a list item", async () => {
     const { response, html } = await getHomePage();
 
     expect(response.status).toBe(200);
     for (const point of ["Handplockat av vinälskare", "Små producenter, stora smaker"]) {
-      expect(html.split(`${point}</li>`).length - 1).toBe(1);
+      expect(html.split(`${point}</span></li>`).length - 1).toBe(1);
     }
   });
 
