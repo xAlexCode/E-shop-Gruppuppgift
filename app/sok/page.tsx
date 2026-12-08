@@ -47,8 +47,7 @@ export default function SearchPage(props: PageProps<"/sok">) {
         <span>Sök</span>
       </nav>
 
-      <p className="mt-10 text-xs uppercase tracking-widest text-wine">Hitta din nästa favorit</p>
-      <h1 className="mt-3 page-title">Sök bland våra viner</h1>
+      <h1 className="mt-10 page-title">Sök bland våra viner</h1>
 
       <Suspense fallback={<p className="mt-10 text-muted">Söker…</p>}>
         <SearchResults searchParams={props.searchParams} />

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title: "Alla viner",
 };
 
-// The breadcrumbs and the intro are static. Everything that depends on the URL
+// The breadcrumbs are static. Everything that depends on the URL
 // (?typ=, ?land= …) reads searchParams, so it sits in <Suspense> and streams in
 // when the query is done (Cache Components). The heading depends on ?typ=,
 // so it is inside <Suspense> too.
@@ -30,8 +30,6 @@ export default function WinesPage(props: PageProps<"/viner">) {
         <span className="mx-3">/</span>
         <span>Alla viner</span>
       </nav>
-
-      <p className="mt-10 text-xs uppercase tracking-widest text-wine">Hitta din nästa favorit</p>
 
       <Suspense fallback={<p className="mt-10 text-muted">Hämtar viner…</p>}>
         <WineList searchParams={props.searchParams} />
@@ -93,7 +91,7 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
 
   return (
     <>
-      <h1 className="mt-3 page-title">{typeLabel ?? "Alla viner"}</h1>
+      <h1 className="mt-10 page-title">{typeLabel ?? "Alla viner"}</h1>
       <p className="mt-4 text-muted">
         Handplockade viner från passionerade producenter. Vilket blir ditt?
       </p>

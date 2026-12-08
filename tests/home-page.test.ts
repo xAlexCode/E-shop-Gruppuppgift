@@ -26,12 +26,12 @@ describe("P4: the home page", () => {
     expect(html).toContain('name="q"');
   });
 
-  it("shows the seven types as links after the heading Vad är du sugen på?", async () => {
+  it("shows the seven types as links after the heading Vintyper", async () => {
     const { html } = await getHomePage();
 
     // The header and the footer link to some types too, so only the HTML
     // after the heading counts
-    const start = html.indexOf("Vad är du sugen på?");
+    const start = html.indexOf("Vintyper");
     expect(start).toBeGreaterThan(-1);
     const afterHeading = html.slice(start);
 

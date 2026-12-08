@@ -215,3 +215,5 @@ Add to `tests/home-page.test.ts`: `/` responds `200`, its HTML contains `hero-st
 
 ### Done when
 - [x] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
+
+Changed later: the label, 'Utforska alla viner' and the heading 'Vad är du sugen på?' were removed from the home page, and 'Hitta din nästa favorit' from /viner and /sok, to make the pages calmer.

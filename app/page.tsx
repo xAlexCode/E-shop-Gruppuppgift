@@ -57,12 +57,10 @@ export default function Home() {
       </ul>
 
       <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display tracking-[0.02em] text-4xl">Vad är du sugen på?</h2>
-          <p className="text-sm text-muted">En värld av smaker att upptäcka</p>
-        </div>
+        {/* No visible heading, but a screen reader still gets one for the section */}
+        <h2 className="sr-only">Vintyper</h2>
 
-        <ul className="mt-10 grid grid-cols-4 gap-y-8 sm:grid-cols-7">
+        <ul className="grid grid-cols-4 gap-y-8 sm:grid-cols-7">
           {WINE_TYPES.map((type) => (
             <li key={type.value}>
               <Link href={`/viner?typ=${type.value}`} className="flex flex-col items-center gap-3 text-sm">
@@ -139,10 +137,7 @@ function Hero() {
     <section className="overflow-x-clip bg-sand">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1.1fr_1fr]">
         <div>
-          <p className="text-xs uppercase tracking-widest text-muted">
-            Smakfullt utvalt. Personligt upptäckt.
-          </p>
-          <h1 className="mt-6 font-display tracking-[0.02em] text-5xl sm:text-7xl">
+          <h1 className="font-display tracking-[0.02em] text-5xl sm:text-7xl">
             Gott vin.
             <br />
             Fina ögonblick.
@@ -163,10 +158,6 @@ function Hero() {
               →
             </button>
           </form>
-
-          <Link href="/viner" className="mt-8 inline-block text-sm underline">
-            Utforska alla viner ↗
-          </Link>
         </div>
 
         {/* Decorative, so alt="" and a screen reader skips it. The image has a
