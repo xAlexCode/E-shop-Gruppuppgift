@@ -9,7 +9,7 @@ export default function WineNotFound() {
       <p className="mt-4 text-muted">Vi hittar inget vin på den här adressen.</p>
       <Link
         href="/viner"
-        className="mt-8 inline-block bg-accent px-6 py-3 text-white hover:opacity-90"
+        className="btn-primary mt-8"
       >
         Se alla viner
       </Link>

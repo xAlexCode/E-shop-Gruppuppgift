@@ -90,19 +90,35 @@
   }
 }
 
-/* The main action: the accent with light text. On hover it changes to
-   accent-hover: lighter for anthracite, 20 % darker for a wine type. */
+/* The hover of btn-primary and btn-secondary: the button lifts 2 px and gets
+   a soft glow in its own accent colour (35 % of the colour, the rest see-through).
+   A transform and a shadow don't take up room, so nothing around the button moves.
+   Only buttons that can be used react: :not(:disabled). The focus ring is an
+   outline, so the glow doesn't change it. With prefers-reduced-motion the button
+   doesn't lift, but the glow still shows. */
 @utility btn-primary {
-  @apply rounded-md bg-accent text-sm font-semibold text-cream transition-colors;
+  @apply rounded-md bg-accent text-sm font-semibold text-cream;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 3rem;
   padding: 0.75rem 1.5rem;
   cursor: pointer;
+  transition-property: color, background-color, box-shadow, transform;
+  transition-duration: 150ms;
 
-  &:hover {
+  /* The main action: the accent with light text. On hover it changes to
+     accent-hover: lighter for anthracite, 20 % darker for a wine type. */
+  &:not(:disabled):hover {
     background-color: var(--color-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--color-accent) 35%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:not(:disabled):hover {
+      transform: none;
+    }
   }
 
   &:focus-visible {
@@ -119,18 +135,29 @@
    turns the accent colour and is underlined: anthracite text in an anthracite
    accent wouldn't change, so the underline is what shows. */
 @utility btn-secondary {
-  @apply rounded-md bg-white text-sm font-semibold text-ink shadow-sm transition-colors;
+  @apply rounded-md bg-white text-sm font-semibold text-ink shadow-sm;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 3rem;
   padding: 0.75rem 1.5rem;
   cursor: pointer;
+  transition-property: color, box-shadow, transform;
+  transition-duration: 150ms;
 
-  &:hover {
+  /* The lift and the glow replace the small shadow, see btn-primary */
+  &:not(:disabled):hover {
     color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 4px;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--color-accent) 35%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:not(:disabled):hover {
+      transform: none;
+    }
   }
 
   &:focus-visible {
@@ -167,6 +194,14 @@
      specific than btn-primary, so it wins whatever order the classes are in. */
   & button {
     border-radius: 0.25rem;
+  }
+
+  /* The arrow sits inside the white box, so it neither lifts nor glows on hover,
+     it only gets btn-primary's lighter colour. :not(:disabled) makes the selector
+     more specific than btn-primary's hover. */
+  & button:not(:disabled):hover {
+    transform: none;
+    box-shadow: none;
   }
 
   &:focus-within {

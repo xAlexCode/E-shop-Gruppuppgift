@@ -66,7 +66,7 @@ async function ReviewList() {
     return (
       <div className="bg-sand px-6 py-12 text-center">
         <p className="font-semibold text-3xl">Du har inte recenserat något vin än</p>
-        <Link href="/viner" className="mt-6 inline-block bg-accent px-7 py-3 text-sm font-semibold text-white">
+        <Link href="/viner" className="btn-primary mt-6">
           Se alla viner
         </Link>
       </div>

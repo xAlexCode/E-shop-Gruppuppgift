@@ -13,8 +13,20 @@ Translated from Swedish.
    - Answer/result: A plan with the contrast for anthracite and five questions: the text links' hover (anthracite on anthracite doesn't show), the error messages, `/favoriter`'s rows, the other roles' files and "Utvalt med omsorg".
 4. "OK. 1: Text links get hover:underline underline-offset-4, and +/− get hover:bg-line. 2: Error messages stay wine red (text-wine), the review form too. 3: Yes, FavoriteRow gets the wine's accent. 4: Yes, change those files and swap bg-wine for bg-accent. List in the log exactly what changed in every file someone else owns. 5: 'Utvalt med omsorg' becomes anthracite. The logo's dot and the heart stay wine red. Commit on accent-by-type without a push."
    - Answer/result: Built it, saw the new card tests fail once, took the screenshots, ran the tests, the build and lint.
+5. "The last thing on this branch: a hover with a lift and a coloured glow on the buttons." `btn-primary`, `btn-secondary` and the card's buy button lift 1–2 px on hover and get a soft glow in their own accent colour (`box-shadow: 0 6px 16px color-mix(in srgb, var(--color-accent) 35%, transparent)`). The round wine glass buttons on the home page get a glow in their own glass colour. No lift with `prefers-reduced-motion`, but the glow shows. The Tab focus ring stays a clear ring. Disabled buttons and "Slutsåld" don't react. Check that the lift doesn't make anything jump. Screenshots of hover on a white wine's button, an anthracite button and the wine glasses. Update the log and commit without a push.
+   - Answer/result: A plan and three questions: should the glasses lift too, should the search arrow inside the search box react, and should the age question's "Ja" and the empty states' links become `btn-primary`.
+6. "OK. 1: The glasses lift 2 px too, and get the glow in their glass colour. 2: Yes, the search arrow in the search box gets neither lift nor glow, only the lighter colour. 3: Yes, swap the age question's 'Ja' and the empty states' links to btn-primary, and list the changes in others' files in the log. Commit without a push."
+   - Answer/result: Built it, measured the layout and took the screenshots, ran the tests, the build and lint.
 
 ## What we built
+Third round (lift and glow):
+- `btn-primary` and `btn-secondary` (so also the card's "Lägg i varukorg") lift 2 px on hover and get a glow in their own accent colour, 35 % of it: olive on a white wine's card, anthracite outside a wine. The glow replaces `btn-secondary`'s small shadow while hovered. The transition (150 ms) covers the colour, the shadow and the lift.
+- Only buttons that can be used react (`:not(:disabled)`). "Slutsåld" (`btn-sold-out`) has no hover at all.
+- With `prefers-reduced-motion: reduce` there is no lift, but the glow shows.
+- The search arrow inside the search box (home page and `/sok`) neither lifts nor glows, it only gets the lighter colour (`.search-box button:not(:disabled):hover`).
+- The wine glass circles on the home page lift 2 px and glow in their own glass colour, through a `--glass` variable on the circle and Tailwind's `group-hover:`. `motion-reduce:group-hover:translate-y-0` keeps them still with reduced motion. `GLASS_COLORS` is unchanged.
+- The focus ring is an `outline`, so the glow and the lift don't change it.
+
 Second round (anthracite default, each card its own wine):
 - The default accent is anthracite `#2a2926`, with `--color-accent-hover: #555451` (20 % lighter) for `btn-primary`. `accentStyle(type)` sets both the type's accent and its hover (20 % darker), because a variable built from another variable is worked out where it is declared.
 - Every product card and every row on `/favoriter` sets the accent from its own wine's type, on every page. On `/viner` without a type the cards have their own colours, while "Visa viner", "Sortera" and the page links are anthracite.
@@ -68,7 +80,16 @@ Paper `#fbf8f3` (cream with the white veil), white `#fff`, light text `#f5ede1` 
 - `app/page.tsx`: "Utvalt med omsorg" `text-wine` → `text-accent`.
 - Not changed, but their `btn-primary`, `btn-secondary` and `field` look comes from `app/globals.css` and is now anthracite outside a wine: `LoginForm`, `RegisterForm`, `CheckoutForm`, `app/kassa/page.tsx`, `CartContents` ("Till kassan"), `app/sok/page.tsx`, `AddToCartButton`. The error messages in `LoginForm`, `RegisterForm` and `CheckoutForm` stay `text-wine`, and `FavoriteButton` is unchanged.
 
+Third round:
+- `app/page.tsx`: the wine glass link gets `group`, and the circle gets `transition-[box-shadow,transform] duration-150 group-hover:-translate-y-0.5 group-hover:shadow-[…--glass…] motion-reduce:group-hover:translate-y-0` and `style={{ "--glass": … }}` (import of `CSSProperties` from `react`, and a comment).
+- `components/AgeQuestion.tsx`: "Ja" `cursor-pointer bg-accent px-8 py-3 font-semibold text-cream` → `btn-primary`. "Nej" is unchanged.
+- `app/favoriter/page.tsx`: "Hitta en favorit" `mt-6 inline-block bg-accent px-7 py-3 text-sm font-semibold text-white` → `btn-primary mt-6`.
+- `app/konto/ordrar/page.tsx`: "Se alla viner" `mt-6 inline-block bg-accent px-7 py-3 text-sm font-semibold text-white` → `btn-primary mt-6`.
+- `app/konto/recensioner/page.tsx`: "Se alla viner" the same → `btn-primary mt-6`.
+- `app/viner/[slug]/not-found.tsx`: "Se alla viner" `mt-8 inline-block bg-accent px-6 py-3 text-white hover:opacity-90` → `btn-primary mt-8`.
+
 ## Problems and how we solved them
+- Third round: Chrome reports the glass circle's `transform` as `none` on hover, because Tailwind v4 lifts with the CSS property `translate` → checked `translate` instead: `0px -2px`, and `0px` with reduced motion.
 - In the second round, `btn-secondary`'s hover (accent text) and the page links' hover (accent border and text) didn't show in anthracite. `bg-line`, as on +/−, gives the sparkling accent only 4.27:1 → they are underlined on hover instead, like the text links.
 - The dev server kept the old CSS after a change in `globals.css` → restarted it with `rm -rf .next && npm run dev`.
 - With `@theme inline`, Tailwind writes the colour itself into the class, so it can't be changed for one part of the page → the accent is in a separate `@theme` block without `inline`.
@@ -79,6 +100,9 @@ Paper `#fbf8f3` (cream with the white veil), white `#fff`, light text `#f5ede1` 
 ## Our own decisions
 - The heart (`FavoriteButton`, another role's file) stays wine red.
 - The page links had no wine red before; they now get the accent on hover and a focus ring in it.
+- Third round: the 404 page's "Se alla viner" also became `btn-primary`, like the empty states' links, so every button-looking link reacts the same way. The age question's "Nej" keeps its square border, so "Ja" now has rounded corners and "Nej" doesn't.
+- Third round: the glow follows the formula (35 % of the colour), so it is faint around the pale glasses (white, rosé, sparkling) and clearer around red.
+- Third round: no new test. It is only CSS, with no new route or HTML to fetch, and AGENTS.md says not to add code only to test. The check is the measurement in the browser.
 - The review form's error message is back to `text-wine`, like the other error messages.
 - Dom Pérignon is sold out, so its page shows "Slutsåld" and the taste bars in the sparkling accent, and no `btn-primary`. A white wine's page (Sancerre) was checked for the button instead.
 
@@ -88,4 +112,5 @@ Paper `#fbf8f3` (cream with the white veil), white `#fff`, light text `#f5ede1` 
 - [x] `npm run lint` passes
 - [x] Checked in the browser, first round: `/viner?typ=vitt`, `/viner?typ=rose`, Dom Pérignon, Tignanello; hover and Tab focus on "Visa viner", "Sortera", a card and the page links
 - [x] Checked in the browser, second round: `/`, `/viner`, `/viner?typ=vitt`, `/varukorg` with one wine, `/logga-in`; anthracite banner, cart count and buttons, hover #555451 on the search button, "Visa viner" and "Till kassan"; a red and a white card's hover border; Tab focus on "Sortera", a card and "Logga in"; underline on the header links, "Sortera", "Ny här? Skapa ett konto" and "Nästa"; `bg-line` on +; the logo's dot and the hearts wine red
+- [x] Checked in the browser, third round: hover on a white wine's "Lägg i varukorg" and "Visa viner" on `/viner?typ=vitt`, on the anthracite "Sortera", "Visa viner" and "Logga in", and on the white, red and rosé glasses: each lifts 2 px and glows in its colour. The boxes of every other element on the page are the same before and during hover, so nothing jumps. The search arrow and "Slutsåld" don't react. Tab focus on a card's button still has the 2 px ring in the accent. With reduced motion there is no lift, but the glow is there
 - [x] Test seen failing once: `accentStyle` always returned nothing, and both accent checks failed. Second round: the card's style removed, and both card checks failed

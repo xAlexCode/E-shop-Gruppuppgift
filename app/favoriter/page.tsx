@@ -58,7 +58,7 @@ async function FavoriteList() {
         <p className="mt-4">Tryck på hjärtat vid ett vin för att spara det här.</p>
         <Link
           href="/viner"
-          className="mt-6 inline-block bg-accent px-7 py-3 text-sm font-semibold text-white"
+          className="btn-primary mt-6"
         >
           Hitta en favorit
         </Link>
