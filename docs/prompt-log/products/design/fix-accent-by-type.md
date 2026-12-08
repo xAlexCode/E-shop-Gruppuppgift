@@ -9,13 +9,24 @@ Translated from Swedish.
    - Answer/result: A plan with the contrast table, the files and three questions: the heart (`FavoriteButton`, another role's file), the page links (they had no wine red) and two new test checks.
 2. "OK. The heart stays wine red, don't change FavoriteButton. Yes, accent on hover and focus on the page links. Yes, add the two test checks. Commit on accent-by-type without a push."
    - Answer/result: Built it, saw the new tests fail once, took the screenshots, ran the tests, the build and lint.
+3. "Further work on accent-by-type. Show the plan first." Each product card sets `--color-accent` from its own wine's type on every page (home, "Alla viner", /sok, /favoriter, every filter): the hover border, the focus ring, "Bara X kvar" and the buy button follow the wine. The default accent, outside a wine, is anthracite (#2a2926) instead of wine red: the banner, the header's buttons and focus rings, the checkout, the cart, login, register, the account, the search button, "Sortera", "Visa viner" and the page links. The logo's dot, the heart and the home page's glass colours don't change. Check the contrast for anthracite and its hover (lighter if darker can't be seen). Update the tests, screenshots of /, "Alla viner", /viner?typ=vitt, the cart and /logga-in, update this log, commit without a push.
+   - Answer/result: A plan with the contrast for anthracite and five questions: the text links' hover (anthracite on anthracite doesn't show), the error messages, `/favoriter`'s rows, the other roles' files and "Utvalt med omsorg".
+4. "OK. 1: Text links get hover:underline underline-offset-4, and +/− get hover:bg-line. 2: Error messages stay wine red (text-wine), the review form too. 3: Yes, FavoriteRow gets the wine's accent. 4: Yes, change those files and swap bg-wine for bg-accent. List in the log exactly what changed in every file someone else owns. 5: 'Utvalt med omsorg' becomes anthracite. The logo's dot and the heart stay wine red. Commit on accent-by-type without a push."
+   - Answer/result: Built it, saw the new card tests fail once, took the screenshots, ran the tests, the build and lint.
 
 ## What we built
+Second round (anthracite default, each card its own wine):
+- The default accent is anthracite `#2a2926`, with `--color-accent-hover: #555451` (20 % lighter) for `btn-primary`. `accentStyle(type)` sets both the type's accent and its hover (20 % darker), because a variable built from another variable is worked out where it is declared.
+- Every product card and every row on `/favoriter` sets the accent from its own wine's type, on every page. On `/viner` without a type the cards have their own colours, while "Visa viner", "Sortera" and the page links are anthracite.
+- The banner, the cart count, every `btn-primary` outside a wine (the search buttons, "Visa viner", login, register, the cart, the checkout) and the focus rings are anthracite. The logo's dot, the heart and the error messages are wine red.
+- `btn-secondary` and the page links are underlined on hover (offset 4 px), because anthracite text that turns anthracite doesn't change.
+
+First round:
 - `--color-accent` in its own `@theme` block (not `inline`), so `bg-accent`, `text-accent` and the others become `var(--color-accent)` and follow the value on the nearest element.
 - Each wine type in `lib/wine-types.ts` has an `accent`. `accentStyle(type)` gives `{ "--color-accent": … }` for a known type, otherwise nothing.
 - `/viner?typ=…` sets it on the list (heading, filters, cards, page links), and `/viner/[slug]` sets it on the whole page from the wine's type.
 - In the accent: `btn-primary` (hover 20 % darker with `color-mix`), the focus rings of the buttons, fields and search box, the card's hover border, focus ring and "Bara X kvar", "Slutsåld" and the taste bars on the wine page, the stars, the review form's radio buttons and error, and the page links (hover and focus).
-- Unchanged and still wine red: the banner, the logo's dot, the header's links and cart count, the heart, the home page's glass colours, and `/`, `/sok`, the cart, the checkout and the account pages.
+- Unchanged and still wine red (first round): the banner, the logo's dot, the header's links and cart count, the heart, the home page's glass colours, and `/`, `/sok`, the cart, the checkout and the account pages.
 
 ## Contrast (WCAG)
 Paper `#fbf8f3` (cream with the white veil), white `#fff`, light text `#f5ede1` on the accent.
@@ -30,7 +41,36 @@ Paper `#fbf8f3` (cream with the white veil), white `#fff`, light text `#f5ede1` 
 | Orange | #a13d0b | 6.22 | 6.59 | 5.67 | 7.61 |
 | Alcohol-free | #3f6343 | 6.44 | 6.82 | 5.88 | 7.84 |
 
+## Contrast for anthracite (WCAG)
+
+| | Contrast |
+|---|---|
+| #2a2926 against the paper | 13.73 |
+| #2a2926 against white | 14.55 |
+| Light text on #2a2926 | 12.53 |
+| Hover 20 % darker, #22211e, against #2a2926 | 1.11 (can't be seen, not used) |
+| Hover 20 % lighter, #555451, against #2a2926 | 1.92 |
+| Light text on #555451 | 6.52 |
+
+## Changes in files other roles own
+- `components/Header.tsx`: the banner `bg-wine` → `bg-accent` (anthracite). The links' hover and Tab focus `hover:text-wine focus-visible:text-wine` → `underline-offset-4 hover:underline focus-visible:underline` (the constant `hoverWine` renamed `hoverLink`, with its comment). The logo's dot is unchanged (`text-wine`).
+- `components/CartCount.tsx`: the badge `bg-wine` → `bg-accent`.
+- `components/AgeQuestion.tsx`: the "Ja" button `bg-wine` → `bg-accent`.
+- `components/ResendEmailButton.tsx`: "Skicka igen" `border-wine text-wine` → `border-accent text-accent`.
+- `components/AccountMenu.tsx`: the links `hover:text-wine` → `underline-offset-4 hover:underline`.
+- `components/CartContents.tsx`: the − and + buttons `enabled:hover:text-wine` → `enabled:hover:bg-line`.
+- `components/FavoriteRow.tsx`: the row gets `style={accentStyle(wine.type)}` (new import from `lib/wine-types`, and a comment line), and "Slutsåld" `text-wine` → `text-accent`.
+- `app/registrera/page.tsx`: the "Har du redan ett konto? Logga in" link's border `border-wine` → `border-accent`.
+- `app/favoriter/page.tsx`: the empty state's link `bg-wine` → `bg-accent`.
+- `app/konto/ordrar/page.tsx`: the empty state's link `bg-wine` → `bg-accent`. An order row's hover `hover:text-wine` → `underline-offset-4 hover:underline`.
+- `app/konto/recensioner/page.tsx`: the empty state's link `bg-wine` → `bg-accent`. The wine name's hover `hover:text-wine` → `underline-offset-4 hover:underline`.
+- `app/viner/[slug]/not-found.tsx`: "404" `text-wine` → `text-accent`, and the link `bg-wine` → `bg-accent`.
+- `app/page.tsx`: "Utvalt med omsorg" `text-wine` → `text-accent`.
+- Not changed, but their `btn-primary`, `btn-secondary` and `field` look comes from `app/globals.css` and is now anthracite outside a wine: `LoginForm`, `RegisterForm`, `CheckoutForm`, `app/kassa/page.tsx`, `CartContents` ("Till kassan"), `app/sok/page.tsx`, `AddToCartButton`. The error messages in `LoginForm`, `RegisterForm` and `CheckoutForm` stay `text-wine`, and `FavoriteButton` is unchanged.
+
 ## Problems and how we solved them
+- In the second round, `btn-secondary`'s hover (accent text) and the page links' hover (accent border and text) didn't show in anthracite. `bg-line`, as on +/−, gives the sparkling accent only 4.27:1 → they are underlined on hover instead, like the text links.
+- The dev server kept the old CSS after a change in `globals.css` → restarted it with `rm -rf .next && npm run dev`.
 - With `@theme inline`, Tailwind writes the colour itself into the class, so it can't be changed for one part of the page → the accent is in a separate `@theme` block without `inline`.
 - `btn-primary`'s hover was a fixed darker wine red (#521628) → `color-mix(in srgb, var(--color-accent), black 20%)`, so every type gets its own darker hover.
 - The Chrome extension wasn't connected → the screenshots were taken with headless Chrome over the DevTools protocol, from a script outside the project.
@@ -39,11 +79,13 @@ Paper `#fbf8f3` (cream with the white veil), white `#fff`, light text `#f5ede1` 
 ## Our own decisions
 - The heart (`FavoriteButton`, another role's file) stays wine red.
 - The page links had no wine red before; they now get the accent on hover and a focus ring in it.
+- The review form's error message is back to `text-wine`, like the other error messages.
 - Dom Pérignon is sold out, so its page shows "Slutsåld" and the taste bars in the sparkling accent, and no `btn-primary`. A white wine's page (Sancerre) was checked for the button instead.
 
 ## Check
 - [x] `npm test` passes
 - [x] `npm run build` passes
 - [x] `npm run lint` passes
-- [x] Checked in the browser: `/viner?typ=vitt`, `/viner?typ=rose`, Dom Pérignon, Tignanello; hover and Tab focus on "Visa viner", "Sortera", a card and the page links; the banner and the logo's dot are wine red on every page
-- [x] Test seen failing once: `accentStyle` always returned nothing, and both accent checks failed
+- [x] Checked in the browser, first round: `/viner?typ=vitt`, `/viner?typ=rose`, Dom Pérignon, Tignanello; hover and Tab focus on "Visa viner", "Sortera", a card and the page links
+- [x] Checked in the browser, second round: `/`, `/viner`, `/viner?typ=vitt`, `/varukorg` with one wine, `/logga-in`; anthracite banner, cart count and buttons, hover #555451 on the search button, "Visa viner" and "Till kassan"; a red and a white card's hover border; Tab focus on "Sortera", a card and "Logga in"; underline on the header links, "Sortera", "Ny här? Skapa ett konto" and "Nästa"; `bg-line` on +; the logo's dot and the hearts wine red
+- [x] Test seen failing once: `accentStyle` always returned nothing, and both accent checks failed. Second round: the card's style removed, and both card checks failed

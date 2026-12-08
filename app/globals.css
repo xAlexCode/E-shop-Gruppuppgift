@@ -20,13 +20,19 @@
   --font-display: var(--font-unica-one);
 }
 
-/* The accent: buttons, focus rings, "Bara X kvar", the page links and other
-   small details. Wine red by default. /viner?typ=… and a wine's page set it to
-   the wine type's colour (accent in lib/wine-types.ts) on the element around
-   the page. Not "inline", so bg-accent becomes var(--color-accent) and follows
-   the value on the nearest element. The banner and the logo's dot stay wine. */
+/* The accent: buttons, focus rings, the banner, "Bara X kvar", the page links
+   and other small details. Anthracite by default, outside a wine. Each product
+   card, /viner?typ=… and a wine's page set it to the wine type's colour
+   (accentStyle in lib/wine-types.ts) on their own element. Not "inline", so
+   bg-accent becomes var(--color-accent) and follows the value on the nearest
+   element. The logo's dot, the heart and the error messages stay wine red.
+   Accent-hover is btn-primary's hover. It is set together with the accent,
+   because a variable built from another variable is worked out where it is set.
+   Anthracite gets 20 % lighter (#555451): 20 % darker can't be seen. With light
+   text it has 6.52:1, the anthracite itself 12.53:1. */
 @theme {
-  --color-accent: #6a1f35;
+  --color-accent: #2a2926;
+  --color-accent-hover: #555451;
 }
 
 /* Short page headings (H1) such as "Alla viner" and "Mitt konto".
@@ -84,8 +90,8 @@
   }
 }
 
-/* The main action: the accent with light text. On hover the accent gets
-   20 % black mixed in, so every wine type's button gets a little darker. */
+/* The main action: the accent with light text. On hover it changes to
+   accent-hover: lighter for anthracite, 20 % darker for a wine type. */
 @utility btn-primary {
   @apply rounded-md bg-accent text-sm font-semibold text-cream transition-colors;
   display: inline-flex;
@@ -96,7 +102,7 @@
   cursor: pointer;
 
   &:hover {
-    background-color: color-mix(in srgb, var(--color-accent), black 20%);
+    background-color: var(--color-accent-hover);
   }
 
   &:focus-visible {
@@ -109,7 +115,9 @@
   }
 }
 
-/* A secondary action: white with the shadow, like a field */
+/* A secondary action: white with the shadow, like a field. On hover the text
+   turns the accent colour and is underlined: anthracite text in an anthracite
+   accent wouldn't change, so the underline is what shows. */
 @utility btn-secondary {
   @apply rounded-md bg-white text-sm font-semibold text-ink shadow-sm transition-colors;
   display: inline-flex;
@@ -121,6 +129,8 @@
 
   &:hover {
     color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   &:focus-visible {

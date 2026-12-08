@@ -8,7 +8,7 @@ export default function CartCount() {
 
   return (
     <span
-      className="flex h-5 min-w-5 items-center justify-center rounded-full bg-wine px-1 text-xs text-white"
+      className="flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-xs text-white"
       role="status"
     >
       <span className="sr-only">Antal flaskor i varukorgen: </span>

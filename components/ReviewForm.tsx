@@ -61,7 +61,7 @@ export default function ReviewForm({ productId }: { productId: number }) {
       </label>
 
       {error && (
-        <p role="alert" className="text-sm text-accent">
+        <p role="alert" className="text-sm text-wine">
           {error}
         </p>
       )}

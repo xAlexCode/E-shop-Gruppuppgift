@@ -64,9 +64,20 @@ describe("Accent by wine type", () => {
     expect(html).toContain("--color-accent:#6b5a12");
   });
 
-  it("/viner without a type keeps the wine-red accent", async () => {
+  it("on /viner without a type, each card has its own wine's accent colour", async () => {
     const { html } = await getWinesPage();
 
-    expect(html).not.toContain("--color-accent:");
+    // A red wine's card and a white wine's card
+    expect(html).toContain("--color-accent:#6a1f35");
+    expect(html).toContain("--color-accent:#6b5a12");
+  });
+
+  it("on /sok, a white wine's card has the white wines' accent colour", async () => {
+    const response = await fetch(`${BASE_URL}/sok?q=chablis`);
+    const html = await response.text();
+
+    expect(response.status).toBe(200);
+    expect(html).toContain("Chablis");
+    expect(html).toContain("--color-accent:#6b5a12");
   });
 });

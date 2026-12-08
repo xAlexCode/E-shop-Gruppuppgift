@@ -77,7 +77,7 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs uppercase tracking-widest text-wine">Utvalt med omsorg</p>
+            <p className="text-xs uppercase tracking-widest text-accent">Utvalt med omsorg</p>
             <h2 className="mt-3 font-display tracking-[0.02em] text-4xl">Nytt i sortimentet</h2>
           </div>
           <Link href="/viner" className="border-b border-ink pb-1 text-sm">

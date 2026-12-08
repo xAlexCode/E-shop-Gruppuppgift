@@ -30,7 +30,7 @@ export default function RegisterPage() {
 
         <Link
           href="/logga-in"
-          className="mt-4 block border border-wine py-3 text-center text-sm underline"
+          className="mt-4 block border border-accent py-3 text-center text-sm underline"
         >
           Har du redan ett konto? Logga in
         </Link>

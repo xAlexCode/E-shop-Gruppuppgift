@@ -2,9 +2,11 @@ import Link from "next/link";
 
 // Owner: Products. The page links under the wines on /sok and /viner.
 // pageUrl gives the address of a page, so each page keeps its own search or filters.
-// The links get the accent colour on hover and a ring in it when focused with Tab.
+// The links get the accent colour and an underline on hover (the underline shows
+// even when the accent is anthracite, like the text), and a ring in the accent
+// colour when focused with Tab.
 const pageLink =
-  "border border-ink px-4 py-2 transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  "border border-ink px-4 py-2 transition-colors underline-offset-4 hover:border-accent hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export function Pagination({
   page,

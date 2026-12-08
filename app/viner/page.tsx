@@ -121,7 +121,8 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
   const formKey = JSON.stringify(filters);
 
   // With ?typ= the list gets the type's accent colour (buttons, focus rings,
-  // "Bara X kvar", the page links). Without it the accent stays wine red.
+  // "Bara X kvar", the page links). Without it the accent stays anthracite,
+  // and each card has its own wine's colour.
   return (
     <div style={accentStyle(filters.typ)}>
       <h1 className="mt-10 page-title">{typeLabel ?? "Alla viner"}</h1>

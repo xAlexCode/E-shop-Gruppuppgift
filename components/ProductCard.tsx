@@ -2,7 +2,7 @@ import Link from "next/link";
 import BottleImage from "@/components/BottleImage";
 import FavoriteButton from "@/components/FavoriteButton";
 import { formatPrice, lowStockText } from "@/lib/format";
-import { WINE_TYPES } from "@/lib/wine-types";
+import { WINE_TYPES, accentStyle } from "@/lib/wine-types";
 import AddToCartButton from "./AddToCartButton";
 
 // The fields the card needs. A page that shows cards selects these columns.
@@ -29,8 +29,9 @@ export type ProductCardWine = {
 // eager: load the image at once. Set it on cards that are visible when the page
 // opens, because one of their images can be the largest thing painted (LCP).
 // The card has its own light surface and border, because the bottle images have
-// no background. On hover the border turns the accent colour (wine red, or the
-// wine type's colour on /viner?typ=…); only the colour changes, so nothing moves.
+// no background. The card sets the accent to its own wine's type, on every page, so
+// the hover border, the focus rings, "Bara X kvar" and the buy button follow
+// the wine. On hover only the border's colour changes, so nothing moves.
 // Both links get a ring in the accent colour when focused with Tab.
 // A clear focus ring for the card's links, in the accent colour
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -51,7 +52,10 @@ export default function ProductCard({
   const lowStock = lowStockText(wine.stock);
 
   return (
-    <article className="flex flex-col rounded-md border border-line bg-card pb-4 transition-colors hover:border-accent">
+    <article
+      className="flex flex-col rounded-md border border-line bg-card pb-4 transition-colors hover:border-accent"
+      style={accentStyle(wine.type)}
+    >
       <div className="relative aspect-[4/5]">
         <Link href={href} className={`absolute inset-0 rounded-t-md ${focusRing}`}>
           <BottleImage

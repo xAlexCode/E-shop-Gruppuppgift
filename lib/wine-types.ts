@@ -15,9 +15,16 @@ export const WINE_TYPES = [
   { value: "alkoholfritt", label: "Alkoholfritt", accent: "#3f6343" },
 ];
 
-// The style that sets the accent colour for one wine type, for the element that
-// wraps the page. An unknown type, or no type, gives no style: the accent stays wine red.
+// The style that sets the accent colour for one wine type, on a product card, a
+// wine's page or /viner?typ=…. The hover is the accent with 20 % black mixed in.
+// An unknown type, or no type, gives no style: the accent stays anthracite.
 export function accentStyle(type: string): CSSProperties | undefined {
   const accent = WINE_TYPES.find((wineType) => wineType.value === type)?.accent;
-  return accent ? ({ "--color-accent": accent } as CSSProperties) : undefined;
+  if (!accent) {
+    return undefined;
+  }
+  return {
+    "--color-accent": accent,
+    "--color-accent-hover": `color-mix(in srgb, ${accent}, black 20%)`,
+  } as CSSProperties;
 }
