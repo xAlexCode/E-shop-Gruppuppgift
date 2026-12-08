@@ -122,7 +122,7 @@ export default function Home() {
   );
 }
 
-// The hero: a sand-coloured background with the still life next to the text.
+// The hero: the still life next to the text, straight on the paper.
 // The search field is a plain GET form, so "rioja" leads to /sok?q=rioja,
 // even without JavaScript.
 // From lg the text and the image are two columns, centred vertically. The text
@@ -132,11 +132,9 @@ export default function Home() {
 // content's edge. overflow-x-clip on the section cuts it off at the window's edge,
 // so there is never a horizontal scroll (unlike overflow-hidden, it doesn't
 // make the section a scroll container).
-// The sand tone is only a little lighter than the page, so a line under the hero
-// sets it apart from the selling points. The header's own line is the top edge.
 function Hero() {
   return (
-    <section className="overflow-x-clip border-b border-line bg-sand">
+    <section className="overflow-x-clip">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <h1 className="font-display tracking-[0.02em] text-5xl sm:text-7xl">

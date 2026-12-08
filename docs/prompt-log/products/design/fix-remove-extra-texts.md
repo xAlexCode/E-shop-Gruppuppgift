@@ -15,19 +15,21 @@ Translated from Swedish.
    - Answer/result: One plan for both the footer and the background, with a longer D6 line that mentions sand and the circles.
 5. "Yes, carry out both plans. The hero gets border-y border-line if the screenshots show it's needed. Yes, use your longer D6 line. Two commits on main without a push. Show me the screenshots before and after."
    - Answer/result: The footer as its own commit, then the background, with screenshots before and after.
+6. "Make the hero the same colour as the background, it's a bit too light as it is now… In app/page.tsx: remove bg-sand and border-b border-line from the hero section, so it lies straight on the paper. Change nothing else, and leave the other light surfaces as they are. Check that the space between the hero and the selling-point strip looks natural now that the line is gone. Update the D6 line and the log."
+   - Answer/result: The hero lies straight on the paper, with no line. The margins are unchanged.
 
 ## What we built
 - `/`: the hero starts with the H1 and ends with the search form. The wine types have a visually hidden heading "Vintyper" for screen readers.
 - `/viner` and `/sok`: the H1 comes straight after the breadcrumb.
 - The footer keeps "Ett skolprojekt. Endast för dig över 20 år." under the logo.
 - The footer's column headings "Upptäck" and "Mitt Korka-Upp-konto" (was "Mitt Korka Upp") are underlined, with the same offset as the links' hover underline. They are still `<p>`, not links. "Drick med omtanke." is removed.
-- The whole page is lighter: a white veil over the paper (`--paper-veil: 0.6`, set in `:root`, so one number changes it), white product cards, and sand turned into white at 70 %, so the hero, the type circles, "En god historia i varje flaska.", the summaries, the info boxes, the empty states and the filter chips are a little lighter than the page instead of darker. The type circles have `shadow-sm`, like the other buttons. The hero has a line under it.
+- The whole page is lighter: a white veil over the paper (`--paper-veil: 0.6`, set in `:root`, so one number changes it), white product cards, and sand turned into white at 70 %, so the hero, the type circles, "En god historia i varje flaska.", the summaries, the info boxes, the empty states and the filter chips are a little lighter than the page instead of darker. The type circles have `shadow-sm`, like the other buttons. The hero has no sand and no line of its own: it lies straight on the paper.
 
 ## Our own decisions
 - The four margin changes: the hero's H1 loses `mt-6`, since it is now first in its column; the wine type list loses `mt-10`, so there are 64 px (the section's `pt-16`) under the selling points instead of 104 px; the H1 on /viner and /sok goes from `mt-3` to `mt-10`, the label's old distance from the breadcrumb.
 - No new ticket, only a "Changed later" line under D7 in `docs/tickets/design.md`. Older prompt logs and ticket 08 still mention the texts, as a record of what was built then.
 - `components/Footer.tsx` is everyone's file (01). Lottie asked for the change and tells the group.
-- The hero got `border-b border-line`, not `border-y`: right above it is the header's own `border-b`, so a top border would make a double line. The header's line is the hero's top edge. Without the line, the hero (about `#fefdfb`) and the selling-point strip (the page, about `#fbf8f3`) were too close to tell apart.
+- The hero first got sand and `border-b border-line` (not `border-y`, since the header's own line is right above it). Lottie found the light hero too light, so it now lies straight on the paper, with neither. The selling-point strip then reads as the last row of the hero, and its own line under it sets the hero apart from the wine types. The space above the strip (the hero's `py-20`, `sm:py-28`) looked natural at 1280 and 390 px, so the margins are unchanged.
 - `--color-cream` is unchanged, since the age question, the quantity menu and the light text on wine red and in the footer use it. The veil is only on the body.
 - The cards' border (`#e0d4c1`) is 1.4:1 against the page and 1.5:1 against a white card. It is faint but visible in the screenshots, so `--color-line` is unchanged. It is a decoration, not the only sign of something you can click.
 - No new test: colours are checked with screenshots and a contrast calculation.
@@ -60,4 +62,10 @@ Contrast, worked out from the pixels of `paper-grain.webp` (the old paper gives 
 - [x] `npm test`: 115 passed, 7 failed: the 6 Stripe failures and one timeout in `order-confirmation.test.ts`, which passed when run on its own (6 of 6).
 - [x] `npm run build` passes
 - [x] `npm run lint` passes
-- [x] Screenshots before and after at 1280 px, with the age cookie set and one wine in the cart: `/`, `/viner`, `/viner/chianti-classico-2022`, `/varukorg` and `/logga-in`. The page is lighter, the cards stand out with their border, the circles lift with their shadow, the summary on `/varukorg` and the info on `/logga-in` are lighter boxes, and the hero is set apart by its line.
+- [x] Screenshots before and after at 1280 px, with the age cookie set and one wine in the cart: `/`, `/viner`, `/viner/chianti-classico-2022`, `/varukorg` and `/logga-in`. The page is lighter, the cards stand out with their border, the circles lift with their shadow, the summary on `/varukorg` and the info on `/logga-in` are lighter boxes, and the hero was set apart by its line (later removed, see below).
+
+### The hero on the paper
+- [x] `npm test`: 112 passed, 10 failed: the 6 Stripe failures and 4 timeouts (in `home-page.test.ts`, `sold-out.test.ts` and `checkout.test.ts`). Rerun on their own, those files passed, apart from the same Stripe failures.
+- [x] `npm run build` passes
+- [x] `npm run lint` passes
+- [x] Screenshots of `/` at 1280 and 390 px: the hero has the same colour as the page, with no line, and the space down to the selling points looks natural.
