@@ -1,5 +1,5 @@
 import sql from "./db";
-import { sendEmail } from "./resend";
+import { sendEmail } from "./integrations/email";
 
 // Owner: Users. Built in ticket 21.
 

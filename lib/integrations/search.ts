@@ -1,7 +1,7 @@
 import { algoliasearch } from "algoliasearch";
 // A relative path with .ts, not @/lib/db, so `npm run sync:search` can run this
 // file with Node directly: Node resolves neither @/ nor imports without an extension.
-import sql from "./db.ts";
+import sql from "../db.ts";
 
 // Owner: Products. The Algolia adapter: the only file that talks to Algolia.
 // The rest of the shop uses the three functions below.

@@ -1,8 +1,8 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import sql from "../lib/db";
-import { sendOrderConfirmation } from "../lib/email";
-import { sendEmail } from "../lib/resend";
+import { sendOrderConfirmation } from "../lib/order-confirmation";
+import { sendEmail } from "../lib/integrations/email";
 
 // sendOrderConfirmation() has neither a route nor a page, so the test calls it directly.
 // The emails go to Resend's test address, so no real person gets them.

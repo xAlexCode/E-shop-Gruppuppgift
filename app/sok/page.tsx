@@ -6,7 +6,7 @@ import { z } from "zod";
 import sql from "@/lib/db";
 import ProductCard, { type ProductCardWine } from "@/components/ProductCard";
 import { getFavoriteIds } from "@/lib/favorites";
-import { search, type SearchResult } from "@/lib/search";
+import { search, type SearchResult } from "@/lib/integrations/search";
 
 export const metadata: Metadata = {
   title: "Sök",
