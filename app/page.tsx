@@ -110,7 +110,7 @@ export default function Home() {
         ))}
       </section>
 
-      <section className="bg-sand px-4 py-20 text-center">
+      <section className="px-4 pb-20 text-center">
         <p className="text-xs uppercase tracking-widest">Mer än bara vin</p>
         <h2 className="mt-4 font-display tracking-[0.02em] text-4xl">En god historia i varje flaska.</h2>
         <p className="mx-auto mt-6 max-w-xl text-muted">

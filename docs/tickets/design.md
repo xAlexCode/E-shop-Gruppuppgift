@@ -195,7 +195,7 @@ Add to `tests/home-page.test.ts`: `/paper-grain.webp` responds `200` with the ty
 ### Done when
 - [x] Every criterion passes, checked by hand on mobile and desktop, and `npm test`, `npm run build` and `npm run lint` pass
 
-Changed later: the paper got a 60 % white veil to feel lighter, and the cards became white. Sand became lighter than the paper (white at 70 %), and the type circles got a small shadow. The hero has no sand of its own and lies straight on the paper.
+Changed later: the paper got a 60 % white veil to feel lighter, and the cards became white. Sand became lighter than the paper (white at 70 %), and the type circles got a small shadow. The hero and "En god historia i varje flaska." have no sand of their own and lie straight on the paper.
 
 ## D7: Hero with an illustration
 **Owner:** Products   **User stories:** P4   **Blocked by:** D6
