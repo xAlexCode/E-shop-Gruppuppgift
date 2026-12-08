@@ -55,4 +55,4 @@
 - [x] Integration tests pass
 - [x] Build passes
 - [x] Lint passes
-- [ ] All manual acceptance criteria verified
+- [x] All manual acceptance criteria verified
