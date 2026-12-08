@@ -176,7 +176,7 @@ Stripe tells the shop when a payment is done or has expired, and the shop update
 ### Acceptance criteria
 
 - [x] A signed `checkout.session.completed` responds `200`, the order becomes `paid`, and its wine's stock is lower in the database
-- [ ] After a purchase with the test card the confirmation page shows "Betald", the demo customer gets one email, and Algolia shows the same stock as the database
+- [x] After a purchase with the test card the confirmation page shows "Betald", the demo customer gets one email, and Algolia shows the same stock as the database
 - [x] The same event sent again responds `200`, and gives no second stock decrease and no new `email_sent_at`
 - [x] A signed `checkout.session.expired` responds `200`, and a `pending` order becomes `cancelled` with its stock unchanged
 - [x] With a wrong `RESEND_API_KEY` or Algolia key the order still becomes `paid`, and the webhook responds `200`
@@ -184,7 +184,7 @@ Stripe tells the shop when a payment is done or has expired, and the shop update
 
 ### Done when
 
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 27: Only paid orders count for reviews
 
