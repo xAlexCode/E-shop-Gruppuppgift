@@ -30,16 +30,22 @@ Later changes, on `main` (2026-12-08):
    - Answer/result: Measured 112 px above and 176 px under (the hero's `py-28` plus the wine types' `pt-16`). Changing only the hero's padding couldn't make them equal and show the glass buttons, so Lottie let the wine types' section change too: the hero `pt-10` with no bottom padding, the wine types `pt-10`. Now 40 px above and under at 1024, 1280, 1440 and 360 px, and the glass buttons end at 786 px at 1280 × 800.
 11. "The speech bubbles should move when the pointer is over the hero image. Keep the load animation. On hover they sway gently up and down a few pixels, in a calm loop (about 2–3 s), at different paces … when the pointer leaves they glide back and stand still … pure CSS … no movement at all with prefers-reduced-motion … nothing else in the layout moves."
    - Answer/result: A plan with two layers per bubble and a registered `--sway` variable, then built and measured.
+12. "Create a little more space again between the hero and the buttons." Then: "OK, go with pt-12 and commit on main."
+   - Answer/result: Showed that only `pt-12` (48 px) keeps the wine glass buttons with their names above the fold at 1280 × 800 (they end at 794 px; `pt-14` and `pt-16` cut the names). Changed the wine types' section to `pt-12`.
+13. "Mirror the image in the hero too." Then: "I've mirrored the image file itself instead, so don't use -scale-x-100 … Move the bubbles according to your plan: 'Handplockat av vinälskare' right of the man on the ladder with the tip to the left, and 'Små producenter, stora smaker' above the person by the bread with the tip down. Check at 1024, 1280, 1440 and 360 px, and that the sway on hover still looks right."
+   - Answer/result: Mirrored the bubbles' places in `globals.css`: the ladder bubble `left: 71.5%` with its tip and pop-in from the left, the bread bubble `right: 63.5%` with its tip and pop-in 2.5rem in from the right. Measured and checked the screenshots.
 
 What changed later:
 - The image is a miniature scene (973×703) with tiny people around a glass of orange wine. From `lg` it is the column's width, from `xl` 116 % of it (`sizes`: 590 px from 1280, 570 px from 1024), so the whole scene is inside the window at 1024 and 1280 px.
 - The selling points are one `<ul>` in the hero: below `lg` a row under the image with ✓ (hidden from screen readers), from `lg` speech bubbles on the image. Each `<li>` (`hero-bubble`) is placed in % and sways; the `<span>` inside (`hero-bubble-box`) is the white box with the tip, and pops in. The strip under the hero is gone.
 - The sway: `@keyframes bubble-sway` moves the bubble with `translate` by `--sway`, which is registered with `@property` and is `0px` until `.group:hover` makes it `3px`, with a 0.6 s transition. The animation always runs, so the bubbles glide back when the pointer leaves instead of jumping. The first sways every 2.6 s, the second every 2.2 s and half a beat later. Nothing in the hero can get focus, so it is only on hover (and only on devices with hover).
-- The hero has 40 px above its content and 40 px under it, to the wine glass buttons.
+- The hero has 40 px above its content and 48 px under it, to the wine glass buttons (`pt-12` on their section).
+- The image is mirrored (the file, 973×703 as before): the glass and the man on the ladder are on the right, the bread and the cheese on the left, and the bubbles are mirrored with it.
 
 Measured in headless Chrome:
 - The hero: before 112 px above, 176 px under, 648 px high, glass buttons ending at 994 px at 1280 × 800 (not visible). After: 40/40 at 1024, 1280, 1440 and 360 px, 464 px high at 1280, glass buttons ending at 786 px at 1280 × 800 and 679 px at 1024 × 768.
 - The bubbles at 1024, 1280 and 1440 px point at the right people and don't overlap the text, the tiny people or the glass; at 1024 px the first one reaches 19 px left of the image, 21 px from the text. No horizontal scroll.
+- After the mirroring: at 1280 and 1440 px the ladder bubble is at 695–933 and the bread bubble at 116–354 of the image's 973 px, clear of the glass (about 423–638) and the tiny people, pointing at the right people. At 1024 px the ladder bubble reaches 19 px past the image's right edge, still inside the window. No horizontal scroll at 1024, 1280, 1440 or 360 px, and the sway, the glide back and reduced motion behave as before.
 - The sway: still with the pointer away; on hover each bubble moves about 3 px with its own pace; the boxes of every other element on the page are the same during the sway; about 0.45 s after the pointer leaves, they are back in place. With reduced motion no animation runs and they are visible at once.
 
 ## What we built

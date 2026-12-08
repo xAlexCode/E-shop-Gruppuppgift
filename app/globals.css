@@ -279,40 +279,41 @@
     rotate: 45deg;
   }
 
-  /* Left of the man on the ladder, above the ladder, with the tip to the right */
+  /* Right of the man on the ladder (right of the glass), above the ladder,
+     with the tip to the left */
   .hero-bubble-ladder {
     top: 6%;
-    right: 71.5%;
+    left: 71.5%;
   }
 
   .hero-bubble-ladder .hero-bubble-box {
-    transform-origin: right center;
+    transform-origin: left center;
   }
 
   .hero-bubble-ladder .hero-bubble-box::after {
     top: calc(50% - 0.3125rem);
-    right: -0.3125rem;
+    left: -0.3125rem;
   }
 
-  /* Above the person cutting the bread, right of the glass, with the tip down.
-     It starts at 63.5 %, so it stays clear of the image's right edge also where
-     the image is smallest (1024 px), and its tip sits 2.5rem in, above the person.
+  /* Above the person cutting the bread (left of the glass), with the tip down.
+     Its right edge is at 36.5 % of the image (right: 63.5 %), clear of the
+     glass, and its tip sits 2.5rem in from the right, above the person.
      It sways a little faster and half a beat later than the first one. */
   .hero-bubble-bread {
     bottom: 69.5%;
-    left: 63.5%;
+    right: 63.5%;
     animation-duration: 2.2s;
     animation-delay: -1.1s;
   }
 
   .hero-bubble-bread .hero-bubble-box {
-    transform-origin: 2.8125rem bottom;
+    transform-origin: calc(100% - 2.8125rem) bottom;
     animation-delay: 0.9s;
   }
 
   .hero-bubble-bread .hero-bubble-box::after {
     bottom: -0.3125rem;
-    left: 2.5rem;
+    right: 2.5rem;
   }
 }
 
