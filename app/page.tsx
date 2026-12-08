@@ -50,12 +50,6 @@ export default function Home() {
     <>
       <Hero />
 
-      {/* The selling points. The text about free shipping is removed. */}
-      <ul className="flex flex-col items-center justify-center gap-3 border-b border-line px-4 py-5 text-sm sm:flex-row sm:gap-16">
-        <li>✓ Handplockat av vinälskare</li>
-        <li>✓ Små producenter, stora smaker</li>
-      </ul>
-
       <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
         {/* No visible heading, but a screen reader still gets one for the section */}
         <h2 className="sr-only">Vintyper</h2>
@@ -141,6 +135,10 @@ export default function Home() {
 // content's edge. overflow-x-clip on the section cuts it off at the window's edge,
 // so there is never a horizontal scroll (unlike overflow-hidden, it doesn't
 // make the section a scroll container).
+// The selling points are one list, so their text is in the HTML only once and a
+// screen reader reads them as a list. Below lg they are a row under the image.
+// From lg they are speech bubbles on top of the image (hero-bubble in globals.css),
+// placed in % of the box around the image, so they follow it when it scales.
 function Hero() {
   return (
     <section className="overflow-x-clip">
@@ -169,21 +167,36 @@ function Hero() {
           </form>
         </div>
 
-        {/* Decorative, so alt="" and a screen reader skips it. The image has a
-            transparent background, so the paper and the sand tone show through.
-            preload replaces priority in Next.js 16: the image is above the fold.
-            sizes: from lg the image is 135% of its column, which is at most about
-            507px wide (1/2.1 of max-w-6xl minus padding and gap), so at most 685px.
-            Below lg it is the full width. */}
-        <Image
-          src="/hero-still-life.webp"
-          alt=""
-          width={1188}
-          height={737}
-          preload
-          sizes="(min-width: 1024px) 685px, 100vw"
-          className="h-auto w-full lg:w-[135%] lg:max-w-none"
-        />
+        {/* The image is decorative, so alt="" and a screen reader skips it. It has
+            a transparent background, so the paper shows through. preload replaces
+            priority in Next.js 16: the image is above the fold.
+            sizes: from lg the box is 116% of its column, which is at most about
+            507px wide (1/2.1 of max-w-6xl minus padding and gap), so at most 590px.
+            116% keeps the hero as high as before and the whole scene inside the
+            window at 1280px. Below lg it is the full width. */}
+        <div className="relative lg:w-[116%] lg:max-w-none">
+          <Image
+            src="/hero-still-life.webp"
+            alt=""
+            width={973}
+            height={703}
+            preload
+            sizes="(min-width: 1024px) 590px, 100vw"
+            className="h-auto w-full"
+          />
+          <ul className="mt-8 flex flex-col items-center justify-center gap-3 text-sm sm:flex-row sm:gap-16 lg:mt-0">
+            {/* Points at the man pouring wine on the ladder */}
+            <li className="hero-bubble hero-bubble-ladder">
+              <span aria-hidden="true" className="lg:hidden">✓ </span>
+              Handplockat av vinälskare
+            </li>
+            {/* Points at the person cutting the bread */}
+            <li className="hero-bubble hero-bubble-bread">
+              <span aria-hidden="true" className="lg:hidden">✓ </span>
+              Små producenter, stora smaker
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
   );

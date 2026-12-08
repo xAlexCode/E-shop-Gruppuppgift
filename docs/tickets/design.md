@@ -221,3 +221,7 @@ Add to `tests/home-page.test.ts`: `/` responds `200`, its HTML contains `hero-st
 Changed later: the label, 'Utforska alla viner' and the heading 'Vad är du sugen på?' were removed from the home page, and 'Hitta din nästa favorit' from /viner and /sok, to make the pages calmer.
 
 Changed later: the still life was redrawn in the same style as the other illustrations.
+
+Changed later: the still life was replaced by a miniature scene with tiny people around a glass of orange wine, in the same style as the bottle illustrations. From `lg` the image is 116 % of its column instead of 135 %, so the hero stays as high as before and the whole scene is inside the window at 1280 px.
+
+Changed later: the selling points "Handplockat av vinälskare" and "Små producenter, stora smaker" are speech bubbles on the hero image from `lg`, instead of a strip with a line under the hero. They are real text in one list, placed in % on top of the image, with a small tip towards the man pouring wine on the ladder and the person cutting the bread, without covering the tiny people or the glass. They fade in and grow from 90 % to 100 % from their tip, the second 0.6 s after the first, once, and with `prefers-reduced-motion` they are shown at once. Below `lg` the same list is a row under the image.

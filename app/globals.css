@@ -210,6 +210,79 @@
   }
 }
 
+/* The selling points as speech bubbles on the hero image, from lg. Below lg
+   they are a plain row under the image, so these rules are only from lg.
+   Each bubble is placed in % of the box around the image (973 × 703), so it
+   follows the image when it scales, and stays clear of the tiny people and the
+   glass. The tip is a small white square turned 45°, pointing at the person.
+   The bubbles fade in and grow from 90 % to 100 % from their tip, once, the
+   second 0.6 s after the first. opacity: 0 doesn't hide them from a screen
+   reader, so the list is read even before the animation has played. With
+   prefers-reduced-motion they are shown at once. */
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (width >= 64rem) {
+  .hero-bubble {
+    @apply rounded-md bg-white text-xs shadow-sm;
+    position: absolute;
+    width: max-content;
+    max-width: 9rem;
+    padding: 0.5rem 0.75rem;
+    animation: bubble-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  }
+
+  .hero-bubble::after {
+    content: "";
+    position: absolute;
+    width: 0.625rem;
+    height: 0.625rem;
+    background-color: white;
+    rotate: 45deg;
+  }
+
+  /* Left of the man on the ladder, above the ladder, with the tip to the right */
+  .hero-bubble-ladder {
+    top: 6%;
+    right: 71.5%;
+    transform-origin: right center;
+  }
+
+  .hero-bubble-ladder::after {
+    top: calc(50% - 0.3125rem);
+    right: -0.3125rem;
+  }
+
+  /* Above the person cutting the bread, right of the glass, with the tip down.
+     At 1024 px the image goes past the window's edge, so the bubble starts at
+     63.5 % to stay inside the window, and its tip sits 2.5rem in, above the person. */
+  .hero-bubble-bread {
+    bottom: 69.5%;
+    left: 63.5%;
+    transform-origin: 2.8125rem bottom;
+    animation-delay: 0.9s;
+  }
+
+  .hero-bubble-bread::after {
+    bottom: -0.3125rem;
+    left: 2.5rem;
+  }
+}
+
+@media (width >= 64rem) and (prefers-reduced-motion: reduce) {
+  .hero-bubble {
+    animation: none;
+  }
+}
+
 /* How strong the white veil over the paper is: 0 is the plain paper, 1 is white */
 :root {
   --paper-veil: 0.6;

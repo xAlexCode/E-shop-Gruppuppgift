@@ -26,6 +26,17 @@ describe("P4: the home page", () => {
     expect(html).toContain('name="q"');
   });
 
+  // D7: the selling points are one list in the hero, speech bubbles from lg.
+  // Next also puts a copy of the page in a script, so only text that ends an <li> counts.
+  it("has each selling point once, in a list item", async () => {
+    const { response, html } = await getHomePage();
+
+    expect(response.status).toBe(200);
+    for (const point of ["Handplockat av vinälskare", "Små producenter, stora smaker"]) {
+      expect(html.split(`${point}</li>`).length - 1).toBe(1);
+    }
+  });
+
   it("shows the seven types as links after the heading Vintyper", async () => {
     const { html } = await getHomePage();
 
