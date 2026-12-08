@@ -102,8 +102,10 @@ export default function Home() {
               <h3 className="mt-4 font-display tracking-[0.02em] text-3xl">{collection.title}</h3>
               <p className="mt-4 text-sm">{collection.text} →</p>
             </div>
-            {/* The box must be 4:5 like the image, so the name lands on the label */}
-            <div className="absolute top-6 -right-4 aspect-[4/5] w-40 rotate-12">
+            {/* The box must be 4:5 like the image, so the name lands on the label.
+                top-1/2 and -translate-y-1/2 centre it in the card's height,
+                however tall the text makes the card. */}
+            <div className="absolute top-1/2 -right-4 aspect-[4/5] w-40 -translate-y-1/2 rotate-12">
               <BottleImage name="Korka Upp." type={collection.bottle} sizes="160px" decorative />
             </div>
           </Link>

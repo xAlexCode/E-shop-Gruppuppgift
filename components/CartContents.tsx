@@ -119,9 +119,10 @@ function CartRows({ ids }: { ids: string }) {
                 >
                   Ta bort
                 </button>
+                {/* The row's total, at the far right of the same line */}
+                <p className="ml-auto whitespace-nowrap font-medium">{formatPrice(total)}</p>
               </div>
             </div>
-            <p className="shrink-0 text-sm font-medium">{formatPrice(total)}</p>
           </li>
         ))}
       </ul>
