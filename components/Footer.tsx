@@ -14,7 +14,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <p className="font-medium">Upptäck</p>
+          <p className="font-medium underline underline-offset-4">Upptäck</p>
           <ul className="mt-4 space-y-3 text-sm">
             <li><Link href="/viner" className={footerLink}>Alla viner</Link></li>
             <li><Link href="/viner?typ=rott" className={footerLink}>Rött</Link></li>
@@ -23,11 +23,10 @@ export default function Footer() {
         </div>
 
         <div>
-          <p className="font-medium">Mitt Korka Upp</p>
+          <p className="font-medium underline underline-offset-4">Mitt Korka-Upp-konto</p>
           <ul className="mt-4 space-y-3 text-sm">
             <li><Link href="/konto" className={footerLink}>Mitt konto</Link></li>
             <li><Link href="/varukorg" className={footerLink}>Din varukorg</Link></li>
-            <li className="text-xs">Drick med omtanke.</li>
           </ul>
         </div>
       </div>
