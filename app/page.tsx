@@ -63,12 +63,14 @@ export default function Home() {
         <ul className="grid grid-cols-4 gap-y-8 sm:grid-cols-7">
           {WINE_TYPES.map((type) => (
             <li key={type.value}>
-              {/* On hover the circle lifts 2 px and glows in its glass colour (--glass),
-                  like the buttons. With prefers-reduced-motion only the glow shows. */}
+              {/* On hover the circle lifts 2 px and glows in its wine type's accent
+                  colour (--glow, the same as accentStyle gives), like the buttons. The
+                  pale glass colours would barely show as a glow. With
+                  prefers-reduced-motion only the glow shows. */}
               <Link href={`/viner?typ=${type.value}`} className="group flex flex-col items-center gap-3 text-sm">
                 <span
-                  className="flex h-16 w-16 items-center justify-center rounded-full border border-line bg-sand shadow-sm transition-[box-shadow,transform] duration-150 group-hover:-translate-y-0.5 group-hover:shadow-[0_6px_16px_color-mix(in_srgb,var(--glass)_35%,transparent)] motion-reduce:group-hover:translate-y-0 sm:h-20 sm:w-20"
-                  style={{ "--glass": GLASS_COLORS[type.value] } as CSSProperties}
+                  className="flex h-16 w-16 items-center justify-center rounded-full border border-line bg-sand shadow-sm transition-[box-shadow,transform] duration-150 group-hover:-translate-y-0.5 group-hover:shadow-[0_6px_16px_color-mix(in_srgb,var(--glow)_35%,transparent)] motion-reduce:group-hover:translate-y-0 sm:h-20 sm:w-20"
+                  style={{ "--glow": type.accent } as CSSProperties}
                 >
                   <WineGlass color={GLASS_COLORS[type.value]} />
                 </span>

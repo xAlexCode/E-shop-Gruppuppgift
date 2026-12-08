@@ -58,14 +58,14 @@ export default function AgeQuestion() {
             <button
               type="button"
               onClick={confirmAge}
-              className="btn-primary"
+              className="btn-primary min-w-28"
             >
               Ja
             </button>
             <button
               type="button"
               onClick={() => setDeclined(true)}
-              className="cursor-pointer border border-line px-8 py-3 font-semibold"
+              className="btn-secondary min-w-28"
             >
               Nej
             </button>

@@ -17,8 +17,16 @@ Translated from Swedish.
    - Answer/result: A plan and three questions: should the glasses lift too, should the search arrow inside the search box react, and should the age question's "Ja" and the empty states' links become `btn-primary`.
 6. "OK. 1: The glasses lift 2 px too, and get the glow in their glass colour. 2: Yes, the search arrow in the search box gets neither lift nor glow, only the lighter colour. 3: Yes, swap the age question's 'Ja' and the empty states' links to btn-primary, and list the changes in others' files in the log. Commit without a push."
    - Answer/result: Built it, measured the layout and took the screenshots, ran the tests, the build and lint.
+7. "Two adjustments, then the branch is done: 1. The age question's 'Nej' becomes btn-secondary, so 'Ja' and 'Nej' have the same shape and size. 2. The wine glasses glow in their wine type's accent colour (the same as accentStyle(type) gives) instead of the glass's pale colour, so the glow shows as clearly around every glass. Screenshots of hover on the white, rosé and red glass, and of the age question. Update the log and commit without a push."
+   - Answer/result: A short plan and one question: the buttons get the same height and shape, but the width follows the text. Should they be exactly as wide (`min-w-28`)?
+8. "OK. Yes, give both min-w-28 so they are as wide."
+   - Answer/result: Built it, took the screenshots, ran the tests, the build and lint.
 
 ## What we built
+Fourth round:
+- The age question's "Ja" (`btn-primary`) and "Nej" (`btn-secondary`) both have `min-w-28`: 112 × 48 px, the same 6 px corners, and the same hover with lift and glow.
+- The wine glass circles glow in their wine type's accent colour (`type.accent` from `lib/wine-types.ts`, the same as `accentStyle` gives) instead of the pale glass colour. The variable is renamed `--glow`. The wine in the glass still has its glass colour.
+
 Third round (lift and glow):
 - `btn-primary` and `btn-secondary` (so also the card's "Lägg i varukorg") lift 2 px on hover and get a glow in their own accent colour, 35 % of it: olive on a white wine's card, anthracite outside a wine. The glow replaces `btn-secondary`'s small shadow while hovered. The transition (150 ms) covers the colour, the shadow and the lift.
 - Only buttons that can be used react (`:not(:disabled)`). "Slutsåld" (`btn-sold-out`) has no hover at all.
@@ -88,6 +96,10 @@ Third round:
 - `app/konto/recensioner/page.tsx`: "Se alla viner" the same → `btn-primary mt-6`.
 - `app/viner/[slug]/not-found.tsx`: "Se alla viner" `mt-8 inline-block bg-accent px-6 py-3 text-white hover:opacity-90` → `btn-primary mt-8`.
 
+Fourth round:
+- `components/AgeQuestion.tsx`: "Ja" `btn-primary` → `btn-primary min-w-28`. "Nej" `cursor-pointer border border-line px-8 py-3 font-semibold` → `btn-secondary min-w-28`.
+- `app/page.tsx`: the circle's `style={{ "--glass": GLASS_COLORS[type.value] }}` → `style={{ "--glow": type.accent }}`, `var(--glass)` → `var(--glow)` in its shadow class, and the comment above it.
+
 ## Problems and how we solved them
 - Third round: Chrome reports the glass circle's `transform` as `none` on hover, because Tailwind v4 lifts with the CSS property `translate` → checked `translate` instead: `0px -2px`, and `0px` with reduced motion.
 - In the second round, `btn-secondary`'s hover (accent text) and the page links' hover (accent border and text) didn't show in anthracite. `bg-line`, as on +/−, gives the sparkling accent only 4.27:1 → they are underlined on hover instead, like the text links.
@@ -100,6 +112,7 @@ Third round:
 ## Our own decisions
 - The heart (`FavoriteButton`, another role's file) stays wine red.
 - The page links had no wine red before; they now get the accent on hover and a focus ring in it.
+- Fourth round: replaces two third-round decisions: "Nej" no longer keeps its square border, and the glasses no longer glow in their pale glass colour.
 - Third round: the 404 page's "Se alla viner" also became `btn-primary`, like the empty states' links, so every button-looking link reacts the same way. The age question's "Nej" keeps its square border, so "Ja" now has rounded corners and "Nej" doesn't.
 - Third round: the glow follows the formula (35 % of the colour), so it is faint around the pale glasses (white, rosé, sparkling) and clearer around red.
 - Third round: no new test. It is only CSS, with no new route or HTML to fetch, and AGENTS.md says not to add code only to test. The check is the measurement in the browser.
@@ -113,4 +126,5 @@ Third round:
 - [x] Checked in the browser, first round: `/viner?typ=vitt`, `/viner?typ=rose`, Dom Pérignon, Tignanello; hover and Tab focus on "Visa viner", "Sortera", a card and the page links
 - [x] Checked in the browser, second round: `/`, `/viner`, `/viner?typ=vitt`, `/varukorg` with one wine, `/logga-in`; anthracite banner, cart count and buttons, hover #555451 on the search button, "Visa viner" and "Till kassan"; a red and a white card's hover border; Tab focus on "Sortera", a card and "Logga in"; underline on the header links, "Sortera", "Ny här? Skapa ett konto" and "Nästa"; `bg-line` on +; the logo's dot and the hearts wine red
 - [x] Checked in the browser, third round: hover on a white wine's "Lägg i varukorg" and "Visa viner" on `/viner?typ=vitt`, on the anthracite "Sortera", "Visa viner" and "Logga in", and on the white, red and rosé glasses: each lifts 2 px and glows in its colour. The boxes of every other element on the page are the same before and during hover, so nothing jumps. The search arrow and "Slutsåld" don't react. Tab focus on a card's button still has the 2 px ring in the accent. With reduced motion there is no lift, but the glow is there
+- [x] Checked in the browser, fourth round: the age question (without the `age_ok` cookie): "Ja" and "Nej" both 112 × 48 px with 6 px corners, and "Nej" lifts, glows and is underlined on hover. Hover on the white, rosé and red glasses: each glows in its type's accent (#6b5a12, #9c2f55, #6a1f35 at 35 %)
 - [x] Test seen failing once: `accentStyle` always returned nothing, and both accent checks failed. Second round: the card's style removed, and both card checks failed
