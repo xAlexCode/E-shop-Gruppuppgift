@@ -1,7 +1,7 @@
-import { sendOrderConfirmation } from "@/lib/email";
-import { markOrderCancelled, markOrderPaid } from "@/lib/payments";
-import { syncStock } from "@/lib/search";
-import { verifyWebhook } from "@/lib/stripe";
+import { sendOrderConfirmation } from "@/lib/order-confirmation";
+import { markOrderCancelled, markOrderPaid } from "@/lib/order-status";
+import { syncStock } from "@/lib/integrations/search";
+import { verifyWebhook } from "@/lib/integrations/payment";
 
 export async function POST(request: Request) {
   let event;
@@ -14,12 +14,12 @@ export async function POST(request: Request) {
   }
 
   try {
-    if (event.type === "checkout.session.expired") {
-      await markOrderCancelled(event.data.object.id);
+    if (event.type === "expired") {
+      await markOrderCancelled(event.sessionId);
     }
 
-    if (event.type === "checkout.session.completed") {
-      const { changed, orderId, productIds } = await markOrderPaid(event.data.object.id);
+    if (event.type === "paid") {
+      const { changed, orderId, productIds } = await markOrderPaid(event.sessionId);
       if (changed && orderId) {
         try {
           await sendOrderConfirmation(orderId, `order-confirmation/${orderId}`);

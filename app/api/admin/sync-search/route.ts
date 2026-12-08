@@ -1,5 +1,5 @@
 import { getUser } from "@/lib/auth";
-import { syncAllProducts } from "@/lib/search";
+import { syncAllProducts } from "@/lib/integrations/search";
 
 // POST /api/admin/sync-search sends every wine to Algolia.
 // 200 { count } when it worked, 401 if nobody is logged in,

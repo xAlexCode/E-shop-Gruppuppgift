@@ -41,7 +41,22 @@ export async function createCheckout(order: CheckoutOrder): Promise<{ id: string
   return { id: session.id, url: session.url };
 }
 
-// Touchpoint: returns Stripe's event, or throws when the signature is wrong.
-export function verifyWebhook(body: string, signature: string): Stripe.Event {
-  return Stripe.webhooks.constructEvent(body, signature, process.env.STRIPE_WEBHOOK_SECRET!);
+// Our own type for a payment event, so the rest of the shop never sees Stripe's types.
+export type PaymentEvent = {
+  id: string;
+  type: "paid" | "expired" | "other";
+  sessionId: string;
+};
+
+// Touchpoint: returns the event as a PaymentEvent, or throws when the signature is wrong.
+export function verifyWebhook(body: string, signature: string): PaymentEvent {
+  const event = Stripe.webhooks.constructEvent(body, signature, process.env.STRIPE_WEBHOOK_SECRET!);
+  // Both checkout.session events carry the Checkout Session, and its id is our stripe_session_id.
+  const session = event.data.object as { id: string };
+
+  let type: PaymentEvent["type"] = "other";
+  if (event.type === "checkout.session.completed") type = "paid";
+  if (event.type === "checkout.session.expired") type = "expired";
+
+  return { id: event.id, type, sessionId: session.id };
 }

@@ -177,3 +177,4 @@ The shop runs on Vercel with all three services, and a new member can set it up 
 ### Done when
 
 - [x] Every criterion passes, checked by hand, and `npm test`, `npm run build` and `npm run lint` pass
+- [x] Afterwards: the adapters moved to `lib/integrations/` (`search.ts`, `payment.ts`, `email.ts`), as the integration requirement asks, and the webhook uses our own `PaymentEvent` type instead of Stripe's. `lib/email.ts` became `lib/order-confirmation.ts` and `lib/payments.ts` became `lib/order-status.ts`, so the names don't mix with the adapters
