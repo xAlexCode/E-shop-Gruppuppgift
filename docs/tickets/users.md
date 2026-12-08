@@ -168,12 +168,12 @@ The shop runs on Vercel with all three services, and a new member can set it up 
 
 ### Acceptance criteria
 
-- [ ] The README describes how to set up Stripe, Algolia and Resend, and how to sync Algolia again
-- [ ] `.env.example` lists every key, without values
-- [ ] On Vercel, a purchase with the test card shows "Betald" on the confirmation page, sends one email, and gives a lower stock in the database and the same stock in Algolia
-- [ ] On Vercel, `/sok?q=grill` finds wines, and Föregående and Nästa keep the search term
-- [ ] Error case: with a wrong Algolia or Resend key on Vercel, a wine can still be bought and the order becomes `paid`
+- [x] The README describes how to set up Stripe, Algolia and Resend, and how to sync Algolia again
+- [x] `.env.example` lists every key, without values
+- [x] On Vercel, a purchase with the test card shows "Betald" on the confirmation page, sends one email, and gives a lower stock in the database and the same stock in Algolia
+- [x] On Vercel, `/sok?q=grill` finds wines, and Föregående and Nästa keep the search term
+- [x] Error case: with a wrong Algolia or Resend key on Vercel, a wine can still be bought and the order becomes `paid`
 
 ### Done when
 
-- [ ] Every criterion passes, checked by hand, and `npm test`, `npm run build` and `npm run lint` pass
+- [x] Every criterion passes, checked by hand, and `npm test`, `npm run build` and `npm run lint` pass
