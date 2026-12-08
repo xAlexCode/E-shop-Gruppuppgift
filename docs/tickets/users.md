@@ -146,17 +146,17 @@ A logged-in customer sees each order's status in `/konto/ordrar` ("Betald", "Vä
 
 ### Acceptance criteria
 
-- [ ] `/konto/ordrar` shows each order's status: "Betald", "Väntar på betalning" or "Avbruten"
-- [ ] Paid orders have the button "Skicka igen", and it is disabled while it sends
-- [ ] `POST /api/orders/[id]/resend-email` on the customer's own paid order responds `200`, sends the email and updates `email_sent_at`, and the page shows "Mejlet är skickat"
-- [ ] A second try within a minute responds `429`, and the page shows "Vänta en minut innan du skickar igen."
-- [ ] An order that isn't paid responds `409`; an invalid id responds `400`
-- [ ] When Resend doesn't answer, the route responds `503` and the page shows "Mejlet kunde inte skickas just nu."
-- [ ] Error case: someone else's order or a guest order responds `404`, and without a login `401`
+- [x] `/konto/ordrar` shows each order's status: "Betald", "Väntar på betalning" or "Avbruten"
+- [x] Paid orders have the button "Skicka igen", and it is disabled while it sends
+- [x] `POST /api/orders/[id]/resend-email` on the customer's own paid order responds `200`, sends the email and updates `email_sent_at`, and the page shows "Mejlet är skickat"
+- [x] A second try within a minute responds `429`, and the page shows "Vänta en minut innan du skickar igen."
+- [x] An order that isn't paid responds `409`; an invalid id responds `400`
+- [x] When Resend doesn't answer, the route responds `503` and the page shows "Mejlet kunde inte skickas just nu."
+- [x] Error case: someone else's order or a guest order responds `404`, and without a login `401`
 
 ### Done when
 
-- [ ] Every criterion passes, checked by hand, and the tests and the build pass
+- [x] Every criterion passes, checked by hand, and the tests and the build pass
 
 ## 31: README and Vercel
 
