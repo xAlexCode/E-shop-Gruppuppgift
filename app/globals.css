@@ -262,8 +262,8 @@
   }
 
   /* Above the person cutting the bread, right of the glass, with the tip down.
-     At 1024 px the image goes past the window's edge, so the bubble starts at
-     63.5 % to stay inside the window, and its tip sits 2.5rem in, above the person. */
+     It starts at 63.5 %, so it stays clear of the image's right edge also where
+     the image is smallest (1024 px), and its tip sits 2.5rem in, above the person. */
   .hero-bubble-bread {
     bottom: 69.5%;
     left: 63.5%;

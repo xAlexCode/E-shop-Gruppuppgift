@@ -50,7 +50,9 @@ export default function Home() {
     <>
       <Hero />
 
-      <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
+      {/* pt-10 (40 px) matches the space above the hero's content (its pt-10),
+          and lets the wine glass buttons show above the fold at 1280 × 800 */}
+      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
         {/* No visible heading, but a screen reader still gets one for the section */}
         <h2 className="sr-only">Vintyper</h2>
 
@@ -139,10 +141,12 @@ export default function Home() {
 // screen reader reads them as a list. Below lg they are a row under the image.
 // From lg they are speech bubbles on top of the image (hero-bubble in globals.css),
 // placed in % of the box around the image, so they follow it when it scales.
+// pt-10 and no bottom padding: the wine types' pt-10 below gives the same 40 px
+// under the hero's content as above it.
 function Hero() {
   return (
     <section className="overflow-x-clip">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-[1.1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 sm:px-6 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <h1 className="font-display tracking-[0.02em] text-5xl sm:text-7xl">
             Gott vin.
@@ -170,18 +174,19 @@ function Hero() {
         {/* The image is decorative, so alt="" and a screen reader skips it. It has
             a transparent background, so the paper shows through. preload replaces
             priority in Next.js 16: the image is above the fold.
-            sizes: from lg the box is 116% of its column, which is at most about
+            sizes: from xl the box is 116% of its column, which is at most about
             507px wide (1/2.1 of max-w-6xl minus padding and gap), so at most 590px.
-            116% keeps the hero as high as before and the whole scene inside the
-            window at 1280px. Below lg it is the full width. */}
-        <div className="relative lg:w-[116%] lg:max-w-none">
+            116% keeps the whole scene inside the window at 1280px. From lg to xl
+            it is the column's width (at most about 570px), so at 1024px the image
+            isn't cut off at the window's edge. Below lg it is the full width. */}
+        <div className="relative lg:w-full xl:w-[116%] xl:max-w-none">
           <Image
             src="/hero-still-life.webp"
             alt=""
             width={973}
             height={703}
             preload
-            sizes="(min-width: 1024px) 590px, 100vw"
+            sizes="(min-width: 1280px) 590px, (min-width: 1024px) 570px, 100vw"
             className="h-auto w-full"
           />
           <ul className="mt-8 flex flex-col items-center justify-center gap-3 text-sm sm:flex-row sm:gap-16 lg:mt-0">
