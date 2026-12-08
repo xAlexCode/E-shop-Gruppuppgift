@@ -25,7 +25,7 @@
    card, /viner?typ=… and a wine's page set it to the wine type's colour
    (accentStyle in lib/wine-types.ts) on their own element. Not "inline", so
    bg-accent becomes var(--color-accent) and follows the value on the nearest
-   element. The logo's dot, the heart and the error messages stay wine red.
+   element. The heart and the error messages stay wine red.
    Accent-hover is btn-primary's hover. It is set together with the accent,
    because a variable built from another variable is worked out where it is set.
    Anthracite gets 20 % lighter (#555451): 20 % darker can't be seen. With light

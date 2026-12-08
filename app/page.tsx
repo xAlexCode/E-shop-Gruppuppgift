@@ -109,7 +109,7 @@ export default function Home() {
                 top-1/2 and -translate-y-1/2 centre it in the card's height,
                 however tall the text makes the card. */}
             <div className="absolute top-1/2 -right-4 aspect-[4/5] w-40 -translate-y-1/2 rotate-12">
-              <BottleImage name="Korka Upp." type={collection.bottle} sizes="160px" decorative />
+              <BottleImage name="Korka Upp" type={collection.bottle} sizes="160px" decorative />
             </div>
           </Link>
         ))}
