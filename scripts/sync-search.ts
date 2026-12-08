@@ -3,7 +3,7 @@
 // with .ts, since Node resolves neither @/ nor imports without an extension,
 // and package.json loads .env with --env-file.
 import sql from "../lib/db.ts";
-import { syncAllProducts } from "../lib/search.ts";
+import { syncAllProducts } from "../lib/integrations/search.ts";
 
 try {
   const count = await syncAllProducts();

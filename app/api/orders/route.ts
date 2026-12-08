@@ -3,7 +3,7 @@ import { getUser } from "@/lib/auth";
 import sql from "@/lib/db";
 import { setGuestOrderCookie } from "@/lib/guest-order";
 import { checkStock } from "@/lib/stock";
-import { createCheckout } from "@/lib/stripe";
+import { createCheckout } from "@/lib/integrations/payment";
 
 const shipping = 59;
 const quantityError = "Välj mellan 1 och 12 flaskor per vin.";

@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import sql from "@/lib/db";
 import { getUser } from "@/lib/auth";
-import { sendOrderConfirmation } from "@/lib/email";
+import { sendOrderConfirmation } from "@/lib/order-confirmation";
 
 // Order ids are UUIDs; anything else is rejected before the database is asked
 const orderId = z.uuid();
