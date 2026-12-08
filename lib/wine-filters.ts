@@ -66,3 +66,22 @@ export function urlWithout(filters: WineFilters, key: keyof WineFilters): string
   const query = params.toString();
   return query ? `/viner?${query}` : "/viner";
 }
+
+// How many wines /viner shows per page. 12 fills whole rows with 1, 2 or 3 columns.
+export const PER_PAGE = 12;
+
+// The URL for a page with the same filters: the filters first, then page.
+// page is left out when it is 1, so page 1 of the red wines is /viner?typ=rott.
+export function pageUrl(filters: WineFilters, page: number): string {
+  const params = new URLSearchParams();
+  for (const [name, value] of Object.entries(filters)) {
+    if (value !== "") {
+      params.set(name, value);
+    }
+  }
+  if (page > 1) {
+    params.set("page", String(page));
+  }
+  const query = params.toString();
+  return query ? `/viner?${query}` : "/viner";
+}

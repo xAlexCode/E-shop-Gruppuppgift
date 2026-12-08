@@ -11,6 +11,7 @@ import ReviewForm from "@/components/ReviewForm";
 import Stars from "@/components/Stars";
 import { getUser } from "@/lib/auth";
 import { getFavoriteIds } from "@/lib/favorites";
+import { formatPrice, lowStockText } from "@/lib/format";
 import { hasPurchased } from "@/lib/orders";
 
 type Wine = {
@@ -127,7 +128,7 @@ export default async function WinePage({ params }: PageProps<"/viner/[slug]">) {
           <p className="mt-6 leading-relaxed">{wine.description}</p>
           <p className="mt-4 text-sm">{facts}</p>
 
-          <p className="mt-8 text-4xl">{`${wine.price} kr`}</p>
+          <p className="mt-8 text-4xl">{formatPrice(wine.price)}</p>
 
           <div className="mt-4 flex flex-wrap items-end gap-4">
             {/* The stock changes when someone buys, so it is read on every request */}
@@ -173,10 +174,13 @@ async function Purchase({ productId }: { productId: number }) {
   `;
   // A wine removed while the page was loading can't be bought either
   const stock = rows[0]?.stock ?? 0;
+  // "Bara 2 flaskor kvar" for 1–5 bottles, from the same fresh stock
+  const lowStock = lowStockText(stock);
 
   return (
     <>
       {stock === 0 && <p className="w-full text-lg text-wine">Slutsåld</p>}
+      {lowStock && <p className="w-full text-wine">{lowStock}</p>}
       <ProductPurchase wine={{ id: productId }} stock={stock} />
     </>
   );

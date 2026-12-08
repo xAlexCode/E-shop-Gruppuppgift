@@ -4,6 +4,7 @@ import BottleImage from "./BottleImage";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useCart } from "./CartProvider";
+import { formatPrice } from "@/lib/format";
 
 type Product = {
   id: number;
@@ -179,17 +180,17 @@ function CheckoutWithProducts({ ids, name, email }: { ids: string; name: string;
               </div>
               <div className="flex-1">
                 <p className="font-semibold text-xl">{product.name}</p>
-                <p className="text-sm text-muted">{product.vintage ?? "Utan årgång"} · {product.price} kr/st</p>
+                <p className="text-sm text-muted">{product.vintage ?? "Utan årgång"} · {formatPrice(product.price)}/st</p>
                 <p className="text-sm">{quantity} st</p>
               </div>
-              <p className="shrink-0 text-sm font-semibold">{total} kr</p>
+              <p className="shrink-0 text-sm font-semibold">{formatPrice(total)}</p>
             </li>
           ))}
         </ul>
         <dl className="space-y-3 border-t border-line pt-4 text-sm">
-          <div className="flex justify-between"><dt>Delsumma</dt><dd>{subtotal} kr</dd></div>
-          <div className="flex justify-between"><dt>Frakt</dt><dd>{shipping} kr</dd></div>
-          <div className="flex justify-between font-semibold"><dt>Totalt</dt><dd>{subtotal + shipping} kr</dd></div>
+          <div className="flex justify-between"><dt>Delsumma</dt><dd>{formatPrice(subtotal)}</dd></div>
+          <div className="flex justify-between"><dt>Frakt</dt><dd>{formatPrice(shipping)}</dd></div>
+          <div className="flex justify-between font-semibold"><dt>Totalt</dt><dd>{formatPrice(subtotal + shipping)}</dd></div>
         </dl>
       </aside>
     </div>

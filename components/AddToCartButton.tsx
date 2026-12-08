@@ -10,11 +10,15 @@ export default function AddToCartButton({
   quantity = 1,
   onProductPage = false,
   stock,
+  className = "",
 }: {
   wine: Wine;
   quantity?: number;
   onProductPage?: boolean;
   stock: number;
+  // Extra classes from the page, after the button's own style. The cards use it
+  // for less space at the sides and a full width when the price is above it.
+  className?: string;
 }) {
   const { items, add } = useCart();
   // A sold-out wine gets its own greyed-out look. The other buttons look as usual
@@ -26,7 +30,7 @@ export default function AddToCartButton({
       type="button"
       disabled={items === null || stock === 0}
       onClick={() => add(wine.id, quantity)}
-      className={`${style} ${onProductPage ? "flex-1" : ""}`}
+      className={`${style} ${onProductPage ? "flex-1" : ""} ${className}`}
     >
       Lägg i varukorg
     </button>

@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { z } from "zod";
 import sql from "@/lib/db";
+import { PageNotFound, Pagination } from "@/components/Pagination";
 import ProductCard, { type ProductCardWine } from "@/components/ProductCard";
 import WineFilters from "@/components/WineFilters";
 import { getFavoriteIds } from "@/lib/favorites";
 import { WINE_TYPES } from "@/lib/wine-types";
 import {
+  PER_PAGE,
   PRICE_RANGES,
   SORT_OPTIONS,
+  pageUrl,
   readFilters,
   urlWithout,
   type WineFilters as Filters,
@@ -17,6 +21,9 @@ import {
 export const metadata: Metadata = {
   title: "Alla viner",
 };
+
+// page: a whole number from 1, as on /sok. Without it the list starts on page 1.
+const pageSchema = z.coerce.number().int().min(1).default(1);
 
 // The breadcrumbs are static. Everything that depends on the URL
 // (?typ=, ?land= …) reads searchParams, so it sits in <Suspense> and streams in
@@ -39,32 +46,56 @@ export default function WinesPage(props: PageProps<"/viner">) {
 }
 
 async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParams">) {
-  const filters = readFilters(await searchParams);
+  const raw = await searchParams;
+  const filters = readFilters(raw);
+
+  // ?page= can appear twice in the URL too. Then we use the first, like the filters.
+  const parsedPage = pageSchema.safeParse(Array.isArray(raw.page) ? raw.page[0] : raw.page);
 
   // The price range's limits, e.g. 150 and 250 for ?pris=150-250
   const priceRange = PRICE_RANGES.find((range) => range.value === filters.pris);
 
   // Each filter adds one condition, or nothing (sql``) when it isn't set.
   // The values always go in as ${…}, so they can't change the query.
-  const wines = await sql<ProductCardWine[]>`
-    select p.id, p.slug, p.name, p.type, p.country, p.vintage, p.price, p.stock, p.image_url,
-           pr.name as producer
-    from products p
-    join producers pr on pr.id = p.producer_id
+  // The same conditions are used to count the hits and to fetch one page of them.
+  const where = sql`
     where true
       ${filters.typ ? sql`and p.type = ${filters.typ}` : sql``}
       ${filters.land ? sql`and lower(p.country) = ${filters.land}` : sql``}
       ${filters.druva ? sql`and lower(p.grape) = ${filters.druva}` : sql``}
       ${priceRange ? sql`and p.price >= ${priceRange.min}` : sql``}
       ${priceRange?.max ? sql`and p.price < ${priceRange.max}` : sql``}
-    ${
-      filters.sort === "pris-asc"
-        ? sql`order by p.price, p.name`
-        : filters.sort === "pris-desc"
-          ? sql`order by p.price desc, p.name`
-          : sql`order by p.name`
-    }
   `;
+
+  // Every hit, not only this page's, so "13 viner" shows them all
+  const [{ count }] = await sql<{ count: number }[]>`
+    select count(*)::int as count from products p ${where}
+  `;
+  const totalPages = Math.ceil(count / PER_PAGE);
+
+  // page=abc, page=0 or a page after the last one, like page=99.
+  // With no hits at all there is still a page 1, which says so.
+  const page = parsedPage.success ? parsedPage.data : 0;
+  const pageExists = page >= 1 && page <= Math.max(totalPages, 1);
+
+  // One page of wines: PER_PAGE of them, after the earlier pages' wines
+  const wines = pageExists
+    ? await sql<ProductCardWine[]>`
+        select p.id, p.slug, p.name, p.type, p.country, p.vintage, p.price, p.stock, p.image_url,
+               pr.name as producer
+        from products p
+        join producers pr on pr.id = p.producer_id
+        ${where}
+        ${
+          filters.sort === "pris-asc"
+            ? sql`order by p.price, p.name`
+            : filters.sort === "pris-desc"
+              ? sql`order by p.price desc, p.name`
+              : sql`order by p.name`
+        }
+        limit ${PER_PAGE} offset ${(page - 1) * PER_PAGE}
+      `
+    : [];
 
   // The logged-in customer's favorites, so their hearts are filled in
   const favoriteIds = await getFavoriteIds();
@@ -100,7 +131,7 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
         <WineFilters key={formKey} filters={filters} countries={countries} grapes={grapes} />
 
         <div>
-          <p>{wines.length === 1 ? "1 vin" : `${wines.length} viner`}</p>
+          <p>{count === 1 ? "1 vin" : `${count} viner`}</p>
 
           <SortForm key={formKey} filters={filters} />
 
@@ -121,7 +152,9 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
             </ul>
           )}
 
-          {wines.length === 0 ? (
+          {!pageExists ? (
+            <PageNotFound href={pageUrl(filters, 1)} />
+          ) : wines.length === 0 ? (
             <div className="mt-10">
               <p className="font-semibold text-3xl">Inga viner matchar dina filter</p>
               <Link href="/viner" className="mt-4 inline-block underline">
@@ -140,6 +173,14 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
                 />
               ))}
             </div>
+          )}
+
+          {pageExists && totalPages > 1 && (
+            <Pagination
+              page={page}
+              totalPages={totalPages}
+              pageUrl={(number) => pageUrl(filters, number)}
+            />
           )}
         </div>
       </div>

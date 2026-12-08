@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { z } from "zod";
 import sql from "@/lib/db";
 import ProductCard, { type ProductCardWine } from "@/components/ProductCard";
+import { PageNotFound, Pagination } from "@/components/Pagination";
 import { getFavoriteIds } from "@/lib/favorites";
 import { search, type SearchResult } from "@/lib/integrations/search";
 
@@ -75,7 +76,7 @@ async function SearchResults({ searchParams }: Pick<PageProps<"/sok">, "searchPa
     return (
       <>
         <SearchForm q={q} />
-        <PageNotFound q={q} />
+        <PageNotFound href={pageUrl(q, 1)} />
       </>
     );
   }
@@ -104,7 +105,7 @@ async function SearchResults({ searchParams }: Pick<PageProps<"/sok">, "searchPa
     return (
       <>
         <SearchForm q={q} />
-        <PageNotFound q={q} />
+        <PageNotFound href={pageUrl(q, 1)} />
       </>
     );
   }
@@ -152,19 +153,7 @@ async function SearchResults({ searchParams }: Pick<PageProps<"/sok">, "searchPa
         ))}
       </div>
 
-      <nav aria-label="Sidor" className="mt-12 flex items-center justify-center gap-6 text-sm">
-        {page > 1 && (
-          <Link href={pageUrl(q, page - 1)} className="border border-ink px-4 py-2">
-            ← Föregående
-          </Link>
-        )}
-        <p>{`Sida ${page} av ${result.totalPages}`}</p>
-        {page < result.totalPages && (
-          <Link href={pageUrl(q, page + 1)} className="border border-ink px-4 py-2">
-            Nästa →
-          </Link>
-        )}
-      </nav>
+      <Pagination page={page} totalPages={result.totalPages} pageUrl={(number) => pageUrl(q, number)} />
     </>
   );
 }
@@ -198,17 +187,6 @@ function Message({ text }: { text: string }) {
       <p className="font-semibold text-3xl">{text}</p>
       <Link href="/viner" className="mt-4 inline-block underline">
         Se alla viner
-      </Link>
-    </div>
-  );
-}
-
-function PageNotFound({ q }: { q: string }) {
-  return (
-    <div className="mt-10">
-      <p className="font-semibold text-3xl">Sidan finns inte</p>
-      <Link href={pageUrl(q, 1)} className="mt-4 inline-block underline">
-        Till första sidan
       </Link>
     </div>
   );
