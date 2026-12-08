@@ -229,3 +229,5 @@ Changed later: the selling points "Handplockat av vinälskare" and "Små produce
 Changed later: from `lg`, while the pointer is over the hero image, the speech bubbles sway gently a few pixels up and down, at different paces so they look like a conversation, and glide back and stand still when the pointer leaves. Pure CSS; nothing else in the layout moves, and with `prefers-reduced-motion` nothing moves at all.
 
 Changed later: the hero image is mirrored (the file itself, same size), so the glass and the man on the ladder are on the right and the bread and the cheese on the left. The speech bubbles moved with it: "Handplockat av vinälskare" is right of the man on the ladder with its tip to the left, and "Små producenter, stora smaker" is above the person cutting the bread with its tip down.
+
+Changed later: the speech bubbles look drawn, as part of the illustration, so they don't look like fields you can click: no shadow, a thin anthracite outline like the image's ink lines, also around the tip with no seam, large rounded corners (`rounded-2xl`), a cream fill (#fffdf9) and the text in Atkinson medium, 12 px (about 14:1 contrast).

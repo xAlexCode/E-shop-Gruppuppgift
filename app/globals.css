@@ -214,7 +214,12 @@
    they are a plain row under the image, so these rules are only from lg.
    Each bubble is placed in % of the box around the image (973 × 703), so it
    follows the image when it scales, and stays clear of the tiny people and the
-   glass. The tip is a small white square turned 45°, pointing at the person.
+   glass. They look drawn, like part of the illustration, so they don't look like
+   fields you can click: no shadow, a thin anthracite outline like the image's ink
+   lines, large rounded corners and a cream fill. Anthracite on #fffdf9 is about
+   14:1. The tip is a small square turned 45°, with the fill and the outline on
+   its two outer sides only. It sits on top of the bubble's edge, so its fill
+   covers the outline there and the two outlines meet without a seam.
    Two layers: the <li> (hero-bubble) is placed and sways, the <span> inside
    (hero-bubble-box) is the white box that pops in.
    Pop-in: the box fades in and grows from 90 % to 100 % from its tip, once,
@@ -262,7 +267,9 @@
   }
 
   .hero-bubble-box {
-    @apply rounded-md bg-white text-xs shadow-sm;
+    @apply rounded-2xl text-xs font-medium;
+    background-color: #fffdf9;
+    border: 1.5px solid var(--color-ink);
     position: relative;
     display: block;
     max-width: 9rem;
@@ -270,12 +277,15 @@
     animation: bubble-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
   }
 
+  /* 12 px square: half of it reaches past the bubble's edge. calc(-0.375rem - 0.75px)
+     puts its centre on the middle of the 1.5 px outline. */
   .hero-bubble-box::after {
     content: "";
     position: absolute;
-    width: 0.625rem;
-    height: 0.625rem;
-    background-color: white;
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: #fffdf9;
+    border: 0 solid var(--color-ink);
     rotate: 45deg;
   }
 
@@ -290,9 +300,12 @@
     transform-origin: left center;
   }
 
+  /* Turned 45°, the square's left and bottom sides point to the left */
   .hero-bubble-ladder .hero-bubble-box::after {
-    top: calc(50% - 0.3125rem);
-    left: -0.3125rem;
+    top: calc(50% - 0.375rem);
+    left: calc(-0.375rem - 0.75px);
+    border-left-width: 1.5px;
+    border-bottom-width: 1.5px;
   }
 
   /* Above the person cutting the bread (left of the glass), with the tip down.
@@ -307,13 +320,16 @@
   }
 
   .hero-bubble-bread .hero-bubble-box {
-    transform-origin: calc(100% - 2.8125rem) bottom;
+    transform-origin: calc(100% - 2.875rem) bottom;
     animation-delay: 0.9s;
   }
 
+  /* Turned 45°, the square's right and bottom sides point down */
   .hero-bubble-bread .hero-bubble-box::after {
-    bottom: -0.3125rem;
+    bottom: calc(-0.375rem - 0.75px);
     right: 2.5rem;
+    border-right-width: 1.5px;
+    border-bottom-width: 1.5px;
   }
 }
 
