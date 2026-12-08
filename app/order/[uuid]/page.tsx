@@ -5,6 +5,7 @@ import { getUser } from "@/lib/auth";
 import sql from "@/lib/db";
 import { getGuestOrderId, visibleOrder } from "@/lib/guest-order";
 import { isOrderId } from "@/lib/orders";
+import { formatPrice } from "@/lib/format";
 import ClearCartOnConfirmation from "./ClearCartOnConfirmation";
 
 export const metadata: Metadata = { title: "Orderbekräftelse" };
@@ -76,13 +77,13 @@ export default async function OrderConfirmation({ params }: PageProps<"/order/[u
           {items.map((item) => (
             <li key={item.id} className="py-3">
               <p className="font-semibold text-xl">{item.name}</p>
-              <p className="text-sm">{item.quantity} st · {item.unit_price} kr/st</p>
+              <p className="text-sm">{item.quantity} st · {formatPrice(item.unit_price)}/st</p>
             </li>
           ))}
         </ul>
         <dl className="space-y-3 border-t border-line pt-4 text-sm">
-          <div className="flex justify-between"><dt>Frakt</dt><dd>{order.shipping} kr</dd></div>
-          <div className="flex justify-between font-semibold"><dt>Totalt</dt><dd>{order.total} kr</dd></div>
+          <div className="flex justify-between"><dt>Frakt</dt><dd>{formatPrice(order.shipping)}</dd></div>
+          <div className="flex justify-between font-semibold"><dt>Totalt</dt><dd>{formatPrice(order.total)}</dd></div>
         </dl>
       </section>
 

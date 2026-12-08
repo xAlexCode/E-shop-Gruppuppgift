@@ -4,6 +4,7 @@ import BottleImage from "./BottleImage";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCart } from "./CartProvider";
+import { formatPrice } from "@/lib/format";
 
 type Product = {
   id: number;
@@ -89,7 +90,7 @@ function CartRows({ ids }: { ids: string }) {
             </Link>
             <div className="flex-1">
               <Link href={`/viner/${product.slug}`} className="font-semibold text-xl">{product.name}</Link>
-              <p className="text-sm text-muted">{product.vintage ?? "Utan årgång"} · {product.price} kr/st</p>
+              <p className="text-sm text-muted">{product.vintage ?? "Utan årgång"} · {formatPrice(product.price)}/st</p>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
                 <button
                   type="button"
@@ -120,17 +121,17 @@ function CartRows({ ids }: { ids: string }) {
                 </button>
               </div>
             </div>
-            <p className="shrink-0 text-sm font-medium">{total} kr</p>
+            <p className="shrink-0 text-sm font-medium">{formatPrice(total)}</p>
           </li>
         ))}
       </ul>
       <aside className="self-start rounded-md bg-sand p-6">
         <h2 className="font-display tracking-[0.02em] text-2xl">Sammanfattning</h2>
         <dl className="mt-4 space-y-3 text-sm">
-          <div className="flex justify-between"><dt>Delsumma</dt><dd>{subtotal} kr</dd></div>
-          <div className="flex justify-between"><dt>Frakt</dt><dd>{shipping} kr</dd></div>
+          <div className="flex justify-between"><dt>Delsumma</dt><dd>{formatPrice(subtotal)}</dd></div>
+          <div className="flex justify-between"><dt>Frakt</dt><dd>{formatPrice(shipping)}</dd></div>
           <div className="flex justify-between border-t border-line pt-3 font-semibold">
-            <dt>Totalt</dt><dd>{subtotal + shipping} kr</dd>
+            <dt>Totalt</dt><dd>{formatPrice(subtotal + shipping)}</dd>
           </div>
         </dl>
         <Link href="/kassa" className="btn-primary mt-5 w-full">

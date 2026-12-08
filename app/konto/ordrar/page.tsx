@@ -6,6 +6,7 @@ import AccountMenu from "@/components/AccountMenu";
 import ResendEmailButton from "@/components/ResendEmailButton";
 import { getUser } from "@/lib/auth";
 import sql from "@/lib/db";
+import { formatPrice } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Mina ordrar",
@@ -92,7 +93,7 @@ async function OrderList() {
             </time>
             <span>{order.bottle_count} {order.bottle_count === 1 ? "flaska" : "flaskor"}</span>
             <span>{statusLabels[order.status]}</span>
-            <span className="font-semibold sm:text-right">{order.total} kr</span>
+            <span className="font-semibold sm:text-right">{formatPrice(order.total)}</span>
           </Link>
           {/* Outside the link, so a click sends the email and doesn't open the order */}
           {order.status === "paid" && (

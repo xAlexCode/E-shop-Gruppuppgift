@@ -1,4 +1,5 @@
 import sql from "./db";
+import { formatPrice } from "./format";
 import { sendEmail } from "./resend";
 
 // Owner: Users. Built in ticket 21.
@@ -58,8 +59,8 @@ function confirmationHtml(order: Order, rows: Row[]): string {
         <tr>
           <td>${row.name}</td>
           <td style="text-align: right">${row.quantity}</td>
-          <td style="text-align: right">${row.unit_price} kr</td>
-          <td style="text-align: right">${row.quantity * row.unit_price} kr</td>
+          <td style="text-align: right">${formatPrice(row.unit_price)}</td>
+          <td style="text-align: right">${formatPrice(row.quantity * row.unit_price)}</td>
         </tr>`,
     )
     .join("");
@@ -77,11 +78,11 @@ function confirmationHtml(order: Order, rows: Row[]): string {
       ${wineRows}
       <tr>
         <td colspan="3">Frakt</td>
-        <td style="text-align: right">${order.shipping} kr</td>
+        <td style="text-align: right">${formatPrice(order.shipping)}</td>
       </tr>
       <tr>
         <td colspan="3"><strong>Totalt</strong></td>
-        <td style="text-align: right"><strong>${order.total} kr</strong></td>
+        <td style="text-align: right"><strong>${formatPrice(order.total)}</strong></td>
       </tr>
     </table>
     <p>Skål!<br>Korka Upp</p>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import BottleImage from "@/components/BottleImage";
 import FavoriteButton from "@/components/FavoriteButton";
 import type { ProductCardWine } from "@/components/ProductCard";
+import { formatPrice } from "@/lib/format";
 
 // One favorite wine as a row on /favoriter, like a row in the cart:
 // a small image, the text, and the heart that removes the favorite.
@@ -22,7 +23,7 @@ export default function FavoriteRow({ wine }: { wine: ProductCardWine }) {
         </Link>
         <p className="mt-1 text-muted">{wine.producer}</p>
         <p className="mt-1">
-          {wine.vintage ?? "Utan årgång"} · {wine.price} kr
+          {wine.vintage ?? "Utan årgång"} · {formatPrice(wine.price)}
         </p>
         {wine.stock === 0 && <p className="mt-1 text-wine">Slutsåld</p>}
       </div>

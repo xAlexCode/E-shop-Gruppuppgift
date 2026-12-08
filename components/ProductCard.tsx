@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BottleImage from "@/components/BottleImage";
 import FavoriteButton from "@/components/FavoriteButton";
+import { formatPrice, lowStockText } from "@/lib/format";
 import { WINE_TYPES } from "@/lib/wine-types";
 import AddToCartButton from "./AddToCartButton";
 
@@ -45,6 +46,8 @@ export default function ProductCard({
   const href = `/viner/${wine.slug}`;
   // The database stores "rott", the customer sees "Rött"
   const typeLabel = WINE_TYPES.find((type) => type.value === wine.type)?.label ?? wine.type;
+  // "Bara 2 flaskor kvar" for 1–5 bottles, otherwise nothing
+  const lowStock = lowStockText(wine.stock);
 
   return (
     <article className="flex flex-col rounded-md border border-line bg-card pb-4 transition-colors hover:border-wine">
@@ -76,9 +79,23 @@ export default function ProductCard({
         <p className="mt-1 text-sm text-muted">{wine.producer}</p>
       </Link>
 
-      <div className="mx-4 mt-auto flex items-center justify-between gap-4 pt-4">
-        <p className="text-lg">{wine.price} kr</p>
-        <AddToCartButton wine={{ id: wine.id }} stock={wine.stock} />
+      {/* The bottom of the card. mt-auto pushes it down, so the price rows of
+          the cards in a row line up, with or without the low-stock line.
+          @container: the price row follows the card's width, not the price.
+          On a narrow card the price goes on top and the button under it in
+          full width; from 13rem (the widest price, "2 195 kr", and the button
+          need about 204 px) they sit side by side. Every card in a row has
+          the same width, so they all get the same layout. */}
+      <div className="@container mx-4 mt-auto pt-4">
+        {lowStock && <p className="mb-2 text-xs text-wine">{lowStock}</p>}
+        <div className="flex flex-col gap-3 @min-[13rem]:flex-row @min-[13rem]:items-center @min-[13rem]:justify-between @min-[13rem]:gap-4">
+          <p className="whitespace-nowrap text-lg">{formatPrice(wine.price)}</p>
+          <AddToCartButton
+            wine={{ id: wine.id }}
+            stock={wine.stock}
+            className="w-full whitespace-nowrap px-3 @min-[13rem]:w-auto"
+          />
+        </div>
       </div>
     </article>
   );
