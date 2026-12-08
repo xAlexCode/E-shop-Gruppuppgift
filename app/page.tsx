@@ -50,9 +50,10 @@ export default function Home() {
     <>
       <Hero />
 
-      {/* pt-10 (40 px) matches the space above the hero's content (its pt-10),
-          and lets the wine glass buttons show above the fold at 1280 × 800 */}
-      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6">
+      {/* pt-12 (48 px) gives a little more space under the hero than above its
+          content (its pt-10, 40 px), and still lets the wine glass buttons and
+          their names show above the fold at 1280 × 800 */}
+      <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
         {/* No visible heading, but a screen reader still gets one for the section */}
         <h2 className="sr-only">Vintyper</h2>
 
@@ -143,8 +144,8 @@ export default function Home() {
 // placed in % of the box around the image, so they follow it when it scales.
 // Each bubble has two layers: the <li> is placed and sways while the pointer is
 // over the image (group), and the <span> inside is the white box that pops in.
-// pt-10 and no bottom padding: the wine types' pt-10 below gives the same 40 px
-// under the hero's content as above it.
+// pt-10 and no bottom padding: the space under the hero's content is the wine
+// types' pt-12 below (48 px).
 function Hero() {
   return (
     <section className="overflow-x-clip">
