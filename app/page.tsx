@@ -171,8 +171,8 @@ function Hero() {
         <Image
           src="/hero-still-life.webp"
           alt=""
-          width={1173}
-          height={693}
+          width={1188}
+          height={737}
           preload
           sizes="(min-width: 1024px) 685px, 100vw"
           className="h-auto w-full lg:w-[135%] lg:max-w-none"
