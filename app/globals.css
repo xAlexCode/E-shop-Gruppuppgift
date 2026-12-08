@@ -20,6 +20,21 @@
   --font-display: var(--font-unica-one);
 }
 
+/* The accent: buttons, focus rings, the banner, "Bara X kvar", the page links
+   and other small details. Anthracite by default, outside a wine. Each product
+   card, /viner?typ=… and a wine's page set it to the wine type's colour
+   (accentStyle in lib/wine-types.ts) on their own element. Not "inline", so
+   bg-accent becomes var(--color-accent) and follows the value on the nearest
+   element. The logo's dot, the heart and the error messages stay wine red.
+   Accent-hover is btn-primary's hover. It is set together with the accent,
+   because a variable built from another variable is worked out where it is set.
+   Anthracite gets 20 % lighter (#555451): 20 % darker can't be seen. With light
+   text it has 6.52:1, the anthracite itself 12.53:1. */
+@theme {
+  --color-accent: #2a2926;
+  --color-accent-hover: #555451;
+}
+
 /* Short page headings (H1) such as "Alla viner" and "Mitt konto".
    Unica One is unicase, so it is only used for short words; long headings
    such as a wine's name are in Atkinson, font-semibold. 32 px on mobile, so
@@ -55,7 +70,7 @@
   border: 0;
 
   &:focus-visible {
-    outline: 2px solid var(--color-wine);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 
@@ -75,22 +90,39 @@
   }
 }
 
-/* The main action: wine red with light text */
+/* The hover of btn-primary and btn-secondary: the button lifts 2 px and gets
+   a soft glow in its own accent colour (35 % of the colour, the rest see-through).
+   A transform and a shadow don't take up room, so nothing around the button moves.
+   Only buttons that can be used react: :not(:disabled). The focus ring is an
+   outline, so the glow doesn't change it. With prefers-reduced-motion the button
+   doesn't lift, but the glow still shows. */
 @utility btn-primary {
-  @apply rounded-md bg-wine text-sm font-semibold text-cream transition-colors;
+  @apply rounded-md bg-accent text-sm font-semibold text-cream;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 3rem;
   padding: 0.75rem 1.5rem;
   cursor: pointer;
+  transition-property: color, background-color, box-shadow, transform;
+  transition-duration: 150ms;
 
-  &:hover {
-    background-color: #521628;
+  /* The main action: the accent with light text. On hover it changes to
+     accent-hover: lighter for anthracite, 20 % darker for a wine type. */
+  &:not(:disabled):hover {
+    background-color: var(--color-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--color-accent) 35%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:not(:disabled):hover {
+      transform: none;
+    }
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-wine);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 
@@ -99,22 +131,37 @@
   }
 }
 
-/* A secondary action: white with the shadow, like a field */
+/* A secondary action: white with the shadow, like a field. On hover the text
+   turns the accent colour and is underlined: anthracite text in an anthracite
+   accent wouldn't change, so the underline is what shows. */
 @utility btn-secondary {
-  @apply rounded-md bg-white text-sm font-semibold text-ink shadow-sm transition-colors;
+  @apply rounded-md bg-white text-sm font-semibold text-ink shadow-sm;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 3rem;
   padding: 0.75rem 1.5rem;
   cursor: pointer;
+  transition-property: color, box-shadow, transform;
+  transition-duration: 150ms;
 
-  &:hover {
-    color: var(--color-wine);
+  /* The lift and the glow replace the small shadow, see btn-primary */
+  &:not(:disabled):hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--color-accent) 35%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:not(:disabled):hover {
+      transform: none;
+    }
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-wine);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 
@@ -149,8 +196,16 @@
     border-radius: 0.25rem;
   }
 
+  /* The arrow sits inside the white box, so it neither lifts nor glows on hover,
+     it only gets btn-primary's lighter colour. :not(:disabled) makes the selector
+     more specific than btn-primary's hover. */
+  & button:not(:disabled):hover {
+    transform: none;
+    box-shadow: none;
+  }
+
   &:focus-within {
-    outline: 2px solid var(--color-wine);
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 }

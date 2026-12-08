@@ -36,7 +36,7 @@ export default function ResendEmailButton({ orderId }: { orderId: string }) {
         type="button"
         onClick={resend}
         disabled={sending}
-        className="cursor-pointer border border-wine px-4 py-2 text-sm font-semibold text-wine disabled:cursor-not-allowed disabled:opacity-50"
+        className="cursor-pointer border border-accent px-4 py-2 text-sm font-semibold text-accent disabled:cursor-not-allowed disabled:opacity-50"
       >
         {sending ? "Skickar…" : "Skicka igen"}
       </button>

@@ -13,7 +13,7 @@ export default function AccountMenu() {
   return (
     <nav className="flex flex-col gap-3 border-b border-line pb-6 text-sm md:border-b-0 md:border-r md:pr-6 md:pb-0">
       {LINKS.map((link) => (
-        <Link key={link.href} href={link.href} className="hover:text-wine">
+        <Link key={link.href} href={link.href} className="underline-offset-4 hover:underline">
           {link.label}
         </Link>
       ))}

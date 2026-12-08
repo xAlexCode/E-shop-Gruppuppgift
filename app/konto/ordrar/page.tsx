@@ -72,7 +72,7 @@ async function OrderList() {
     return (
       <div className="bg-sand px-6 py-12 text-center">
         <p className="font-semibold text-3xl">Du har inga ordrar än</p>
-        <Link href="/viner" className="mt-6 inline-block bg-wine px-7 py-3 text-sm font-semibold text-white">
+        <Link href="/viner" className="btn-primary mt-6">
           Se alla viner
         </Link>
       </div>
@@ -85,7 +85,7 @@ async function OrderList() {
         <li key={order.id} className="border-b border-line">
           <Link
             href={`/order/${order.id}`}
-            className="grid gap-2 py-4 hover:text-wine sm:grid-cols-5 sm:items-center"
+            className="grid gap-2 py-4 underline-offset-4 hover:underline sm:grid-cols-5 sm:items-center"
           >
             <span className="font-semibold">#{order.order_number}</span>
             <time dateTime={order.created_at.toISOString()}>

@@ -13,6 +13,7 @@ import { getUser } from "@/lib/auth";
 import { getFavoriteIds } from "@/lib/favorites";
 import { formatPrice, lowStockText } from "@/lib/format";
 import { hasPurchased } from "@/lib/orders";
+import { accentStyle } from "@/lib/wine-types";
 
 type Wine = {
   id: number;
@@ -93,8 +94,9 @@ export default async function WinePage({ params }: PageProps<"/viner/[slug]">) {
     .filter(Boolean)
     .join(" · ");
 
+  // The page's accent follows the wine's type, e.g. green for an alcohol-free wine
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6" style={accentStyle(wine.type)}>
       <nav className="text-sm text-muted">
         <Link href="/">Hem</Link>
         <span className="mx-3">/</span>
@@ -179,8 +181,8 @@ async function Purchase({ productId }: { productId: number }) {
 
   return (
     <>
-      {stock === 0 && <p className="w-full text-lg text-wine">Slutsåld</p>}
-      {lowStock && <p className="w-full text-wine">{lowStock}</p>}
+      {stock === 0 && <p className="w-full text-lg text-accent">Slutsåld</p>}
+      {lowStock && <p className="w-full text-accent">{lowStock}</p>}
       <ProductPurchase wine={{ id: productId }} stock={stock} />
     </>
   );
@@ -277,7 +279,7 @@ function TasteBar({ label, value }: { label: string; value: number | null }) {
       <p>{label}</p>
       <div className="flex gap-1" aria-label={`${label}: ${value} av 5`}>
         {steps.map((step) => (
-          <span key={step} className={`h-2 w-9 ${step <= value ? "bg-wine" : "bg-line"}`} />
+          <span key={step} className={`h-2 w-9 ${step <= value ? "bg-accent" : "bg-line"}`} />
         ))}
       </div>
     </div>

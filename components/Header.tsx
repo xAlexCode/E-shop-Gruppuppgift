@@ -4,17 +4,18 @@ import { WINE_TYPES } from "@/lib/wine-types";
 import { getUser } from "@/lib/auth";
 import CartCount from "./CartCount";
 
-// The header's links turn wine red on hover and on Tab focus, with a soft transition.
-const hoverWine = "transition-colors hover:text-wine focus-visible:text-wine";
+// The header's links are underlined on hover and on Tab focus. The text is already
+// anthracite, like the accent, so a change of colour wouldn't show.
+const hoverLink = "underline-offset-4 hover:underline focus-visible:underline";
 
 // The icon links (Favoriter, the account and the cart). The icons are drawn with
 // currentColor, so they change with the text.
-const iconLink = `flex items-center ${hoverWine}`;
+const iconLink = `flex items-center ${hoverLink}`;
 
 export default function Header() {
   return (
     <header className="border-b border-line">
-      <p className="bg-wine px-4 py-2 text-center text-xs text-white sm:text-sm">
+      <p className="bg-accent px-4 py-2 text-center text-xs text-white sm:text-sm">
         Noggrant utvalda viner. Stora och små ögonblick.
         <span className="mx-3">|</span>
         Fast frakt 59 kr
@@ -59,11 +60,11 @@ export default function Header() {
 
       {/* The type menu scrolls sideways on mobile instead of wrapping */}
       <nav className="mx-auto flex max-w-6xl gap-6 overflow-x-auto whitespace-nowrap border-t border-line px-4 py-3 text-sm sm:px-6">
-        <Link href="/viner" className={`font-medium ${hoverWine}`}>
+        <Link href="/viner" className={`font-medium ${hoverLink}`}>
           Alla viner
         </Link>
         {WINE_TYPES.map((type) => (
-          <Link key={type.value} href={`/viner?typ=${type.value}`} className={hoverWine}>
+          <Link key={type.value} href={`/viner?typ=${type.value}`} className={hoverLink}>
             {type.label}
           </Link>
         ))}

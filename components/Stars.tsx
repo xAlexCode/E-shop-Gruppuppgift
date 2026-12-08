@@ -7,7 +7,7 @@ export default function Stars({ rating }: { rating: number }) {
   return (
     <span role="img" aria-label={`${rating} av 5`}>
       {stars.map((star) => (
-        <span key={star} className={star <= rating ? "text-wine" : "text-line"}>
+        <span key={star} className={star <= rating ? "text-accent" : "text-line"}>
           ★
         </span>
       ))}

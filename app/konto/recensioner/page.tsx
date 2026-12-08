@@ -66,7 +66,7 @@ async function ReviewList() {
     return (
       <div className="bg-sand px-6 py-12 text-center">
         <p className="font-semibold text-3xl">Du har inte recenserat något vin än</p>
-        <Link href="/viner" className="mt-6 inline-block bg-wine px-7 py-3 text-sm font-semibold text-white">
+        <Link href="/viner" className="btn-primary mt-6">
           Se alla viner
         </Link>
       </div>
@@ -78,7 +78,7 @@ async function ReviewList() {
       {reviews.map((review) => (
         <li key={review.id} className="border-b border-line py-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <Link href={`/viner/${review.slug}`} className="font-semibold hover:text-wine">
+            <Link href={`/viner/${review.slug}`} className="font-semibold underline-offset-4 hover:underline">
               {review.name}
             </Link>
             <time dateTime={review.created_at.toISOString()} className="text-sm text-muted">

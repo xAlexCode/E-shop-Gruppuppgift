@@ -54,3 +54,30 @@ describe("D2: our own bottle images", () => {
     expect(html).toContain('alt="Chianti Classico, Rött"');
   });
 });
+
+describe("Accent by wine type", () => {
+  it("/viner?typ=vitt sets the white wines' accent colour", async () => {
+    const response = await fetch(`${BASE_URL}/viner?typ=vitt`);
+    const html = await response.text();
+
+    expect(response.status).toBe(200);
+    expect(html).toContain("--color-accent:#6b5a12");
+  });
+
+  it("on /viner without a type, each card has its own wine's accent colour", async () => {
+    const { html } = await getWinesPage();
+
+    // A red wine's card and a white wine's card
+    expect(html).toContain("--color-accent:#6a1f35");
+    expect(html).toContain("--color-accent:#6b5a12");
+  });
+
+  it("on /sok, a white wine's card has the white wines' accent colour", async () => {
+    const response = await fetch(`${BASE_URL}/sok?q=chablis`);
+    const html = await response.text();
+
+    expect(response.status).toBe(200);
+    expect(html).toContain("Chablis");
+    expect(html).toContain("--color-accent:#6b5a12");
+  });
+});

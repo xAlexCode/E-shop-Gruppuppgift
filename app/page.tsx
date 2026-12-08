@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, type CSSProperties } from "react";
 import sql from "@/lib/db";
 import BottleImage from "@/components/BottleImage";
 import ProductCard, { type ProductCardWine } from "@/components/ProductCard";
@@ -63,8 +63,15 @@ export default function Home() {
         <ul className="grid grid-cols-4 gap-y-8 sm:grid-cols-7">
           {WINE_TYPES.map((type) => (
             <li key={type.value}>
-              <Link href={`/viner?typ=${type.value}`} className="flex flex-col items-center gap-3 text-sm">
-                <span className="flex h-16 w-16 items-center justify-center rounded-full border border-line bg-sand shadow-sm sm:h-20 sm:w-20">
+              {/* On hover the circle lifts 2 px and glows in its wine type's accent
+                  colour (--glow, the same as accentStyle gives), like the buttons. The
+                  pale glass colours would barely show as a glow. With
+                  prefers-reduced-motion only the glow shows. */}
+              <Link href={`/viner?typ=${type.value}`} className="group flex flex-col items-center gap-3 text-sm">
+                <span
+                  className="flex h-16 w-16 items-center justify-center rounded-full border border-line bg-sand shadow-sm transition-[box-shadow,transform] duration-150 group-hover:-translate-y-0.5 group-hover:shadow-[0_6px_16px_color-mix(in_srgb,var(--glow)_35%,transparent)] motion-reduce:group-hover:translate-y-0 sm:h-20 sm:w-20"
+                  style={{ "--glow": type.accent } as CSSProperties}
+                >
                   <WineGlass color={GLASS_COLORS[type.value]} />
                 </span>
                 {type.label}
@@ -77,7 +84,7 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs uppercase tracking-widest text-wine">Utvalt med omsorg</p>
+            <p className="text-xs uppercase tracking-widest text-accent">Utvalt med omsorg</p>
             <h2 className="mt-3 font-display tracking-[0.02em] text-4xl">Nytt i sortimentet</h2>
           </div>
           <Link href="/viner" className="border-b border-ink pb-1 text-sm">
