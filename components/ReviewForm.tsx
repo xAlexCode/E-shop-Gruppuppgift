@@ -43,7 +43,7 @@ export default function ReviewForm({ productId }: { productId: number }) {
         <div className="mt-2 flex gap-5">
           {ratings.map((rating) => (
             <label key={rating} className="flex items-center gap-2 text-sm">
-              <input type="radio" name="rating" value={rating} required className="accent-wine" />
+              <input type="radio" name="rating" value={rating} required className="accent-accent" />
               {rating}
             </label>
           ))}
@@ -61,7 +61,7 @@ export default function ReviewForm({ productId }: { productId: number }) {
       </label>
 
       {error && (
-        <p role="alert" className="text-sm text-wine">
+        <p role="alert" className="text-sm text-accent">
           {error}
         </p>
       )}

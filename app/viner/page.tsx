@@ -7,7 +7,7 @@ import { PageNotFound, Pagination } from "@/components/Pagination";
 import ProductCard, { type ProductCardWine } from "@/components/ProductCard";
 import WineFilters from "@/components/WineFilters";
 import { getFavoriteIds } from "@/lib/favorites";
-import { WINE_TYPES } from "@/lib/wine-types";
+import { WINE_TYPES, accentStyle } from "@/lib/wine-types";
 import {
   PER_PAGE,
   PRICE_RANGES,
@@ -120,8 +120,10 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
   // filters change makes React build the forms again, with the right choices.
   const formKey = JSON.stringify(filters);
 
+  // With ?typ= the list gets the type's accent colour (buttons, focus rings,
+  // "Bara X kvar", the page links). Without it the accent stays wine red.
   return (
-    <>
+    <div style={accentStyle(filters.typ)}>
       <h1 className="mt-10 page-title">{typeLabel ?? "Alla viner"}</h1>
       <p className="mt-4 text-muted">
         Handplockade viner från passionerade producenter. Vilket blir ditt?
@@ -184,7 +186,7 @@ async function WineList({ searchParams }: Pick<PageProps<"/viner">, "searchParam
           )}
         </div>
       </div>
-    </>
+    </div>
   );
 }
 

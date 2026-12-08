@@ -29,10 +29,11 @@ export type ProductCardWine = {
 // eager: load the image at once. Set it on cards that are visible when the page
 // opens, because one of their images can be the largest thing painted (LCP).
 // The card has its own light surface and border, because the bottle images have
-// no background. On hover the border turns wine red; only the colour changes,
-// so nothing moves. Both links get a wine-red ring when focused with Tab.
-// A clear focus ring for the card's links, in wine red
-const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine";
+// no background. On hover the border turns the accent colour (wine red, or the
+// wine type's colour on /viner?typ=…); only the colour changes, so nothing moves.
+// Both links get a ring in the accent colour when focused with Tab.
+// A clear focus ring for the card's links, in the accent colour
+const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 export default function ProductCard({
   wine,
@@ -50,7 +51,7 @@ export default function ProductCard({
   const lowStock = lowStockText(wine.stock);
 
   return (
-    <article className="flex flex-col rounded-md border border-line bg-card pb-4 transition-colors hover:border-wine">
+    <article className="flex flex-col rounded-md border border-line bg-card pb-4 transition-colors hover:border-accent">
       <div className="relative aspect-[4/5]">
         <Link href={href} className={`absolute inset-0 rounded-t-md ${focusRing}`}>
           <BottleImage
@@ -87,7 +88,7 @@ export default function ProductCard({
           need about 204 px) they sit side by side. Every card in a row has
           the same width, so they all get the same layout. */}
       <div className="@container mx-4 mt-auto pt-4">
-        {lowStock && <p className="mb-2 text-xs text-wine">{lowStock}</p>}
+        {lowStock && <p className="mb-2 text-xs text-accent">{lowStock}</p>}
         <div className="flex flex-col gap-3 @min-[13rem]:flex-row @min-[13rem]:items-center @min-[13rem]:justify-between @min-[13rem]:gap-4">
           <p className="whitespace-nowrap text-lg">{formatPrice(wine.price)}</p>
           <AddToCartButton

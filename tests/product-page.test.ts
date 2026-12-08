@@ -77,6 +77,13 @@ describe("P3: see a wine", () => {
     expect(html).toContain("<title>Chianti Classico 2022 | Korka Upp</title>");
   });
 
+  it("a white wine's page sets the white wines' accent colour", async () => {
+    const { response, html } = await getWinePage("chablis-2022");
+
+    expect(response.status).toBe(200);
+    expect(html).toContain("--color-accent:#6b5a12");
+  });
+
   it("/viner/finns-inte responds 404", async () => {
     const { response, html } = await getWinePage("finns-inte");
 
