@@ -26,8 +26,12 @@ const unicaOne = Unica_One({
   subsets: ["latin"],
 });
 
-// A page that sets its own title gets "<title> | Korka Upp"
+// A page that sets its own title gets "<title> | Korka Upp".
+// metadataBase turns the share image (app/opengraph-image.png) into a full
+// address, from SITE_URL: the shop's address on Vercel, http://localhost:3000 locally
+// (|| like lib/stripe.ts, so an empty SITE_URL= in .env also falls back).
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.SITE_URL || "http://localhost:3000"),
   title: {
     default: "Korka Upp",
     template: "%s | Korka Upp",
