@@ -67,7 +67,7 @@ describe("O1: the cart", () => {
   });
 
   it("shows a cart button on wine cards", async () => {
-    const response = await fetch(`${BASE_URL}/viner?q=${name}`, {
+    const response = await fetch(`${BASE_URL}/viner?land=sverige`, {
       headers: { Cookie: "age_ok=1" },
     });
 

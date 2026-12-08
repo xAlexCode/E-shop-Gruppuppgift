@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 // Requires `npm run dev` to be running.
 // Only reads the shop's own wines, so no rows are created or removed:
 // Dom Pérignon has stock 0 and Tignanello stock 2 in the test data.
+// /viner shows 12 wines per page, so each card is fetched through a filter
+// that puts it on page 1: the sparkling wines, and the Italian red wines.
 // That clicking the disabled button doesn't change the cart is checked by hand:
 // the cart lives in the browser's localStorage, and these tests run no JavaScript.
 const BASE_URL = "http://localhost:3000";
@@ -26,7 +28,7 @@ const disabledButton = /<button[^>]*disabled=""[^>]*>Lägg i varukorg<\/button>/
 
 describe("P8: sold out on cards and the product page", () => {
   it("the wine with stock 0 shows Slutsåld on its card and its page, with the button disabled", async () => {
-    const card = cardFor(await getHtml("/viner"), SOLD_OUT);
+    const card = cardFor(await getHtml("/viner?typ=mousserande"), SOLD_OUT);
     expect(card).toContain("Slutsåld");
     expect(card).toMatch(disabledButton);
 
@@ -36,7 +38,7 @@ describe("P8: sold out on cards and the product page", () => {
   });
 
   it("a wine with stock shows Lägg i varukorg and not Slutsåld", async () => {
-    const card = cardFor(await getHtml("/viner"), IN_STOCK);
+    const card = cardFor(await getHtml("/viner?typ=rott&land=italien"), IN_STOCK);
     expect(card).toContain("Lägg i varukorg");
     expect(card).not.toContain("Slutsåld");
 

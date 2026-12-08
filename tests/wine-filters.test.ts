@@ -34,11 +34,14 @@ describe("P2: filter, sort and search the wines", () => {
     expect(html).not.toContain("Chianti Classico");
   });
 
+  // The four Italian red wines fit on one page, so both wines are always there
   it("sort=pris-asc and sort=pris-desc sort by price", async () => {
-    const ascending = (await getPage("?sort=pris-asc")).html;
+    const ascending = (await getPage("?typ=rott&land=italien&sort=pris-asc")).html;
+    expect(ascending.indexOf("Santa Cristina Rosso")).toBeGreaterThan(-1);
     expect(ascending.indexOf("Santa Cristina Rosso")).toBeLessThan(ascending.indexOf("Tignanello"));
 
-    const descending = (await getPage("?sort=pris-desc")).html;
+    const descending = (await getPage("?typ=rott&land=italien&sort=pris-desc")).html;
+    expect(descending.indexOf("Tignanello")).toBeGreaterThan(-1);
     expect(descending.indexOf("Tignanello")).toBeLessThan(descending.indexOf("Santa Cristina Rosso"));
   });
 
@@ -71,5 +74,51 @@ describe("P2: filter, sort and search the wines", () => {
     const { html } = await getPage("?land=test-finns-inte");
 
     expect(html).toContain("Inga viner matchar dina filter");
+  });
+});
+
+// The shop has 13 red wines. Other test files can add a red test wine while
+// they run, so these tests hold for 13–24 red wines: always two pages.
+describe("P1: the wines in pages of 12", () => {
+  // How many product cards the page shows
+  function countCards(html: string) {
+    return html.split("<article").length - 1;
+  }
+
+  it("page 1 of ?typ=rott shows 12 wines, every hit in the count, and Nästa", async () => {
+    const { response, html } = await getPage("?typ=rott");
+
+    expect(response.status).toBe(200);
+    expect(countCards(html)).toBe(12);
+    const total = Number(html.match(/>(\d+) viner</)?.[1]);
+    expect(total).toBeGreaterThanOrEqual(13);
+    expect(html).toContain("Sida 1 av 2");
+    // React writes & as &amp; inside an attribute
+    expect(html).toMatch(/href="\/viner\?typ=rott&amp;page=2"[^>]*>Nästa/);
+    expect(html).not.toContain("Föregående");
+  });
+
+  it("page 2 keeps the filters and the sorting, and going back leads to page 1", async () => {
+    const { response, html } = await getPage("?typ=rott&sort=pris-desc&page=2");
+
+    expect(response.status).toBe(200);
+    expect(countCards(html)).toBeGreaterThanOrEqual(1);
+    expect(html).toContain("Sida 2 av 2");
+    expect(html).toMatch(/href="\/viner\?typ=rott&amp;sort=pris-desc"[^>]*>← Föregående/);
+    expect(html).not.toContain("Nästa →");
+    // Removing the chip starts on page 1: its link has no page
+    const chip = html.match(/<a[^>]*Ta bort filtret Rött[^>]*>/)?.[0];
+    expect(chip).toContain('href="/viner?sort=pris-desc"');
+  });
+
+  it("page=99 and page=abc show Sidan finns inte and a link to page 1", async () => {
+    for (const page of ["99", "abc"]) {
+      const { response, html } = await getPage(`?typ=rott&page=${page}`);
+
+      expect(response.status).toBe(200);
+      expect(html).toContain("Sidan finns inte");
+      expect(html).toMatch(/href="\/viner\?typ=rott"[^>]*>Till första sidan/);
+      expect(countCards(html)).toBe(0);
+    }
   });
 });

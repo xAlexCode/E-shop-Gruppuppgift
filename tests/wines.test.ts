@@ -25,16 +25,17 @@ describe("P1: see all wines", () => {
     expect(html).toContain('href="/viner/chianti-classico-2022"');
   });
 
+  // /viner shows 12 wines per page, so the three wines are all on page 1
   it("the wines are sorted by name A–Ö", async () => {
     const { html } = await getWinesPage();
 
     const barolo = html.indexOf("Barolo");
     const chianti = html.indexOf("Chianti Classico");
-    const tignanello = html.indexOf("Tignanello");
+    const clasico = html.indexOf("Clásico Brut");
 
     expect(barolo).toBeGreaterThan(-1);
     expect(barolo).toBeLessThan(chianti);
-    expect(chianti).toBeLessThan(tignanello);
+    expect(chianti).toBeLessThan(clasico);
   });
 
   it("a wine without a vintage shows Utan årgång", async () => {
