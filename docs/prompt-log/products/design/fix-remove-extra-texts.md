@@ -21,6 +21,8 @@ Translated from Swedish.
    - Answer/result: The section loses `bg-sand` and lies straight on the paper. It had no line to remove.
 8. "Also centre the text, so it is in the middle between the footer and the elements above."
    - Answer/result: The section's top padding is removed (`py-20` → `pb-20`), so there are 80 px above it and 80 px below it.
+9. Remove the period after "Korka Upp" in the logos.
+   - Answer/result: Removed it in `components/Header.tsx`, `components/Footer.tsx` and the collection cards' bottle label in `app/page.tsx`, and took the logo's dot out of the accent comment in `app/globals.css` (commit 70cb28c).
 
 ## What we built
 - `/`: the hero starts with the H1 and ends with the search form. The wine types have a visually hidden heading "Vintyper" for screen readers.
@@ -28,6 +30,7 @@ Translated from Swedish.
 - The footer keeps "Ett skolprojekt. Endast för dig över 20 år." under the logo.
 - The footer's column headings "Upptäck" and "Mitt Korka-Upp-konto" (was "Mitt Korka Upp") are underlined, with the same offset as the links' hover underline. They are still `<p>`, not links. "Drick med omtanke." is removed.
 - The whole page is lighter: a white veil over the paper (`--paper-veil: 0.6`, set in `:root`, so one number changes it), white product cards, and sand turned into white at 70 %, so the hero, the type circles, "En god historia i varje flaska.", the summaries, the info boxes, the empty states and the filter chips are a little lighter than the page instead of darker. The type circles have `shadow-sm`, like the other buttons. The hero and "En god historia i varje flaska." have no sand of their own (and the hero no line): they lie straight on the paper.
+- The logo is "Korka Upp" without a period: in the header (where the period was wine red), in the footer, and on the collection cards' bottle label on `/`.
 
 ## Our own decisions
 - The four margin changes: the hero's H1 loses `mt-6`, since it is now first in its column; the wine type list loses `mt-10`, so there are 64 px (the section's `pt-16`) under the selling points instead of 104 px; the H1 on /viner and /sok goes from `mt-3` to `mt-10`, the label's old distance from the breadcrumb.
