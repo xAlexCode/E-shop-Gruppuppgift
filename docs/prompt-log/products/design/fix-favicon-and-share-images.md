@@ -29,5 +29,5 @@ Translated from Swedish and summarized. The images were made with Gemini and cro
 - [ ] `npm test`: Not recorded
 - [x] `npm run build` passes (run 2026-12-09): `/opengraph-image.png` and `/viner/opengraph-image.png` are built as static routes
 - [x] `npm run lint` passes (run 2026-12-09)
-- [ ] Checked by hand in the browser: the favicon in the tab, and the share images for `/` and `/viner`
+- [x] Checked by hand by Lottie: the corkscrew favicon shows in the tab, and the share images look right, with a different image for `/` and `/viner`.
 - [ ] Test seen failing once: Not recorded (no test was added)

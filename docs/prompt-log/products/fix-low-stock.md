@@ -38,7 +38,7 @@ Translated from Swedish.
 - [x] Test seen failing once: with the limit at `stock > 1`, "Tignanello shows Bara 2 flaskor kvar on its page and its card" failed. Restored, all 5 tests in `tests/sold-out.test.ts` pass.
 - [x] Measured in headless Chrome at 640, 1024 and 1280 px: every button is 48 px high and every card in a row has its price row at the same height. The cards are narrowest on `/` at 1024 px (192 px inside), where the price is on top and the button under it; everywhere else they sit side by side.
 - [x] Screenshots: `/viner?pris=500-` at 1280 px ("2 195 kr" for Dom Pérignon next to its button, "Bara 2 flaskor kvar" on Tignanello), `/` at 1024 px, and `/viner/tignanello-2021`.
-- [ ] /favoriter checked by hand by Lottie
+- [x] /favoriter checked by hand by Lottie, with two saved wines: the prices have a space between the thousands (Dom Pérignon "2 195 kr", shown as "Slutsåld"), and nothing breaks on desktop or at 360 px.
 
 ### The cart's row total and the collection bottles
 - [x] `npm test`: 121 passed, 6 failed: the same Stripe failures. `tests/cart.test.ts` passes (5 of 5): it only sees the cart page's heading and counter, since the rows are built in the browser.
