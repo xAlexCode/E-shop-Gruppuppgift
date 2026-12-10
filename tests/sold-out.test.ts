@@ -1,9 +1,10 @@
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import sql from "../lib/db";
 
 // Requires `npm run dev` to be running.
-// Only reads the shop's own wines, so no rows are created or removed:
-// Dom Pérignon has stock 0 and Tignanello stock 2 in the test data.
+// Only reads the shop's own wines: Dom Pérignon has stock 0 and Tignanello
+// stock 2 in the test data. The one row it creates and removes is the test
+// wine "test-cart-stock" (and its producer), below.
 // /viner shows 12 wines per page, so each card is fetched through a filter
 // that puts it on page 1: the sparkling wines, and the Italian red wines.
 // That clicking the disabled button doesn't change the cart is checked by hand:
@@ -54,6 +55,44 @@ describe("P8: sold out on cards and the product page", () => {
     const options = [...selector.matchAll(/<option value="(\d+)"/g)].map((match) => Number(match[1]));
 
     expect(options).toEqual([1, 2]);
+  });
+});
+
+// The cart reads the stock from GET /api/products, to stop + at the stock.
+// The test makes its own wine with stock 3, since a real wine's stock changes
+// when someone buys it, and removes it again. sql.end() is in the last describe.
+describe("P8: the cart gets the stock", () => {
+  const slug = "test-cart-stock";
+  let producerId: number | undefined;
+  let wineId: number;
+
+  beforeAll(async () => {
+    const [producer] = await sql<{ id: number }[]>`
+      insert into producers (name, country) values (${slug}, 'Sverige') returning id
+    `;
+    producerId = producer.id;
+    const [wine] = await sql<{ id: number }[]>`
+      insert into products
+        (slug, name, type, producer_id, country, price, volume_ml, description, image_url, stock)
+      values (${slug}, ${slug}, 'rott', ${producerId}, 'Sverige', 100, 750, ${slug}, '/globe.svg', 3)
+      returning id
+    `;
+    wineId = wine.id;
+  });
+
+  afterAll(async () => {
+    if (producerId !== undefined) {
+      await sql`delete from products where producer_id = ${producerId}`;
+      await sql`delete from producers where id = ${producerId}`;
+    }
+  });
+
+  it("GET /api/products returns the wine's stock", async () => {
+    const response = await fetch(`${BASE_URL}/api/products?ids=${wineId}`);
+
+    expect(response.status).toBe(200);
+    const [product] = await response.json();
+    expect(product.stock).toBe(3);
   });
 });
 

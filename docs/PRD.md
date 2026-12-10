@@ -246,7 +246,7 @@ As a logged-in customer, I want to send my order confirmation again, so that I g
 
 | Method | Route | Takes | Who may call it | Status codes |
 |---|---|---|---|---|
-| GET | `/api/products?ids=1,2` | comma-separated product ids | Everyone | `200` name, price, vintage, image, slug, type per id · `400` unknown or invalid id |
+| GET | `/api/products?ids=1,2` | comma-separated product ids | Everyone | `200` name, price, vintage, image, slug, type, stock per id · `400` unknown or invalid id |
 | POST | `/api/orders` | `{ items: [{ productId, quantity }], name, email, street, postalCode, city, ageConfirmed }`, validated with Zod | Everyone (a logged-in customer's order gets `user_id`, and the account's name and email) | `201` `{ url }` to Stripe; a guest also gets the cookie `guest_order` · `400` empty cart, unknown wine, quantity outside 1–12, missing field, postal code that isn't 5 digits or `ageConfirmed` not `true` · `409` not enough stock · `503` Stripe doesn't answer |
 | POST | `/api/webhooks/stripe` | Stripe's event, the raw body with the header `stripe-signature` | Stripe | `200` handled, also for a repeated or unknown event · `400` wrong signature · `500` the database failed, so Stripe tries again |
 | POST | `/api/orders/[id]/resend-email` | – (the id is validated with Zod) | Logged-in customer who owns the order | `200` sent · `400` invalid id · `401` not logged in · `404` not the customer's order, or a guest order · `409` the order isn't paid · `429` sent less than a minute ago · `503` Resend doesn't answer |

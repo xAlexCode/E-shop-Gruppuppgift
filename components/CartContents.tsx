@@ -4,7 +4,7 @@ import BottleImage from "./BottleImage";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useCart } from "./CartProvider";
-import { formatPrice } from "@/lib/format";
+import { formatPrice, stockLeftText } from "@/lib/format";
 
 type Product = {
   id: number;
@@ -13,6 +13,7 @@ type Product = {
   vintage: number | null;
   slug: string;
   type: string;
+  stock: number;
 };
 
 const shipping = 59;
@@ -91,6 +92,10 @@ function CartRows({ ids }: { ids: string }) {
             <div className="flex-1">
               <Link href={`/viner/${product.slug}`} className="font-semibold text-xl">{product.name}</Link>
               <p className="text-sm text-muted">{product.vintage ?? "Utan årgång"} · {formatPrice(product.price)}/st</p>
+              {/* The stock has fallen below the quantity since the wine was added */}
+              {quantity > product.stock && (
+                <p className="text-sm text-wine">{stockLeftText(product.stock)}</p>
+              )}
               <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
                 <button
                   type="button"
@@ -105,7 +110,7 @@ function CartRows({ ids }: { ids: string }) {
                 <button
                   type="button"
                   aria-label={`Öka antal för ${product.name}`}
-                  disabled={quantity === 12}
+                  disabled={quantity >= Math.min(product.stock, 12)}
                   onClick={() => changeQuantity(product.id, 1)}
                   className="size-8 cursor-pointer rounded-md bg-white shadow-sm transition-colors enabled:hover:bg-line disabled:cursor-not-allowed disabled:text-muted"
                 >

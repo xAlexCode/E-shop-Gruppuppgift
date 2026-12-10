@@ -36,3 +36,4 @@ Products covers the wines: the list on /viner, filters, sorting and search, the 
 - **Fix: /sok connection**: /sok warned about `crypto.getRandomValues()`. [Log](../prompt-log/products/fix-sok-connection.md)
 - **Fix: paginate wines**: /viner in pages of 12. [Log](../prompt-log/products/fix-paginate-wines.md)
 - **Fix: low stock**: the price row on the cards, "Bara X kvar", the cart's row total and the collection bottles. [Log](../prompt-log/products/fix-low-stock.md)
+- **Fix: cart stock**: the cart gets the stock from `GET /api/products`, so `+` stops at the stock, and shows "Bara X kvar" when the stock has fallen below the quantity. [Log](../prompt-log/products/fix-cart-stock.md)
