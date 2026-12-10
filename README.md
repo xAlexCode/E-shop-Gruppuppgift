@@ -5,6 +5,7 @@ Korka Upp is a Swedish online wine shop, built as a group project. Customers fin
 The shop itself is in Swedish; the code and the docs are in English.
 
 **Live:** https://e-shop-gruppuppgift.vercel.app
+**Figma:** https://www.figma.com/make/gJNDUNHDWkZotQ7VnGCNjj/Wine-Shop-Experience?t=6tsCqQtoJIiW7EfO-1
 
 ## The project
 
