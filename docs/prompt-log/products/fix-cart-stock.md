@@ -39,5 +39,5 @@ Translated from Swedish.
 - [x] `npm test`: 129 passed, 4 failed with `--testTimeout=20000`. The 4 are in `stripe-webhook.test.ts` (no Stripe keys in the local `.env`). With the normal 5 s limit, 3–19 other tests timed out on different runs, while the computer had a load average of about 100–140 from other programs; each of them passed in the run with the longer limit.
 - [x] `npm run build` passes
 - [x] `npm run lint` passes
-- [ ] Checked by hand in the browser: Tignanello in the cart, `+` stops at 2; a quantity above the stock shows "Bara X kvar"
+- [x] Checked by hand by Lottie: with 3 Tignanello added from the cards, `/varukorg` shows "Bara 2 flaskor kvar" and `+` is disabled; after `−` the quantity is 2, the text is gone and `+` is still disabled; Chianti Classico goes up to 12 and no higher. On `/kassa` with 3 Tignanello the form shows "Det finns bara 2 kvar av Tignanello" and doesn't go on to Stripe.
 - [x] Test seen failing once: with `stock` removed from the select in `app/api/products/route.ts`, "GET /api/products returns the wine's stock" failed with `expected undefined to be 3`. Restored, it passed.
